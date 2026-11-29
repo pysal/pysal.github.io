@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Learn PySAL (redesign preview)</title>
+<link rel="icon" href="pysal-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00718A}a:hover{color:#004F61}
+</style>
+</head>
+<body>
+<div style="font: 500 13px/1.4 Inter, system-ui, sans-serif; background: #FFF4D6; color: #4A3B00; border-bottom: 1px solid #E8D48A; padding: 8px 16px; text-align: center">
+Redesign preview: a static snapshot of the proposed pysal.org, not the live site. Links to other sites are real; content is draft.
+</div>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #14232B; background: #FFFFFF; width: 100%; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DDE3E6; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14232B">
+<img src="pysal-icon.png" alt="" width="36" height="36" style="display: block">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">PySAL</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="packages.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Packages</a>
+<a href="learn.html" aria-current="page" style="color: #00718A; text-decoration: none; padding: 10px 0; box-shadow: inset 0 -2px 0 #00718A">Learn</a>
+<a href="news.html" style="color: #14232B; text-decoration: none; padding: 10px 0">News</a>
+<a href="index.html#community" style="color: #14232B; text-decoration: none; padding: 10px 0">Community</a>
+<a href="about.html" style="color: #14232B; text-decoration: none; padding: 10px 0">About</a>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="https://github.com/pysal" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">GitHub</a>
+<a href="https://discord.gg/BxFTEPFFZn" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">Discord</a>
+</div>
+</nav>
+</header>
+
+<section style="background: #F5F8F9; border-bottom: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; letter-spacing: -1.2px">Learn PySAL</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3F5059">Books, university courses, and more than a decade of workshop materials and recorded talks. Most are free, and the workshop repositories include notebooks you can run.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDE3E6">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #00718A">1 · Install</span>
+<code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #14232B; color: #E8F4F7; padding: 10px 12px; border-radius: 8px">pip install pysal</code>
+<a href="#install" style="font-size: 14px; font-weight: 600">conda and per-package options</a>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDE3E6">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #00718A">2 · Work through a workshop</span>
+<span style="font-size: 15px; line-height: 1.5; color: #3F5059">Each workshop repository has notebooks you can run. The most recent is NARSC 2026.</span>
+<a href="https://github.com/knaaptime/workshop-pysal-narsc26" style="font-size: 14px; font-weight: 600">Open the NARSC 2026 workshop</a>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDE3E6">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #00718A">3 · Read the book</span>
+<span style="font-size: 15px; line-height: 1.5; color: #3F5059">Geographic Data Science with Python, free online, built on PySAL.</span>
+<a href="https://geographicdata.science/book/" style="font-size: 14px; font-weight: 600">Read online</a>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="books" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 32px">
+<h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.6px">Books</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<a href="https://knaaptime.com/urban_analysis/" style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 14px; border: 1px solid #DDE3E6; text-decoration: none; color: #14232B">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #00718A">Free online · 2025</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Urban Analysis &amp; Spatial Science</span>
+<span style="font-size: 15px; color: #4A5A63">Elijah Knaap. Intermediate quantitative methods for urban and regional research in Python, written as runnable notebooks.</span>
+</a>
+<a href="https://geographicdata.science/book/" style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 14px; border: 1px solid #DDE3E6; text-decoration: none; color: #14232B">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #00718A">Free online · 2023</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Geographic Data Science with Python</span>
+<span style="font-size: 15px; color: #4A5A63">Rey, Arribas-Bel &amp; Wolf. Chapman and Hall/CRC.</span>
+</a>
+<a href="https://www.google.com/books/edition/Modern_Spatial_Econometrics_in_Practice/MBLwrQEACAAJ?hl=en" style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 14px; border: 1px solid #DDE3E6; text-decoration: none; color: #14232B">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #00718A">Print · 2014</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Modern Spatial Econometrics in Practice</span>
+<span style="font-size: 15px; color: #4A5A63">Anselin &amp; Rey. A guide to GeoDa, GeoDaSpace and PySAL.</span>
+</a>
+</div>
+</section>
+
+<section id="courses" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 32px">
+<h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.6px">Courses</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px">
+<a href="https://martinfleischmann.net/sds/" style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 14px; background: #F5F8F9; text-decoration: none; color: #14232B">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #00718A">Charles University · since 2023</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Spatial Data Science for Social Geography</span>
+<span style="font-size: 15px; line-height: 1.5; color: #4A5A63">Developed and taught in person in Prague by Martin Fleischmann. All materials online.</span>
+</a>
+<a href="https://darribas.org/gds_course/content/home.html" style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 14px; background: #F5F8F9; text-decoration: none; color: #14232B">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #00718A">University of Liverpool · JOSE 2019</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">A Course on Geographic Data Science</span>
+<span style="font-size: 15px; line-height: 1.5; color: #4A5A63">Designed by Dani Arribas-Bel, published in the Journal of Open Source Education.</span>
+</a>
+</div>
+</section>
+
+<section id="workshops" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 88px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; margin-bottom: 24px">
+<div>
+<h2 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.6px">Workshops &amp; talks</h2>
+<p style="margin: 0; font-size: 15px; color: #4A5A63">{{ summary }}</p>
+</div>
+<div role="group" aria-label="Filter materials" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="ch" hint-placeholder-count="4">
+<button aria-pressed="{{ ch.pressed }}" onClick="{{ ch.pick }}" style="{{ ch.style }}">{{ ch.label }} <span style="opacity: 0.7">{{ ch.count }}</span></button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ years }}" as="y" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 16px 0; border-top: 1px solid #EDF1F3">
+<h3 style="flex: 0 0 72px; margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #4A5A63">{{ y.year }}</h3>
+<ul style="flex: 1 1 600px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px">
+<sc-for list="{{ y.items }}" as="w" hint-placeholder-count="3">
+<li style="display: flex">
+<a href="{{ w.href }}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #DDE3E6; border-radius: 10px; text-decoration: none; color: #14232B; background: #FFFFFF">
+<span aria-hidden="true" style="flex: 0 0 36px; width: 36px; height: 36px; border-radius: 8px; background: {{ w.iconBg }}; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ w.iconFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ w.icon }}"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-weight: 600; font-size: 15px">{{ w.title }}</span>
+<span style="font-size: 13px; color: #4A5A63">{{ w.kindLabel }}</span>
+</span>
+</a>
+</li>
+</sc-for>
+</ul>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="install" style="background: #F5F8F9; border-top: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Install</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3F5059">The <code style="font-family: 'JetBrains Mono', monospace">pysal</code> meta-package installs the whole federation. Every package can also be installed on its own.</p>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="background: #14232B; color: #E8F4F7; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #9FB3BC">Everything, with conda</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">conda install -c conda-forge pysal</code></div>
+<div style="background: #14232B; color: #E8F4F7; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #9FB3BC">Everything, with pip</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">pip install pysal</code></div>
+<div style="background: #14232B; color: #E8F4F7; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #9FB3BC">One package</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">pip install esda</code></div>
+<div style="background: #14232B; color: #E8F4F7; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #9FB3BC">Development version</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">pip install git+https://github.com/pysal/esda</code></div>
+</div>
+</div>
+</section>
+
+<footer style="background: #14232B; color: #C5D3D9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+<span>© PySAL Developers · BSD 3-Clause · NumFOCUS affiliated project</span>
+<a href="index.html" style="color: #C5D3D9">Back to home</a>
+</div>
+</footer>
+
+</div>
+</script>
+<script src="preview.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all' };
+  }
+  renderVals() {
+    const ICON = {
+      code: { d: 'M8 6l-6 6 6 6M16 6l6 6-6 6', bg: '#E3F5F9', fg: '#00566A' },
+      video: { d: 'M4 5h11v14H4zM15 10l5-3v10l-5-3', bg: '#FCEBDD', fg: '#8A3A0C' },
+      page: { d: 'M6 3h9l4 4v14H6zM14 3v5h5', bg: '#EDF1F3', fg: '#2B3D47' }
+    };
+    const LABEL = { code: 'Workshop materials', video: 'Recording', page: 'Event page' };
+    // [year, title, kind ('workshop' | 'talk'), media ('code' | 'video' | 'page'), href]
+    const items = [
+      [2026, 'NARSC 2026: Spatial analysis and econometrics', 'workshop', 'code', 'https://github.com/knaaptime/workshop-pysal-narsc26'],
+      [2026, 'WRSA 2026: Spatial analysis and econometrics with PySAL', 'workshop', 'code', 'https://github.com/knaaptime/workshop-pysal-wrsa26'],
+      [2025, 'NARSC 2025: Spatial analysis and econometrics with PySAL', 'workshop', 'code', 'https://github.com/knaaptime/workshop-pysal-narsc25'],
+      [2025, 'JupyterCon 2025: Spatial data science with PySAL', 'workshop', 'video', 'https://www.youtube.com/watch?v=zOmEAxmI7rI'],
+      [2025, 'GISRUK 2025: Urban morphology with Python', 'workshop', 'code', 'https://github.com/martinfleis/gisruk2025'],
+      [2025, 'WRSA 2025', 'workshop', 'code', 'https://github.com/sjsrey/pysal-workshop-wrsa25'],
+      [2024, 'NARSC 2024', 'workshop', 'code', 'https://github.com/sjsrey/workshop-pysal-narsc24'],
+      [2024, 'WRSA 2024', 'workshop', 'code', 'https://github.com/sjsrey/workshop-pysal-wrsa24'],
+      [2023, 'NARSC & SEA 2023: Spatial analysis and econometrics with PySAL', 'workshop', 'code', 'https://github.com/knaaptime/workshop-pysal-narsc23'],
+      [2022, 'NARSC 2022: Spatial and urban data science', 'workshop', 'code', 'https://github.com/knaaptime/pysal-narsc22'],
+      [2021, 'NARSC 2021: PySAL and geosnap', 'workshop', 'code', 'https://github.com/sjsrey/pysalgeosnapnarsc21'],
+      [2020, 'SciPy India 2020 keynote', 'talk', 'video', 'https://www.youtube.com/watch?v=C4vKO5qTPhI'],
+      [2020, 'SciPy India 2020', 'workshop', 'code', 'https://github.com/sjsrey/2020-scipy-india'],
+      [2020, 'SpatialAPI 2020', 'workshop', 'video', 'https://www.youtube.com/watch?v=xhZ1Tl6BBwk'],
+      [2020, 'NARSC 2020', 'workshop', 'code', 'https://github.com/sjsrey/pysal-narsc20'],
+      [2020, 'SciPy 2020', 'workshop', 'code', 'https://github.com/knaaptime/pysal-scipy20'],
+      [2019, 'NARSC 2019', 'workshop', 'code', 'https://github.com/sjsrey/pysalnarsc19'],
+      [2019, 'GeoComputation 2019', 'workshop', 'code', 'https://github.com/sjsrey/pysalworkshop/tree/2019-geocomputation'],
+      [2019, 'SciPy 2019: Intermediate geographic data science', 'workshop', 'code', 'https://github.com/pysal/scipy2019-intermediate-gds'],
+      [2019, 'FOSS4G NA 2019', 'workshop', 'code', 'https://github.com/sjsrey/pysalfoss4g19'],
+      [2018, 'NARSC 2018', 'workshop', 'code', 'https://github.com/sjsrey/pysalnarsc18'],
+      [2018, 'SciPy 2018 tutorial', 'workshop', 'video', 'https://www.youtube.com/watch?v=kJXUUO5M4ok'],
+      [2018, 'SciPy 2018: Neighborhood dynamics', 'talk', 'video', 'https://www.youtube.com/watch?v=VWMj_rNb0io'],
+      [2018, 'GeoPython 2018', 'workshop', 'code', 'https://github.com/ljwolf/geopython'],
+      [2017, 'NARSC 2017', 'workshop', 'code', 'https://github.com/sjsrey/pysalnarsc17'],
+      [2016, 'SciPy 2016 tutorial', 'workshop', 'video', 'https://www.youtube.com/watch?v=TY4QWnnd4jY'],
+      [2016, 'UCGIS 2016', 'workshop', 'code', 'https://github.com/sjsrey/ucgis_workshop_2016'],
+      [2015, 'NARSC 2015', 'workshop', 'code', 'https://github.com/sjsrey/pysal_narsc_2015'],
+      [2015, 'AERUS 2015', 'workshop', 'code', 'https://github.com/pysal/notebooks/tree/aerus2015'],
+      [2015, 'A tour of PySAL', 'talk', 'video', 'https://www.youtube.com/watch?v=vXnEH5pFxtY'],
+      [2015, 'FOSS4G NA 2015', 'workshop', 'page', 'https://2015.foss4g-na.org/session/hands-introduction-spatial-data-analysis-python'],
+      [2015, 'MASGIS 2015', 'workshop', 'code', 'https://github.com/pysal/notebooks/tree/masgis_2015'],
+      [2015, 'SciPy 2015: Spatial effects in discrete Markov chains', 'talk', 'video', 'https://www.youtube.com/watch?v=rfQ0LIaOgQs'],
+      [2014, 'FOSS4G 2014', 'workshop', 'code', 'https://github.com/sjsrey/foss4g14'],
+      [2014, 'GIScience 2014', 'workshop', 'code', 'https://github.com/pysal/notebooks/tree/giscience14'],
+      [2013, 'NARSC 2013', 'workshop', 'code', 'https://github.com/sjsrey/narsc2013_pysal_workshop'],
+      [2013, 'CyberGIS 2013', 'talk', 'video', 'https://www.youtube.com/watch?v=piB7zTADzcE'],
+      [2012, 'Esri UC 2012: Integrating open-source statistical packages with ArcGIS', 'talk', 'video', 'http://video.esri.com/watch/1925/integrating-open_dash_source-statistical-packages-with-arcgis'],
+      [2012, 'SciPy 2012', 'talk', 'video', 'https://www.youtube.com/watch?v=FN1nH4Fkd_Y'],
+      [2012, 'PyCon US 2012: Python for data lovers', 'talk', 'video', 'http://pyvideo.org/video/676/python-for-data-lovers-explore-it-analyze-it-m'],
+      [2009, 'SciPy 2009', 'talk', 'video', 'https://archive.org/details/scipy09_day2_10-Serge_Rey']
+    ].map(([year, title, kind, media, href]) => ({
+      year: String(year), title, kind, media, href,
+      kindLabel: (kind === 'talk' ? 'Talk · ' : 'Workshop · ') + LABEL[media],
+      icon: ICON[media].d, iconBg: ICON[media].bg, iconFg: ICON[media].fg
+    }));
+
+    const tests = {
+      all: () => true,
+      workshop: (w) => w.kind === 'workshop',
+      talk: (w) => w.kind === 'talk',
+      code: (w) => w.media === 'code'
+    };
+    const f = this.state.filter;
+    const shown = items.filter(tests[f]);
+    const years = [];
+    shown.forEach((w) => {
+      let g = years[years.length - 1];
+      if (!g || g.year !== w.year) { g = { year: w.year, items: [] }; years.push(g); }
+      g.items.push(w);
+    });
+
+    const base = 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; font: 500 14px Inter, sans-serif; cursor: pointer; ';
+    const chips = [['all', 'All'], ['workshop', 'Workshops'], ['talk', 'Talks'], ['code', 'Runnable materials']].map(([id, label]) => ({
+      label, count: items.filter(tests[id]).length,
+      pressed: f === id ? 'true' : 'false',
+      style: base + (f === id ? 'background: #14232B; color: #FFFFFF; border: 1px solid #14232B' : 'background: #FFFFFF; color: #14232B; border: 1px solid #B9C5CB'),
+      pick: () => this.setState({ filter: id })
+    }));
+
+    return {
+      chips, years,
+      summary: shown.length + ' items, 2009 to 2026. Newest first.'
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

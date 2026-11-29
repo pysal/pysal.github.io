@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PySAL team (redesign preview)</title>
+<link rel="icon" href="pysal-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00718A}a:hover{color:#004F61}
+</style>
+</head>
+<body>
+<div style="font: 500 13px/1.4 Inter, system-ui, sans-serif; background: #FFF4D6; color: #4A3B00; border-bottom: 1px solid #E8D48A; padding: 8px 16px; text-align: center">
+Redesign preview: a static snapshot of the proposed pysal.org, not the live site. Links to other sites are real; content is draft.
+</div>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #14232B; background: #FFFFFF; width: 100%; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DDE3E6; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14232B">
+<img src="pysal-icon.png" alt="" width="36" height="36" style="display: block">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">PySAL</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="packages.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Packages</a>
+<a href="learn.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Learn</a>
+<a href="news.html" style="color: #14232B; text-decoration: none; padding: 10px 0">News</a>
+<a href="index.html#community" style="color: #14232B; text-decoration: none; padding: 10px 0">Community</a>
+<a href="about.html" style="color: #00718A; text-decoration: none; padding: 10px 0; box-shadow: inset 0 -2px 0 #00718A">About</a>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="https://github.com/pysal" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">GitHub</a>
+<a href="https://discord.gg/BxFTEPFFZn" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">Discord</a>
+</div>
+</nav>
+</header>
+
+<section style="background: #F5F8F9; border-bottom: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: end; justify-content: space-between">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #00718A">About · Team</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; letter-spacing: -1.2px">The people behind PySAL</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3F5059; max-width: 640px">PySAL is built by a distributed team of researchers and engineers. Decisions are made by consensus under the project's open governance, and anyone can join.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://github.com/pysal/governance" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid #B9C5CB; background: #FFFFFF; color: #14232B; text-decoration: none; font-weight: 600; font-size: 15px">Governance</a>
+<a href="index.html#community" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: #00718A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Get involved</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px">
+<div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.6px">Core developers</h2>
+<span style="font-size: 15px; color: #4A5A63">{{ coreCount }}</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{ core }}" as="m" hint-placeholder-count="12">
+<li style="display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid #DDE3E6; border-radius: 14px; background: #FFFFFF">
+<div aria-hidden="true" style="flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; background: {{ m.bg }}; color: {{ m.fg }}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px">{{ m.initials }}</div>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-weight: 600; font-size: 16px">{{ m.name }}</span>
+<span style="font-size: 14px; line-height: 1.4; color: #4A5A63">{{ m.aff }}</span>
+<a href="{{ m.href }}" style="font-family: 'JetBrains Mono', monospace; font-size: 13px">@{{ m.gh }}</a>
+</div>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px">
+<div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Alumni</h2>
+<span style="font-size: 15px; color: #4A5A63">{{ alumniCount }}</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 24px">
+<sc-for list="{{ alumni }}" as="m" hint-placeholder-count="8">
+<li style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EDF1F3">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500; font-size: 15px">{{ m.name }}</span><span style="font-size: 13px; color: #4A5A63">{{ m.aff }}</span></span>
+<a href="{{ m.href }}" style="font-family: 'JetBrains Mono', monospace; font-size: 13px">@{{ m.gh }}</a>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 88px">
+<div style="border-radius: 18px; background: #14232B; color: #FFFFFF; padding: 40px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Plus everyone who has contributed</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C5D3D9">Hundreds of people have filed issues, written docs and sent pull requests across the PySAL packages.</p>
+</div>
+<a href="https://github.com/pysal" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #FFFFFF; color: #14232B; text-decoration: none; font-weight: 600; font-size: 15px">See contributors on GitHub</a>
+</div>
+</section>
+
+<footer style="background: #14232B; color: #C5D3D9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+<span>© PySAL Developers · BSD 3-Clause · NumFOCUS affiliated project</span>
+<a href="index.html" style="color: #C5D3D9">Back to home</a>
+</div>
+</footer>
+
+</div>
+</script>
+<script src="preview.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const swatches = [['#E3F5F9', '#00566A'], ['#FCEBDD', '#8A3A0C'], ['#E2EAF4', '#1D4E89'], ['#EDF1F3', '#2B3D47']];
+    const mk = (list) => list.map(([name, aff, gh], i) => ({
+      name, aff, gh,
+      href: 'https://github.com/' + gh,
+      initials: name.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join(''),
+      bg: swatches[i % 4][0], fg: swatches[i % 4][1]
+    }));
+    const core = mk([
+      ['Pedro Amaral', 'Universidade Federal de Minas Gerais', 'pedrovma'],
+      ['Luc Anselin', 'University of Chicago', 'lanselin'],
+      ['Dani Arribas-Bel', 'University of Liverpool', 'darribas'],
+      ['Germano Barcelos', 'Universidade Federal de Viçosa', 'gegen07'],
+      ['Renan Cortes', 'Sicredi', 'renanxcortes'],
+      ['Xin Feng', 'University of Oklahoma', 'xf37'],
+      ['Martin Fleischmann', 'Charles University', 'martinfleis'],
+      ['James Gaboardi', 'Oak Ridge National Laboratory', 'jgaboardi'],
+      ['Wei Kang', 'University of California, Riverside', 'weikang9009'],
+      ['Eli Knaap', 'University of California, Irvine', 'knaaptime'],
+      ['Ziqi Li', 'Florida State University', 'Ziqi-Li'],
+      ['Stefanie Lumnitz', 'European Space Agency', 'slumnitz'],
+      ['Taylor Oshan', 'University of Maryland', 'tayloroshan'],
+      ['Serge Rey', 'San Diego State University', 'sjsrey'],
+      ['Jeff Sauer', 'University of Maryland', 'jeffcsauer'],
+      ['Hu Shao', 'Esri', 'shaohu'],
+      ['Philip Stephens', 'Arizona State University', 'pastephens'],
+      ['Ran Wei', 'University of California, Riverside', 'rwei5'],
+      ['Levi Wolf', 'University of Bristol', 'ljwolf']
+    ]);
+    const alumni = mk([
+      ['Matthew Conway', 'University of North Carolina at Chapel Hill', 'mattwigway'],
+      ['Carson Farmer', 'Textile', 'carsonfarmer'],
+      ['David C. Folch', 'Northern Arizona University', 'dfolch'],
+      ['Myunghwa Hwang', 'Arizona State University', 'myunghwa'],
+      ['Marynia Kolak', 'University of Illinois Urbana-Champaign', 'Makosak'],
+      ['Jay Laura', 'USGS', 'jlaura'],
+      ['Charles Schmidt', 'GEOSCORE', 'schmidtc'],
+      ['Sizhe Wang', 'Arizona State University', 'sa9us']
+    ]);
+    return { core, alumni, coreCount: core.length + ' people', alumniCount: alumni.length + ' people' };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

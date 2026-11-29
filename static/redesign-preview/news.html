@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PySAL news (redesign preview)</title>
+<link rel="icon" href="pysal-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00718A}a:hover{color:#004F61}
+</style>
+</head>
+<body>
+<div style="font: 500 13px/1.4 Inter, system-ui, sans-serif; background: #FFF4D6; color: #4A3B00; border-bottom: 1px solid #E8D48A; padding: 8px 16px; text-align: center">
+Redesign preview: a static snapshot of the proposed pysal.org, not the live site. Links to other sites are real; content is draft.
+</div>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #14232B; background: #FFFFFF; width: 100%; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DDE3E6; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14232B">
+<img src="pysal-icon.png" alt="" width="36" height="36" style="display: block">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">PySAL</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="packages.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Packages</a>
+<a href="learn.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Learn</a>
+<a href="news.html" aria-current="page" style="color: #00718A; text-decoration: none; padding: 10px 0; box-shadow: inset 0 -2px 0 #00718A">News</a>
+<a href="index.html#community" style="color: #14232B; text-decoration: none; padding: 10px 0">Community</a>
+<a href="about.html" style="color: #14232B; text-decoration: none; padding: 10px 0">About</a>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="https://github.com/pysal" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">GitHub</a>
+<a href="https://discord.gg/BxFTEPFFZn" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">Discord</a>
+</div>
+</nav>
+</header>
+
+<section style="background: #F5F8F9; border-bottom: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 0; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; letter-spacing: -1.2px">News</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3F5059; max-width: 640px">Project milestones, papers and workshops, plus every package release as it ships.</p>
+<div role="tablist" aria-label="News type" style="display: flex; gap: 8px; margin-top: 24px">
+<button role="tab" aria-selected="{{ hlSelected }}" onClick="{{ showHl }}" style="{{ hlTabStyle }}">Highlights <span style="opacity: 0.7">{{ hlCount }}</span></button>
+<button role="tab" aria-selected="{{ relSelected }}" onClick="{{ showRel }}" style="{{ relTabStyle }}">Releases <span style="opacity: 0.7">{{ relTotal }}</span></button>
+</div>
+</div>
+</section>
+
+<sc-if value="{{ onHl }}" hint-placeholder-val="{{ true }}">
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 88px; display: flex; flex-direction: column; gap: 48px">
+<a href="{{ featured.href }}" style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; padding: 40px; border-radius: 18px; background: #14232B; color: #FFFFFF; text-decoration: none">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #5FC9E0">Featured · {{ featured.kind }}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: -0.6px">{{ featured.title }}</span>
+<span style="font-size: 17px; line-height: 1.55; color: #C5D3D9">{{ featured.body }}</span>
+</div>
+<span style="font-size: 15px; color: #C5D3D9">{{ featured.date }} →</span>
+</a>
+
+<sc-for list="{{ years }}" as="y" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px">
+<h2 style="flex: 0 0 96px; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; color: #4A5A63">{{ y.year }}</h2>
+<ul style="flex: 1 1 600px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<sc-for list="{{ y.items }}" as="h" hint-placeholder-count="3">
+<li style="display: flex">
+<a href="{{ h.href }}" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #DDE3E6; border-radius: 12px; text-decoration: none; color: #14232B; background: #FFFFFF">
+<span style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase"><span style="color: {{ h.color }}">{{ h.kind }}</span><span style="color: #5A6A73; font-weight: 500; letter-spacing: 0; text-transform: none">{{ h.date }}</span></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">{{ h.title }}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #4A5A63">{{ h.body }}</span>
+</a>
+</li>
+</sc-for>
+</ul>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ onRel }}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 88px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 20px">
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500">Package
+<select onChange="{{ onPkg }}" value="{{ pkg }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #B9C5CB; border-radius: 10px; background: #FFFFFF; font: 400 15px Inter, sans-serif; color: #14232B">
+<sc-for list="{{ pkgOptions }}" as="o" hint-placeholder-count="5">
+<option value="{{ o }}">{{ o }}</option>
+</sc-for>
+</select>
+</label>
+<span style="font-size: 14px; color: #4A5A63">{{ relSummary }}</span>
+</div>
+<div style="overflow-x: auto; border: 1px solid #DDE3E6; border-radius: 12px">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px">
+<thead>
+<tr style="background: #F5F8F9; text-align: left">
+<th scope="col" style="padding: 12px 18px; font-size: 13px; font-weight: 600; color: #3F5059">Date</th>
+<th scope="col" style="padding: 12px 18px; font-size: 13px; font-weight: 600; color: #3F5059">Package</th>
+<th scope="col" style="padding: 12px 18px; font-size: 13px; font-weight: 600; color: #3F5059">Version</th>
+<th scope="col" style="padding: 12px 18px; font-size: 13px; font-weight: 600; color: #3F5059"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Release notes</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ rels }}" as="r" hint-placeholder-count="12">
+<tr style="border-top: 1px solid #EDF1F3">
+<td style="padding: 12px 18px; color: #4A5A63; white-space: nowrap">{{ r.date }}</td>
+<td style="padding: 12px 18px; font-family: 'JetBrains Mono', monospace; font-weight: 500">{{ r.pkg }}</td>
+<td style="padding: 12px 18px; font-family: 'JetBrains Mono', monospace; color: #00718A">{{ r.v }}</td>
+<td style="padding: 12px 18px; text-align: right"><a href="{{ r.href }}" style="font-size: 14px; font-weight: 500">Release notes</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #5A6A73">Generated nightly from GitHub releases. Older releases are on each package's GitHub page.</p>
+</section>
+</sc-if>
+
+<footer style="background: #14232B; color: #C5D3D9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+<span>© PySAL Developers · BSD 3-Clause · NumFOCUS affiliated project</span>
+<a href="index.html" style="color: #C5D3D9">Back to home</a>
+</div>
+</footer>
+
+</div>
+</script>
+<script src="preview.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'hl', pkg: 'All packages' };
+  }
+  renderVals() {
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmt = (d) => { const [y, m, day] = d.split('-'); return M[+m - 1] + ' ' + (+day) + ', ' + y; };
+    const KIND = { Funding: '#8A3A0C', Event: '#00566A', Paper: '#1D4E89', Community: '#2B3D47', Award: '#8A3A0C', Milestone: '#00566A' };
+
+    const hl = [
+      ['2026-11-27', 'Award', 'GeoPandas and PySAL win a Hidden REF award', 'Our joint entry, Core Scientific Infrastructure for Spatial Computing, won the Applications of Research category at the Hidden REF Competition 2026, chosen from a record 222 submissions.', 'https://hidden-ref.org/hidden-ref-competition/'],
+      ['2025-11-18', 'Event', 'JupyterCon 2025 tutorial', 'Watch the recording of Spatial Data Science with PySAL, a hands-on introduction to spatial data structures, exploratory analysis and modelling.', 'https://www.youtube.com/watch?v=zOmEAxmI7rI'],
+      ['2025-04-10', 'Milestone', 'PySAL is a Scientific Python core project', 'PySAL joins NumPy, SciPy, pandas, scikit-learn and others on the Scientific Python core projects list, helping shape the ecosystem-wide SPEC standards.', 'https://scientific-python.org/specs/core-projects/'],
+      ['2024-10-04', 'Funding', 'NSF POSE award', 'PySAL receives an NSF Pathways to Enable Open-Source Ecosystems award to expand the spatial data science ecosystem.', 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2345820'],
+      ['2024-04-23', 'Award', 'Serge Rey elected AAAS Fellow', 'PySAL co-founder Serge Rey is named a Fellow of the American Association for the Advancement of Science, recognized for pioneering PySAL.', 'https://www.sdsu.edu/news/2024/04/geographer-elected-fellow-of-the'],
+      ['2024-02-11', 'Event', 'WRSA 2024 tutorial', 'Spatial data science tutorial at the Western Regional Science Association meeting.', 'https://www.wrsaonline.org/newsite/wp-content/uploads/2024/02/2024-WRSA-Program-final.pdf'],
+      ['2023-01-01', 'Funding', 'spopt AGILE grant', 'spopt receives an AGILE grant for capacitated p-median development.', 'https://agile-online.org/agile-actions/current-initiatives/development-of-open-source-python-modelling-package'],
+      ['2022-10-11', 'Community', 'PySAL on YouTube', 'A new channel collects videos of PySAL tutorials and workshops.', 'https://www.youtube.com/channel/UCh-qZs2zazDAYqrBGiQHeZA/playlists'],
+      ['2022-08-02', 'Event', 'SciPy 2022 tutorial', 'Spatial and urban data science with PySAL at SciPy 2022.', 'https://www.youtube.com/watch?v=4AHJVMs7iH4&ab_channel=Enthought'],
+      ['2022-06-14', 'Paper', 'spopt in JOSS', 'A new Journal of Open Source Software paper describes spopt.', 'https://joss.theoj.org/papers/10.21105/joss.03330'],
+      ['2021-10-01', 'Community', 'momepy joins PySAL', 'momepy, morphological measuring in Python, joins the PySAL federation.', 'http://docs.momepy.org'],
+      ['2021-06-04', 'Paper', 'spaghetti in JOSS', 'A new Journal of Open Source Software paper describes spaghetti.', 'https://joss.theoj.org/papers/10.21105/joss.02826'],
+      ['2021-06-01', 'Paper', 'The PySAL ecosystem', 'Philosophy and implementation of the PySAL federation, in Geographical Analysis.', 'https://onlinelibrary.wiley.com/doi/10.1111/gean.12276'],
+      ['2020-12-19', 'Event', 'SciPy India 2020 tutorial', 'Spatial data science with PySAL at SciPy India 2020.', 'https://github.com/sjsrey/2020-scipy-india'],
+      ['2020-11-09', 'Event', 'NARSC 2020 tutorial', 'PySAL tutorial at the North American Regional Science Council meeting.', 'https://github.com/sjsrey/pysal-narsc20'],
+      ['2020-11-03', 'Event', 'SpatialAPI 2020 tutorial', 'PySAL tutorial at SpatialAPI 2020.', 'https://www.youtube.com/watch?v=xhZ1Tl6BBwk&feature=youtu.be'],
+      ['2020-10-23', 'Award', 'Spatial Data Scientist of the Year', 'Congratulations to Dani Arribas-Bel, named CARTO Spatial Data Scientist of the Year.', 'https://carto.com/blog/announcing-spatial-data-scientist-of-the-year-2020/'],
+      ['2020-07-10', 'Event', 'SciPy 2020 tutorial', 'PySAL tutorial given at SciPy 2020.', 'https://github.com/knaaptime/pysal-scipy20'],
+      ['2020-03-28', 'Paper', 'splot in JOSS', 'A new Journal of Open Source Software paper describes splot.', 'https://joss.theoj.org/papers/10.21105/joss.01882'],
+      ['2019-09-18', 'Event', 'GeoComputation 2019 workshop', 'Spatial data science with PySAL at GeoComputation 2019.', 'https://github.com/sjsrey/pysalworkshop/tree/2019-geocomputation'],
+      ['2019-08-30', 'Paper', 'A book is in the works', 'Geographic Data Science with PySAL and the PyData stack is announced.', 'https://geographicdata.science/book/'],
+      ['2019-07-08', 'Event', 'SciPy 2019 workshop', 'Intermediate methods for geospatial data analysis, Austin, Texas.', 'https://www.scipy2019.scipy.org/tutorial/Intermediate-Methods-for-Geospatial-Data-Analysis'],
+      ['2019-06-22', 'Community', 'NumFOCUS affiliation', 'PySAL becomes a NumFOCUS affiliated project.', 'https://numfocus.org/sponsored-projects/affiliated-projects'],
+      ['2019-03-03', 'Community', 'Google Summer of Code', 'PySAL participates in GSoC 2019 under the Python organization.', 'http://python-gsoc.org/'],
+      ['2019-02-15', 'Event', 'FOSS4G NA 2019 workshop', 'A PySAL workshop at FOSS4G North America in San Diego.', 'https://2019.foss4g-na.org/'],
+      ['2018-11-07', 'Event', 'NARSC 2018 workshop', 'A PySAL workshop at the North American Regional Science meetings, San Antonio.', 'https://github.com/sjsrey/pysalnarsc18']
+    ].map(([d, kind, title, body, href]) => ({ year: d.slice(0, 4), date: fmt(d), kind, title, body, href, color: KIND[kind] }));
+    const featured = hl[0];
+    const years = [];
+    hl.slice(1).forEach((h) => {
+      let g = years[years.length - 1];
+      if (!g || g.year !== h.year) { g = { year: h.year, items: [] }; years.push(g); }
+      g.items.push(h);
+    });
+
+    const allRels = [
+      ['2026-11-19','tobler','0.14.1'],['2026-11-09','spreg','1.9.2'],['2026-10-22','libpysal','4.15.1'],['2026-10-02','spopt','0.8.0'],
+      ['2026-09-14','inequality','1.2.0'],['2026-09-13','segregation','2.6.0'],['2026-08-11','mapclassify','2.11.0'],['2026-07-31','pysal','26.07'],
+      ['2026-07-27','spreg','1.9.1'],['2026-07-26','giddy','2.3.9'],['2026-07-03','libpysal','4.15.0'],['2026-07-02','momepy','1.0.0'],
+      ['2026-06-25','spml','0.2.2'],['2026-06-23','pointpats','2.6.0'],['2026-06-19','esda','2.10.0'],['2026-06-17','spint','1.1.0'],
+      ['2026-04-10','tobler','0.14.0'],['2026-01-31','pysal','26.01'],['2025-12-12','access','1.1.10.post3'],['2025-12-05','giddy','2.3.8'],
+      ['2025-10-02','pointpats','2.5.2'],['2025-07-31','pysal','25.07'],['2025-07-14','spopt','0.7.0'],['2025-05-28','mapclassify','2.9.0'],
+      ['2025-01-31','pysal','25.01'],['2025-01-16','inequality','1.1.0'],['2024-12-12','giddy','2.3.6'],['2024-12-02','spreg','1.8.1'],
+      ['2024-11-29','momepy','0.9.1'],['2024-11-22','momepy','0.9.0']
+    ].map(([d, pkg, v]) => ({ date: fmt(d), pkg, v, href: 'https://github.com/pysal/' + pkg + '/releases/tag/v' + v }));
+    const ALL = 'All packages';
+    const pkgOptions = [ALL].concat(Array.from(new Set(allRels.map((r) => r.pkg))).sort());
+    const rels = this.state.pkg === ALL ? allRels : allRels.filter((r) => r.pkg === this.state.pkg);
+
+    const tabBase = 'min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px 10px 0 0; font: 600 15px Inter, sans-serif; cursor: pointer; ';
+    const on = tabBase + 'background: #FFFFFF; color: #14232B; box-shadow: inset 0 3px 0 #00718A';
+    const off = tabBase + 'background: transparent; color: #3F5059';
+    const isHl = this.state.tab === 'hl';
+
+    return {
+      onHl: isHl, onRel: !isHl,
+      hlSelected: isHl ? 'true' : 'false', relSelected: isHl ? 'false' : 'true',
+      hlTabStyle: isHl ? on : off, relTabStyle: isHl ? off : on,
+      showHl: () => this.setState({ tab: 'hl' }),
+      showRel: () => this.setState({ tab: 'rel' }),
+      hlCount: hl.length, relTotal: 114,
+      featured, years,
+      pkg: this.state.pkg, pkgOptions, rels,
+      onPkg: (e) => this.setState({ pkg: e.target.value }),
+      relSummary: 'Showing ' + rels.length + ' of 114 releases (mockup shows the 30 most recent)'
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
