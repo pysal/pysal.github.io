@@ -23,6 +23,7 @@ workshops, tutorials, and presentations:
 -   [NARSC 2026: Spatial Analysis and Econometrics](https://github.com/knaaptime/workshop-pysal-narsc26)
 -   [WRSA 2026: Spatial Analysis and Econometrics with PySAL](https://github.com/knaaptime/workshop-pysal-wrsa26)
 -   [NARSC 2025: Spatial Analysis and Econometrics with PySAL](https://github.com/knaaptime/workshop-pysal-narsc25)
+-   [JupyterCon 2025: Spatial Data Science with PySAL](https://www.youtube.com/watch?v=zOmEAxmI7rI)
 -   [GISRUK 2025 on Urban Morphology with Python](https://github.com/martinfleis/gisruk2025)
 -   [WRSA 2025](https://github.com/sjsrey/pysal-workshop-wrsa25)
 -   [NARSC 2024](https://github.com/sjsrey/workshop-pysal-narsc24)
