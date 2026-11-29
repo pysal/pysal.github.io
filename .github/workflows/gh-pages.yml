@@ -3,7 +3,10 @@ name: github pages
 on:
   push:
     branches:
-      - master  # Set a branch name to trigger deployment
+      # Both names while the default branch moves from master to main (#203);
+      # drop master once the rename is done.
+      - main
+      - master
 
 jobs:
   deploy:

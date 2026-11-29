@@ -10,7 +10,8 @@ Users can begin the journey with PySAL by exploring the courses,
 workshops, tutorials, and presentations:
 
 ### Books
--   [Rey, S., Arribas-Bel, D., & Wolf, L. J. (2023). Geographic data science with python. Chapman and Hall/CRC.](https://geographicdata.science/book/intro.html)
+-   [Knaap, E. (2025). Urban analysis & spatial science.](https://knaaptime.com/urban_analysis/)
+-   [Rey, S., Arribas-Bel, D., & Wolf, L. J. (2023). Geographic data science with python. Chapman and Hall/CRC.](https://geographicdata.science/book/)
 -   [Anselin, L., & Rey, S. J. (2014). Modern spatial econometrics in practice: A guide to GeoDa, GeoDaSpace and PySAL](https://www.google.com/books/edition/Modern_Spatial_Econometrics_in_Practice/MBLwrQEACAAJ?hl=en)
 
 ### Courses
@@ -19,7 +20,18 @@ workshops, tutorials, and presentations:
 
 
 ###  Workshops and Tutorials
+-   [NARSC 2026: Spatial Analysis and Econometrics](https://github.com/knaaptime/workshop-pysal-narsc26)
+-   [WRSA 2026: Spatial Analysis and Econometrics with PySAL](https://github.com/knaaptime/workshop-pysal-wrsa26)
+-   [NARSC 2025: Spatial Analysis and Econometrics with PySAL](https://github.com/knaaptime/workshop-pysal-narsc25)
+-   [JupyterCon 2025: Spatial Data Science with PySAL](https://www.youtube.com/watch?v=zOmEAxmI7rI)
 -   [GISRUK 2025 on Urban Morphology with Python](https://github.com/martinfleis/gisruk2025)
+-   [WRSA 2025](https://github.com/sjsrey/pysal-workshop-wrsa25)
+-   [NARSC 2024](https://github.com/sjsrey/workshop-pysal-narsc24)
+-   [WRSA 2024](https://github.com/sjsrey/workshop-pysal-wrsa24)
+-   [NARSC & SEA 2023: Spatial Analysis and Econometrics with PySAL](https://github.com/knaaptime/workshop-pysal-narsc23)
+-   [SciPy 2022: Spatial and Urban Data Science with PySAL](https://www.youtube.com/watch?v=4AHJVMs7iH4)
+-   [NARSC 2022: Spatial and Urban Data Science](https://github.com/knaaptime/pysal-narsc22)
+-   [NARSC 2021: PySAL and geosnap](https://github.com/sjsrey/pysalgeosnapnarsc21)
 -   [SciPy India 2020](https://github.com/sjsrey/2020-scipy-india)
 -   [SpatialAPI 2020](https://www.youtube.com/watch?v=xhZ1Tl6BBwk&feature=youtu.be)
 -   [NARSC 2020](https://github.com/sjsrey/pysal-narsc20)
@@ -59,15 +71,3 @@ workshops, tutorials, and presentations:
 -   [PyCon 2012
     US](http://pyvideo.org/video/676/python-for-data-lovers-explore-it-analyze-it-m)
 -   [SciPy 2009](https://archive.org/details/scipy09_day2_10-Serge_Rey)
-
-
-
-## PySAL [Notebooks Project](https://pysal.github.io/notebooks)
-
-The PySAL Notebooks project is a work in progress bringing together a collection of tutorial materials from across the library. The live version is available [here](https://pysal.github.io/notebooks)
-
-<br>
-
-![](/pysal-notebooks.png)
-
-
