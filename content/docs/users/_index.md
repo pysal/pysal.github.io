@@ -68,15 +68,3 @@ workshops, tutorials, and presentations:
 -   [PyCon 2012
     US](http://pyvideo.org/video/676/python-for-data-lovers-explore-it-analyze-it-m)
 -   [SciPy 2009](https://archive.org/details/scipy09_day2_10-Serge_Rey)
-
-
-
-## PySAL [Notebooks Project](https://pysal.github.io/notebooks)
-
-The PySAL Notebooks project is a work in progress bringing together a collection of tutorial materials from across the library. The live version is available [here](https://pysal.github.io/notebooks)
-
-<br>
-
-![](/pysal-notebooks.png)
-
-
