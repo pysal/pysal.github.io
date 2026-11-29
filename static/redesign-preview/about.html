@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>About PySAL (redesign preview)</title>
+<link rel="icon" href="pysal-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00718A}a:hover{color:#004F61}
+</style>
+</head>
+<body>
+<div style="font: 500 13px/1.4 Inter, system-ui, sans-serif; background: #FFF4D6; color: #4A3B00; border-bottom: 1px solid #E8D48A; padding: 8px 16px; text-align: center">
+Redesign preview: a static snapshot of the proposed pysal.org, not the live site. Links to other sites are real; content is draft. Two styles to compare: <a href="index.html" style="color: inherit">current design</a> · <a href="index-material.html" style="color: inherit">Material (docs look)</a>.
+</div>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #14232B; background: #FFFFFF; width: 100%; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DDE3E6; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14232B">
+<img src="pysal-icon.png" alt="" width="36" height="36" style="display: block">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">PySAL</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="packages.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Packages</a>
+<a href="learn.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Learn</a>
+<a href="news.html" style="color: #14232B; text-decoration: none; padding: 10px 0">News</a>
+<a href="index.html#community" style="color: #14232B; text-decoration: none; padding: 10px 0">Community</a>
+<a href="about.html" aria-current="page" style="color: #00718A; text-decoration: none; padding: 10px 0; box-shadow: inset 0 -2px 0 #00718A">About</a>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="https://github.com/pysal" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">GitHub</a>
+<a href="https://discord.gg/BxFTEPFFZn" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">Discord</a>
+</div>
+</nav>
+</header>
+
+<section style="background: #F5F8F9; border-bottom: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: end">
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; letter-spacing: -1.2px">About PySAL</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #3F5059; max-width: 680px">PySAL is an open-source project supporting spatial data science. Since 2005 it has grown from one library into a federation of packages, built by a distributed community and governed in the open.</p>
+</div>
+<nav aria-label="In this section" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 500">
+<a href="#how" style="padding: 8px 0">How the project works</a>
+<a href="#history" style="padding: 8px 0">History</a>
+<a href="team.html" style="padding: 8px 0">Team</a>
+<a href="#cite" style="padding: 8px 0">Citing PySAL</a>
+</nav>
+</div>
+</section>
+
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px">
+<h2 style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.6px">How the project works</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<a href="https://github.com/pysal/pysal/blob/main/LICENSE.txt" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid #DDE3E6; border-radius: 14px; text-decoration: none; color: #14232B">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px">Open source</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A5A63">Released under the BSD 3-Clause license. Every official repository is public on GitHub.</span>
+</a>
+<a href="https://github.com/pysal/governance" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid #DDE3E6; border-radius: 14px; text-decoration: none; color: #14232B">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px">Governed by consensus</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A5A63">Decisions follow a documented consensus process, open to every contributor.</span>
+</a>
+<a href="https://github.com/orgs/pysal/discussions/1278" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid #DDE3E6; border-radius: 14px; text-decoration: none; color: #14232B">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px">Monthly meetings</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A5A63">Developers meet on the second Thursday of each month. The agenda is on GitHub Discussions.</span>
+</a>
+<a href="https://github.com/pysal/governance/blob/master/conduct/code_of_conduct.rst" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid #DDE3E6; border-radius: 14px; text-decoration: none; color: #14232B">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px">Code of conduct</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A5A63">An open, collaborative, empathetic and inquisitive environment for everyone who takes part.</span>
+</a>
+</div>
+</section>
+
+<section id="history" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 72px">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.6px">History</h2>
+<p style="margin: 0 0 32px; font-size: 16px; color: #4A5A63">Two decades of spatial analysis in Python.</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{ timeline }}" as="e" hint-placeholder-count="8">
+<li style="display: flex; gap: 24px">
+<div style="flex: 0 0 64px; padding-top: 2px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #00718A">{{ e.year }}</div>
+<div style="flex: 0 0 16px; display: flex; flex-direction: column; align-items: center">
+<span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: {{ e.dot }}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 1px #B9C5CB; margin-top: 6px"></span>
+<span aria-hidden="true" style="flex: 1 1 auto; width: 2px; background: #DDE3E6"></span>
+</div>
+<div style="flex: 1 1 auto; min-width: 0; padding-bottom: 28px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 600; font-size: 17px">{{ e.title }}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A5A63">{{ e.body }}</span>
+<sc-if value="{{ e.hasSource }}" hint-placeholder-val="{{ false }}">
+<a href="{{ e.href }}" style="font-size: 14px; font-weight: 500">{{ e.source }}</a>
+</sc-if>
+</div>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-wrap: wrap; gap: 24px">
+<a href="team.html" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 32px; border-radius: 16px; background: #14232B; color: #FFFFFF; text-decoration: none">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #5FC9E0">Team</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px">Meet the core developers and alumni →</span>
+</a>
+<div id="cite" style="flex: 2 1 520px; min-width: 0; padding: 32px; border-radius: 16px; background: #F5F8F9; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #00718A">Citing PySAL</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Rey, S. J., Anselin, L., Amaral, P., Arribas-Bel, D., Cortes, R. X., Gaboardi, J. D., Kang, W., Knaap, E., Li, Z., Lumnitz, S., Oshan, T. M., Shao, H., &amp; Wolf, L. J. (2022). The PySAL ecosystem: Philosophy and implementation. <em>Geographical Analysis</em>, 54(3), 467–487.</p>
+</div>
+</section>
+
+<section aria-labelledby="funders" style="border-top: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 20px">
+<h2 id="funders" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #4A5A63">Funding &amp; partners</h2>
+<p style="margin: 0; font-size: 15px; color: #4A5A63">National Science Foundation · NumFOCUS · San Diego State University · NITC · National Academies · Utah Transit Authority · US DOT</p>
+</div>
+</section>
+
+<footer style="background: #14232B; color: #C5D3D9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+<span>© PySAL Developers · BSD 3-Clause · NumFOCUS affiliated project</span>
+<a href="index.html" style="color: #C5D3D9">Back to home</a>
+</div>
+</footer>
+
+</div>
+</script>
+<script src="preview.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const DOT = { origin: '#00A8CC', release: '#1D4E89', community: '#E07B39', honor: '#8A3A0C' };
+    const timeline = [
+      ['2005', 'origin', 'PySAL is founded', 'Serge Rey and Luc Anselin begin PySAL as a collaboration, later announced in the Review of Regional Studies.', 'Rey & Anselin (2007), PySAL: A Python library of spatial analytical methods', 'https://rrs.scholasticahq.com/article/8285-pysal-a-python-library-of-spatial-analytical-methods'],
+      ['2010', 'release', 'First formal release', 'PySAL 1.0.0 ships on July 31, 2010, on Google Code. Releases 1.1 (February 2011) and 1.2 (July 2011) set the six-month cycle the project still follows.', 'PySAL 1.0.0 downloads on the Google Code archive', 'https://code.google.com/archive/p/pysal/downloads?page=2'],
+      ['2018', 'release', 'A federation of packages', 'PySAL is restructured as a meta-package bringing together independently released packages for spatial data science.'],
+      ['2019', 'community', 'NumFOCUS affiliation', 'PySAL becomes a NumFOCUS affiliated project and takes part in Google Summer of Code.'],
+      ['2021', 'community', 'The ecosystem paper, and momepy joins', 'The PySAL ecosystem: philosophy and implementation is published in Geographical Analysis, and momepy joins the federation.'],
+      ['2023', 'release', 'Geographic Data Science with Python', 'The open textbook built on PySAL is published by CRC Press.'],
+      ['2024', 'honor', 'NSF POSE award', 'National Science Foundation support to grow the open-source ecosystem for spatial data science.'],
+      ['2025', 'honor', 'Scientific Python core project', 'PySAL joins NumPy, SciPy, pandas and scikit-learn on the Scientific Python core projects list.'],
+      ['2026', 'honor', 'Hidden REF award', 'GeoPandas and PySAL win the Applications of Research category at the Hidden REF Competition.']
+    ].map(([year, kind, title, body, source, href]) => ({ year, title, body, dot: DOT[kind], source: source || '', href: href || '', hasSource: !!href }));
+    return { timeline };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PySAL packages (redesign preview)</title>
+<link rel="icon" href="pysal-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00718A}a:hover{color:#004F61}
+</style>
+</head>
+<body>
+<div style="font: 500 13px/1.4 Inter, system-ui, sans-serif; background: #FFF4D6; color: #4A3B00; border-bottom: 1px solid #E8D48A; padding: 8px 16px; text-align: center">
+Redesign preview: a static snapshot of the proposed pysal.org, not the live site. Links to other sites are real; content is draft. Two styles to compare: <a href="index.html" style="color: inherit">current design</a> · <a href="index-material.html" style="color: inherit">Material (docs look)</a>.
+</div>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #14232B; background: #FFFFFF; width: 100%; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DDE3E6; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14232B">
+<img src="pysal-icon.png" alt="" width="36" height="36" style="display: block">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">PySAL</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="packages.html" aria-current="page" style="color: #00718A; text-decoration: none; padding: 10px 0; box-shadow: inset 0 -2px 0 #00718A">Packages</a>
+<a href="learn.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Learn</a>
+<a href="news.html" style="color: #14232B; text-decoration: none; padding: 10px 0">News</a>
+<a href="index.html#community" style="color: #14232B; text-decoration: none; padding: 10px 0">Community</a>
+<a href="about.html" style="color: #14232B; text-decoration: none; padding: 10px 0">About</a>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="https://github.com/pysal" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">GitHub</a>
+<a href="https://discord.gg/BxFTEPFFZn" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">Discord</a>
+</div>
+</nav>
+</header>
+
+<section style="background: #F5F8F9; border-bottom: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; letter-spacing: -1.2px">Packages</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3F5059; max-width: 620px">Eighteen actively maintained packages that share one foundation. Install only what you need, or everything at once.</p>
+</div>
+<div style="flex: 0 1 420px; min-width: 0; background: #14232B; color: #E8F4F7; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #9FB3BC"><span>Meta-package</span><span>pysal 26.07 · Jul 2026</span></div>
+<code style="font-family: 'JetBrains Mono', monospace; font-size: 15px"><span style="color: #5FC9E0">$</span> pip install pysal</code>
+<code style="font-family: 'JetBrains Mono', monospace; font-size: 15px"><span style="color: #5FC9E0">$</span> conda install -c conda-forge pysal</code>
+<a href="https://github.com/conda-forge/pysal-feedstock" style="font-size: 13px; color: #5FC9E0">conda-forge feedstock</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 28px">
+<div role="group" aria-label="Filter by layer" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="ch" hint-placeholder-count="5">
+<button aria-pressed="{{ ch.pressed }}" onClick="{{ ch.pick }}" style="{{ ch.style }}">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: {{ ch.color }}"></span>{{ ch.label }} <span style="opacity: 0.75">{{ ch.count }}</span>
+</button>
+</sc-for>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; flex: 0 1 340px; min-width: 240px; min-height: 46px; padding: 0 14px; border: 1px solid #B9C5CB; border-radius: 10px; background: #FFFFFF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5A63" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search packages</span>
+<input type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search methods, e.g. Geary, max-p, GWR" style="flex: 1 1 auto; min-width: 0; border: 0; outline: none; font: 400 15px Inter, sans-serif; color: #14232B; background: transparent">
+</label>
+</div>
+
+<p style="margin: 0 0 16px; font-size: 14px; color: #4A5A63">{{ summary }}</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px">
+<sc-for list="{{ shown }}" as="p" hint-placeholder-count="9">
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #DDE3E6; border-radius: 14px; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 20px">{{ p.name }}</h2>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #3F5059"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{ p.color }}"></span>{{ p.layerLabel }}</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F5059; flex: 1 1 auto">{{ p.desc }}</p>
+<sc-if value="{{ p.hasHits }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 10px 12px; border-radius: 8px; background: #E3F5F9; font-size: 14px; line-height: 1.45; color: #14232B"><span style="font-weight: 600; color: #00566A">Matches:</span> {{ p.hitText }}</p>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #4A5A63">
+<span style="font-family: 'JetBrains Mono', monospace; color: #14232B; background: #F0F3F5; padding: 3px 8px; border-radius: 6px">{{ p.version }}</span>
+<span>{{ p.date }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid #EDF1F3; padding-top: 14px">
+<a href="{{ p.docs }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #00718A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Docs</a>
+<a href="{{ p.gh }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">GitHub</a>
+<a href="{{ p.pypi }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">PyPI</a>
+<a href="{{ p.feedstock }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">conda-forge</a>
+</div>
+</article>
+</sc-for>
+</div>
+
+<section aria-labelledby="archived" style="margin-top: 56px; padding-top: 32px; border-top: 1px solid #DDE3E6">
+<h2 id="archived" style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Archived</h2>
+<p style="margin: 0 0 18px; font-size: 15px; color: #4A5A63">No longer maintained. They still install from PyPI, but get no fixes or releases.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px">
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px dashed #B9C5CB; border-radius: 12px; background: #F5F8F9">
+<span style="display: flex; justify-content: space-between; gap: 12px"><a href="https://github.com/pysal/spvcm" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 16px">spvcm</a><span style="font-size: 13px; color: #4A5A63">0.3.0 · archived Jul 2024</span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #3F5059">Gibbs sampling for spatially correlated variance components (multilevel) models.</span>
+<a href="https://github.com/conda-forge/spvcm-feedstock" style="font-size: 13px; font-weight: 500">conda-forge feedstock</a>
+</li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px dashed #B9C5CB; border-radius: 12px; background: #F5F8F9">
+<span style="display: flex; justify-content: space-between; gap: 12px"><a href="https://github.com/pysal/legendgram" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 16px">legendgram</a><span style="font-size: 13px; color: #4A5A63">0.0.3 · archived Jul 2025</span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #3F5059">Map legends that show the distribution of values behind each colour.</span>
+<a href="https://github.com/conda-forge/legendgram-feedstock" style="font-size: 13px; font-weight: 500">conda-forge feedstock</a>
+</li>
+</ul>
+</section>
+
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px; text-align: center; border: 1px dashed #B9C5CB; border-radius: 14px; color: #4A5A63">No packages match. On the real site this would fall back to searching every package's API docs. <button onClick="{{ reset }}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #00718A; font: 600 15px Inter, sans-serif; cursor: pointer">Clear filters</button></div>
+</sc-if>
+</section>
+
+<footer style="background: #14232B; color: #C5D3D9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+<span>© PySAL Developers · BSD 3-Clause · NumFOCUS affiliated project</span>
+<span>Versions update nightly from GitHub releases</span>
+</div>
+</footer>
+
+</div>
+</script>
+<script src="preview.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { layer: 'all', query: '' };
+  }
+  renderVals() {
+    const COLORS = { lib: '#00A8CC', explore: '#E07B39', model: '#1D4E89', viz: '#8E9BA3' };
+    const LABELS = { lib: 'Lib', explore: 'Explore', model: 'Model', viz: 'Viz' };
+    const docsUrl = { momepy: 'https://docs.momepy.org' };
+    const raw = [
+      ['libpysal', 'lib', 'Core data structures: spatial weights and graphs, file I/O, and computational geometry.', '4.15.1', 'Oct 2026', 'spatial weights, Graph, Queen, Rook, contiguity, KNN, k-nearest neighbors, DistanceBand, Kernel weights, block weights, spatial lag, alpha shapes, minimum spanning tree, GAL, GWT, shapefile, example datasets'],
+      ['esda', 'explore', 'Global and local spatial autocorrelation for continuous and binary data.', '2.10.0', 'Jun 2026', "Moran's I, Local Moran, LISA, Geary's C, Local Geary, Getis-Ord G, Gi*, hot spots, cold spots, join counts, bivariate Moran, Moran rate, Lee's L, LOSH, rate smoothing, empirical Bayes, shape statistics, A-DBSCAN, silhouettes, boundary strength"],
+      ['giddy', 'explore', 'Distribution dynamics: spatial Markov chains, rank mobility, directional LISA.', '2.3.9', 'Jul 2026', "Markov chain, spatial Markov, LISA Markov, rank Markov, Kendall's tau, spatial tau, theta, rank mobility, directional LISA, rose diagram, sequence analysis, optimal matching, ergodic"],
+      ['inequality', 'explore', 'Inequality over space and time, including Theil and Gini decompositions.', '1.2.0', 'Sep 2026', 'Theil, Theil decomposition, Gini, spatial Gini, Atkinson, Wolfson, Pengram, sigma convergence, interregional inequality'],
+      ['pointpats', 'explore', 'Point pattern analysis: centrography, quadrat tests, distance statistics.', '2.6.0', 'Jun 2026', "Ripley's K, L function, G function, F function, J function, quadrat test, CSR, Poisson process, mean center, standard distance, standard deviational ellipse, convex hull, minimum bounding rectangle, nearest neighbor"],
+      ['segregation', 'explore', 'Over 40 segregation indices with inference, decomposition and spatial variants.', '2.6.0', 'Sep 2026', 'dissimilarity index, isolation, exposure, entropy, multigroup, local segregation, spatial proximity, relative centralization, decomposition, Lorenz curve, inference'],
+      ['spaghetti', 'explore', 'Analysis on networks: shortest paths, snapping points, network K-functions.', '1.7.6', 'Jun 2024', 'network, shortest path, Dijkstra, snapping, network K function, cross function, connected components, regular lattice, minimum spanning tree, network distance'],
+      ['momepy', 'explore', 'Urban morphometrics: quantitative analysis of urban form.', '1.0.0', 'Jul 2026', 'urban morphology, buildings, street network, morphological tessellation, centrality, closeness, betweenness, compactness, orientation, shape index, coverage, density'],
+      ['access', 'model', 'Spatial accessibility measures, including RAAM and classic access models.', '1.1.10.post3', 'Dec 2025', 'RAAM, two-step floating catchment, 2SFCA, E2SFCA, gravity model, floating catchment, travel time, supply and demand'],
+      ['mgwr', 'model', 'Single- and multiscale geographically weighted regression.', '2.2.1', 'Jan 2024', 'GWR, MGWR, geographically weighted regression, bandwidth selection, Sel_BW, local regression, spatially varying coefficients'],
+      ['spglm', 'model', 'Sparse generalized linear models: Gaussian, Poisson and logistic.', '1.1.0', 'Oct 2023', 'GLM, generalized linear model, Poisson regression, logistic regression, Gaussian, sparse matrices, IRLS'],
+      ['spint', 'model', 'Spatial interaction models: gravity, production- and attraction-constrained.', '1.1.0', 'Jun 2026', 'gravity model, spatial interaction, production-constrained, attraction-constrained, doubly constrained, flows, origin-destination, OD matrix'],
+      ['spml', 'model', 'Spatial machine learning, including geographically weighted models (formerly gwlearn).', '0.2.2', 'Jun 2026', 'machine learning, geographically weighted, random forest, gradient boosting, logistic regression, local models, scikit-learn, gwlearn'],
+      ['spopt', 'model', 'Spatial optimization: regionalization, facility location, transportation.', '0.8.0', 'Oct 2026', 'regionalization, max-p, SKATER, AZP, REDCAP, Ward, spectral clustering, facility location, p-median, p-center, p-dispersion, MCLP, LSCP, coverage, transportation problem'],
+      ['spreg', 'model', 'Spatial econometrics: spatial lag, error and regimes regression models.', '1.9.2', 'Nov 2026', 'OLS, spatial lag, spatial error, SAR, SEM, SLX, spatial Durbin, GM_Lag, ML_Lag, ML_Error, GMM, two-stage least squares, 2SLS, regimes, panel, SUR, Lagrange multiplier, LM tests, diagnostics, heteroskedasticity'],
+      ['tobler', 'model', 'Areal interpolation and dasymetric mapping between incompatible zones.', '0.14.1', 'Nov 2026', 'areal interpolation, area-weighted interpolation, dasymetric, pycnophylactic, harmonize, raster, H3, hexagons'],
+      ['mapclassify', 'viz', 'Choropleth classification: fifteen schemes including Fisher–Jenks and quantiles.', '2.11.0', 'Aug 2026', 'Fisher-Jenks, natural breaks, Jenks-Caspall, quantiles, equal interval, box plot, head/tail breaks, max breaks, percentiles, std mean, user defined, greedy coloring'],
+      ['splot', 'viz', 'Statistical visualization for spatial analysis: Moran plots, LISA maps and more.', '1.1.7', 'Sep 2024', 'Moran scatterplot, LISA cluster map, spatial weights plot, value-by-alpha, choropleth, rose diagram plot']
+    ];
+    const norm = (s) => s.toLowerCase().replace(/['’]s\b/g, '').replace(/[^a-z0-9*]+/g, ' ').trim();
+    const pkgs = raw.map(([name, layer, desc, version, date, kw]) => ({
+      name, layer, desc, version, date,
+      keywords: kw.split(', '),
+      color: COLORS[layer], layerLabel: LABELS[layer],
+      docs: docsUrl[name] || ('https://pysal.org/' + name + '/'),
+      gh: 'https://github.com/pysal/' + name,
+      pypi: 'https://pypi.org/project/' + name + '/',
+      feedstock: 'https://github.com/conda-forge/' + name + '-feedstock'
+    }));
+
+    const q = norm(this.state.query);
+    const hits = (p) => p.keywords.filter((k) => norm(k).includes(q));
+    const score = (p) => !q ? 1 : norm(p.name).includes(q) ? 3 : hits(p).length ? 2 : norm(p.desc).includes(q) ? 1 : 0;
+    const matchQ = (p) => score(p) > 0;
+    const shown = pkgs
+      .filter((p) => (this.state.layer === 'all' || p.layer === this.state.layer) && matchQ(p))
+      .map((p) => { const h = q ? hits(p) : []; return Object.assign({}, p, { hasHits: h.length > 0, hitText: h.join(' · '), s: score(p) }); })
+      .sort((a, b) => b.s - a.s);
+
+    const chipBase = 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font: 500 14px Inter, sans-serif; cursor: pointer; ';
+    const chips = [['all', 'All', '#14232B'], ['lib', 'Lib', COLORS.lib], ['explore', 'Explore', COLORS.explore], ['model', 'Model', COLORS.model], ['viz', 'Viz', COLORS.viz]].map(([id, label, color]) => {
+      const on = this.state.layer === id;
+      return {
+        label, color: on && id === 'all' ? '#FFFFFF' : color,
+        count: pkgs.filter((p) => (id === 'all' || p.layer === id) && matchQ(p)).length,
+        pressed: on ? 'true' : 'false',
+        style: chipBase + (on ? 'background: #14232B; color: #FFFFFF; border: 1px solid #14232B' : 'background: #FFFFFF; color: #14232B; border: 1px solid #B9C5CB'),
+        pick: () => this.setState({ layer: id })
+      };
+    });
+
+    return {
+      chips,
+      shown,
+      query: this.state.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      empty: shown.length === 0,
+      reset: () => this.setState({ layer: 'all', query: '' }),
+      summary: 'Showing ' + shown.length + ' of ' + pkgs.length + ' packages'
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
