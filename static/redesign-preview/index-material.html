@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PySAL home (Material) (redesign preview)</title>
+<link rel="icon" href="pysal-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#4051B5}a:hover{color:#303F9F}
+</style>
+</head>
+<body>
+<div style="font: 500 13px/1.4 Inter, system-ui, sans-serif; background: #FFF4D6; color: #4A3B00; border-bottom: 1px solid #E8D48A; padding: 8px 16px; text-align: center">
+Redesign preview: a static snapshot of the proposed pysal.org, not the live site. Links to other sites are real; content is draft. Two styles to compare: <a href="index.html" style="color: inherit">current design</a> · <a href="index-material.html" style="color: inherit">Material (docs look)</a>.
+</div>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+<div style="font-family: Roboto, system-ui, sans-serif; color: #212121; background: #FFFFFF; width: 100%; min-height: 100vh">
+
+<!-- NAV -->
+<header style="background: #000000; color: #FFFFFF; box-shadow: 0 0 4px rgba(0,0,0,.1), 0 4px 8px rgba(0,0,0,.2)">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+<a href="index-material.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
+<img src="pysal-icon.png" alt="" width="32" height="32" style="display: block">
+<span style="font-weight: 700; font-size: 20px">PySAL</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 0 22px; flex: 1 1 auto; font-size: 15px">
+<a href="packages-material.html" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">Packages</a>
+<a href="learn.html" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">Learn</a>
+<a href="news.html" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">News</a>
+<a href="index-material.html#community" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">Community</a>
+<a href="about.html" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">About</a>
+</div>
+<a href="packages-material.html" style="display: flex; align-items: center; gap: 10px; min-width: 220px; min-height: 40px; padding: 0 12px; border-radius: 4px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.75); text-decoration: none; font-size: 15px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>Search packages</a>
+<a href="https://github.com/pysal" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #FFFFFF; text-decoration: none; font-size: 13px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg>pysal</a>
+<a href="https://discord.gg/BxFTEPFFZn" style="display: inline-flex; align-items: center; min-height: 40px; color: rgba(255,255,255,.75); text-decoration: none; font-size: 13px">Discord</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section style="background: #F5F5F5; border-bottom: 1px solid #E0E0E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #4051B5">Python Spatial Analysis Library</p>
+<h1 style="margin: 0; font-family: Roboto, sans-serif; font-weight: 300; font-size: 56px; line-height: 1.05; ; color: #616161">Open-source spatial data science for Python</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #616161; max-width: 560px">A family of 18 packages for spatial weights and graphs, exploratory analysis, spatial econometrics, optimization and visualization. Built on the scientific Python stack, developed in the open since 2005.</p>
+
+<div style="background: #212121; border-radius: 4px; overflow: hidden; max-width: 520px">
+<div role="tablist" aria-label="Install method" style="display: flex; border-bottom: 1px solid #424242">
+<button role="tab" aria-selected="{{ pipSelected }}" onClick="{{ pickPip }}" style="{{ pipTabStyle }}">pip</button>
+<button role="tab" aria-selected="{{ condaSelected }}" onClick="{{ pickConda }}" style="{{ condaTabStyle }}">conda</button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 18px 20px">
+<code style="flex: 1 1 auto; font-family: 'Roboto Mono', monospace; font-size: 16px; color: #E8EAF6"><span style="color: #8C9EFF">$</span> {{ installCmd }}</code>
+<button onClick="{{ copy }}" aria-label="Copy install command" style="min-height: 44px; padding: 0 14px; border-radius: 4px; border: 1px solid #484848; background: transparent; color: #E8EAF6; font: 500 14px Roboto, sans-serif; cursor: pointer">{{ copyLabel }}</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="learn.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 4px; background: #4051B5; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px">Get started</a>
+<a href="packages-material.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 4px; background: #FFFFFF; border: 1px solid #BDBDBD; color: #212121; text-decoration: none; font-weight: 600; font-size: 16px">Browse packages</a>
+</div>
+</div>
+
+<figure style="flex: 1 1 480px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; align-items: center">
+<div style="position: relative; width: 510px; height: 300px; max-width: 100%" aria-hidden="true">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="40">
+<div style="position: absolute; left: {{ c.x }}px; top: {{ c.y }}px; width: 28px; height: 32px; background: {{ c.fill }}; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)"></div>
+</sc-for>
+</div>
+<figcaption style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 13px; color: #616161">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #B4410F"></span>High–High</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #1D4E89"></span>Low–Low</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #F2A56B"></span>High–Low</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #8DB8DA"></span>Low–High</span>
+<span style="width: 100%; text-align: center">Local Moran's I cluster map, computed with <code style="font-family: 'Roboto Mono', monospace">esda</code></span>
+</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- FACTS STRIP -->
+<section aria-label="Project facts" style="border-bottom: 1px solid #E0E0E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">
+<div><div style="font-family: Roboto, sans-serif; font-size: 28px; font-weight: 300">18</div><div style="font-size: 14px; color: #616161">packages in the federation</div></div>
+<div><div style="font-family: Roboto, sans-serif; font-size: 28px; font-weight: 300">Since 2005</div><div style="font-size: 14px; color: #616161">founded by Rey &amp; Anselin</div></div>
+<div><div style="font-family: Roboto, sans-serif; font-size: 28px; font-weight: 300">Twice yearly</div><div style="font-family: Roboto, sans-serif; font-size: 14px; color: #616161">meta-package releases (latest 26.07)</div></div>
+<div><div style="font-family: Roboto, sans-serif; font-size: 28px; font-weight: 300">BSD-3</div><div style="font-size: 14px; color: #616161">licensed, governed by consensus</div></div>
+</div>
+</section>
+
+<!-- TASKS -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 36px">
+<div>
+<h2 style="margin: 0 0 8px; font-family: Roboto, sans-serif; font-size: 38px; font-weight: 300">What do you want to do?</h2>
+<p style="margin: 0; font-size: 17px; color: #616161">Start from the question, not the package name.</p>
+</div>
+<a href="packages-material.html" style="font-weight: 600; font-size: 15px">All 18 packages →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px">
+<sc-for list="{{ tasks }}" as="t" hint-placeholder-count="6">
+<a href="packages-material.html" style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid #E0E0E0; border-radius: 4px; text-decoration: none; color: #212121; background: #FFFFFF">
+<div style="width: 44px; height: 44px; border-radius: 4px; background: #E8EAF6; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4051B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"></path></svg>
+</div>
+<h3 style="margin: 0; font-family: Roboto, sans-serif; font-size: 21px; font-weight: 500">{{ t.title }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #616161; flex: 1 1 auto">{{ t.body }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ t.pkgs }}" as="p" hint-placeholder-count="2">
+<span style="font-family: 'Roboto Mono', monospace; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #F5F5F5; color: #212121">{{ p }}</span>
+</sc-for>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- LAYERS -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 88px">
+<div style="border-radius: 4px; background: #212121; color: #FFFFFF; padding: 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0 0 12px; font-family: Roboto, sans-serif; font-size: 32px; font-weight: 300">Four layers, one ecosystem</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #BDBDBD">Every package shares <code style="font-family: 'Roboto Mono', monospace; color: #FFFFFF">libpysal</code>'s weights and graph structures, so results flow from exploration to models to maps. Install one package, or all of them with the <code style="font-family: 'Roboto Mono', monospace; color: #FFFFFF">pysal</code> meta-package.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<sc-for list="{{ layers }}" as="l" hint-placeholder-count="4">
+<a href="packages-material.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 4px; background: #2C2C2C; color: #FFFFFF; text-decoration: none; border-top: 4px solid {{ l.color }}">
+<span style="font-family: Roboto, sans-serif; font-weight: 500; font-size: 20px">{{ l.name }}</span>
+<span style="font-size: 14px; color: #BDBDBD">{{ l.count }}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- NEWS -->
+<section id="news" style="background: #F5F5F5; border-top: 1px solid #E0E0E0; border-bottom: 1px solid #E0E0E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 2 1 560px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px">
+<h2 style="margin: 0; font-family: Roboto, sans-serif; font-size: 32px; font-weight: 300">Highlights</h2>
+<a href="news.html" style="font-weight: 600; font-size: 15px">All news →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{ highlights }}" as="h" hint-placeholder-count="3">
+<a href="{{ h.href }}" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 4px; background: #FFFFFF; border: 1px solid #E0E0E0; text-decoration: none; color: #212121">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #4051B5">{{ h.kind }}</span>
+<span style="font-family: Roboto, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.25">{{ h.title }}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #616161">{{ h.body }}</span>
+<span style="font-size: 13px; color: #757575; margin-top: auto">{{ h.date }}</span>
+</a>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0 0 28px; font-family: Roboto, sans-serif; font-size: 22px; font-weight: 500">Recent releases</h2>
+<ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 4px">
+<sc-for list="{{ releases }}" as="r" hint-placeholder-count="6">
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #EEEEEE">
+<a href="{{ r.href }}" style="font-family: 'Roboto Mono', monospace; font-size: 14px; color: #212121; text-decoration: none"><strong style="font-weight: 500">{{ r.pkg }}</strong> <span style="color: #4051B5">{{ r.v }}</span></a>
+<span style="font-size: 13px; color: #757575; white-space: nowrap">{{ r.date }}</span>
+</li>
+</sc-for>
+</ul>
+<p style="margin: 12px 0 0; font-size: 13px; color: #757575">Updated automatically from GitHub releases.</p>
+</div>
+</div>
+</section>
+
+<!-- LEARN + CITE -->
+<section id="learn" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 460px; min-width: 0; padding: 36px; border-radius: 4px; border: 1px solid #E0E0E0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #4051B5">Learn</span>
+<h2 style="margin: 0; font-family: Roboto, sans-serif; font-size: 28px; font-weight: 300">Geographic Data Science with Python</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #616161">The open textbook by Rey, Arribas-Bel and Wolf teaches spatial data science end to end with PySAL. Free to read online, in print from CRC Press.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="https://geographicdata.science/book/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px; background: #4051B5; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Read the book</a>
+<a href="learn.html#workshops" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px; border: 1px solid #BDBDBD; color: #212121; text-decoration: none; font-weight: 600; font-size: 15px">Courses &amp; workshops</a>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; padding: 36px; border-radius: 4px; background: #F5F5F5; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #4051B5">Cite PySAL</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">Rey, S. J., Anselin, L., Amaral, P., Arribas-Bel, D., Cortes, R. X., Gaboardi, J. D., Kang, W., Knaap, E., Li, Z., Lumnitz, S., Oshan, T. M., Shao, H., &amp; Wolf, L. J. (2022). The PySAL ecosystem: Philosophy and implementation. <em>Geographical Analysis</em>, 54(3), 467–487.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<button style="min-height: 44px; padding: 0 18px; border-radius: 4px; border: 1px solid #BDBDBD; background: #FFFFFF; color: #212121; font: 600 15px Roboto, sans-serif; cursor: pointer">Copy BibTeX</button>
+<a href="#learn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; font-size: 15px">Package-specific citations →</a>
+</div>
+</div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 88px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<a href="https://discord.gg/BxFTEPFFZn" style="padding: 28px; border-radius: 4px; border: 1px solid #E0E0E0; text-decoration: none; color: #212121; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Roboto, sans-serif; font-weight: 500; font-size: 20px">Join the Discord</span>
+<span style="font-size: 15px; line-height: 1.5; color: #616161">Day-to-day discussion between users and developers.</span>
+</a>
+<a href="https://github.com/orgs/pysal/discussions/1278" style="padding: 28px; border-radius: 4px; border: 1px solid #E0E0E0; text-decoration: none; color: #212121; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Roboto, sans-serif; font-weight: 500; font-size: 20px">Monthly dev meetings</span>
+<span style="font-size: 15px; line-height: 1.5; color: #616161">Second Thursday of every month. Agenda and discussion on GitHub.</span>
+</a>
+<a href="https://github.com/pysal/pysal/wiki" style="padding: 28px; border-radius: 4px; border: 1px solid #E0E0E0; text-decoration: none; color: #212121; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Roboto, sans-serif; font-weight: 500; font-size: 20px">Contribute</span>
+<span style="font-size: 15px; line-height: 1.5; color: #616161">Development guidelines, good first issues and mentoring.</span>
+</a>
+</div>
+</section>
+
+<!-- FUNDERS -->
+<section aria-labelledby="funders" style="border-top: 1px solid #E0E0E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 24px">
+<h2 id="funders" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #616161">Funding &amp; partners</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{ funders }}" as="f" hint-placeholder-count="7">
+<a href="{{ f.href }}" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 22px; border-radius: 4px; background: #F5F5F5; color: #212121; text-decoration: none; font-weight: 600; font-size: 15px">{{ f.name }}</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about" style="background: #212121; color: #BDBDBD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 360px">
+<span style="font-family: Roboto, sans-serif; font-weight: 500; font-size: 20px; color: #FFFFFF">PySAL</span>
+<span style="line-height: 1.6">© PySAL Developers. Released under the BSD 3-Clause license. A NumFOCUS affiliated project.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="color: #FFFFFF; font-weight: 600">Project</span>
+<a href="about.html" style="color: #BDBDBD">About &amp; history</a>
+<a href="team.html" style="color: #BDBDBD">Team</a>
+<a href="https://github.com/pysal/governance" style="color: #BDBDBD">Governance</a>
+<a href="https://github.com/pysal/governance/blob/master/conduct/code_of_conduct.rst" style="color: #BDBDBD">Code of conduct</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="color: #FFFFFF; font-weight: 600">Elsewhere</span>
+<a href="https://github.com/pysal" style="color: #BDBDBD">GitHub</a>
+<a href="https://discord.gg/BxFTEPFFZn" style="color: #BDBDBD">Discord</a>
+<a href="https://pypi.org/project/pysal/" style="color: #BDBDBD">PyPI</a>
+<a href="https://anaconda.org/conda-forge/pysal" style="color: #BDBDBD">conda-forge</a>
+</div>
+</div>
+</div>
+</footer>
+
+</div>
+</script>
+<script src="preview.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { method: 'pip', copied: false };
+  }
+  renderVals() {
+    const pip = this.state.method === 'pip';
+    const tabBase = 'min-height: 44px; padding: 0 20px; border: 0; background: transparent; font: 500 14px Roboto, sans-serif; cursor: pointer; ';
+    const on = tabBase + 'color: #FFFFFF; box-shadow: inset 0 -2px 0 #8C9EFF';
+    const off = tabBase + 'color: #9E9E9E';
+    const cmd = pip ? 'pip install pysal' : 'conda install -c conda-forge pysal';
+
+    const HH = '#B4410F', LL = '#1D4E89', HL = '#F2A56B', LH = '#8DB8DA', NS = '#E0E0E0';
+    const cells = [];
+    for (let r = 0; r < 10; r++) {
+      for (let c = 0; c < 17; c++) {
+        const d1 = (c - 4) * (c - 4) + (r - 3) * (r - 3) * 1.4;
+        const d2 = (c - 12.5) * (c - 12.5) + (r - 6.5) * (r - 6.5) * 1.4;
+        const field = Math.exp(-d1 / 7) - Math.exp(-d2 / 9);
+        const h = ((c * 73856093) ^ (r * 19349663)) >>> 0;
+        const n = h % 100;
+        let fill = NS;
+        if (field > 0.42) fill = HH;
+        else if (field < -0.42) fill = LL;
+        else if (field > 0.18 && n < 30) fill = LH;
+        else if (field < -0.18 && n < 30) fill = HL;
+        else if (n < 4) fill = HL;
+        else if (n > 96) fill = LH;
+        cells.push({ x: c * 30 + (r % 2 ? 15 : 0), y: r * 26.5, fill });
+      }
+    }
+
+    const icons = {
+      graph: 'M5 6a2 2 0 1 0 0-.01M19 6a2 2 0 1 0 0-.01M12 18a2 2 0 1 0 0-.01M7 6h10M6 8l5 8M18 8l-5 8',
+      target: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 11.5v1',
+      trend: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+      clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 3',
+      pin: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 6.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5',
+      grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'
+    };
+    const tasks = [
+      { title: 'Build spatial weights & graphs', body: 'Contiguity, distance and kernel weights, network graphs, and the I/O to read them from anything.', pkgs: ['libpysal'], icon: icons.graph },
+      { title: 'Find clusters & hot spots', body: 'Global and local spatial autocorrelation, with maps and plots that show where patterns are significant.', pkgs: ['esda', 'splot'], icon: icons.target },
+      { title: 'Model spatial relationships', body: 'Spatial econometrics, geographically weighted regression, and spatially aware machine learning.', pkgs: ['spreg', 'mgwr', 'spml'], icon: icons.trend },
+      { title: 'Track change over time', body: 'Spatial Markov chains, rank mobility, and how inequality evolves across regions.', pkgs: ['giddy', 'inequality'], icon: icons.clock },
+      { title: 'Optimize regions & locations', body: 'Regionalization, facility location, and measuring how accessible services are.', pkgs: ['spopt', 'access'], icon: icons.pin },
+      { title: 'Measure cities & neighborhoods', body: 'Urban morphometrics, segregation indices, and moving data between incompatible zones.', pkgs: ['momepy', 'segregation', 'tobler'], icon: icons.grid }
+    ];
+
+    return {
+      pipSelected: pip ? 'true' : 'false',
+      condaSelected: pip ? 'false' : 'true',
+      pipTabStyle: pip ? on : off,
+      condaTabStyle: pip ? off : on,
+      pickPip: () => this.setState({ method: 'pip', copied: false }),
+      pickConda: () => this.setState({ method: 'conda', copied: false }),
+      installCmd: cmd,
+      copyLabel: this.state.copied ? 'Copied' : 'Copy',
+      copy: () => {
+        try { navigator.clipboard && navigator.clipboard.writeText(cmd); } catch (e) {}
+        this.setState({ copied: true });
+      },
+      cells,
+      tasks,
+      layers: [
+        { name: 'Lib', count: '1 package', color: '#8C9EFF' },
+        { name: 'Explore', count: '7 packages', color: '#F2A56B' },
+        { name: 'Model', count: '8 packages', color: '#8DB8DA' },
+        { name: 'Viz', count: '2 packages', color: '#E0E0E0' }
+      ],
+      highlights: [
+        { kind: 'Award', title: 'Hidden REF award', body: 'GeoPandas and PySAL win the Applications of Research category at the Hidden REF Competition 2026.', date: 'Nov 27, 2026', href: 'https://hidden-ref.org/hidden-ref-competition/' },
+        { kind: 'Release', title: 'PySAL 26.07', body: 'The July meta-package release bundles the latest version of every federated package.', date: 'Jul 31, 2026', href: 'https://github.com/pysal/pysal/releases/tag/v26.07' },
+        { kind: 'Milestone', title: 'Scientific Python core project', body: 'PySAL joins NumPy, SciPy, pandas and scikit-learn on the core projects list.', date: 'Apr 10, 2025', href: 'https://scientific-python.org/specs/core-projects/' }
+      ],
+      releases: [
+        { pkg: 'tobler', v: '0.14.1', date: 'Nov 19', href: 'https://github.com/pysal/tobler/releases' },
+        { pkg: 'spreg', v: '1.9.2', date: 'Nov 9', href: 'https://github.com/pysal/spreg/releases' },
+        { pkg: 'libpysal', v: '4.15.1', date: 'Oct 22', href: 'https://github.com/pysal/libpysal/releases' },
+        { pkg: 'spopt', v: '0.8.0', date: 'Oct 2', href: 'https://github.com/pysal/spopt/releases' },
+        { pkg: 'inequality', v: '1.2.0', date: 'Sep 14', href: 'https://github.com/pysal/inequality/releases' },
+        { pkg: 'segregation', v: '2.6.0', date: 'Sep 13', href: 'https://github.com/pysal/segregation/releases' }
+      ],
+      funders: [
+        { name: 'National Science Foundation', href: 'https://www.nsf.gov/' },
+        { name: 'NumFOCUS', href: 'https://numfocus.org/' },
+        { name: 'San Diego State University', href: 'https://www.sdsu.edu/' },
+        { name: 'NITC', href: 'http://nitc.trec.pdx.edu/' },
+        { name: 'National Academies', href: 'http://www.nationalacademies.org' },
+        { name: 'Utah Transit Authority', href: 'https://www.rideuta.com/' },
+        { name: 'US DOT', href: 'https://www.transportation.gov/' }
+      ]
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
