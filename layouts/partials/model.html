@@ -67,7 +67,8 @@ transform: rotateY(-180deg);
 
 <div class="container">
   <div class="row">
-    {{ range (where .Site.Pages "Type" "model") }} 
+    {{ $pages := where .Site.Pages "Type" "model" }}
+    {{ range $archived := slice false true }}{{ range $pages }}{{ if eq (isset .Params "archived") $archived }} 
       <div class="col-md-4 col-sm-3 col-lg-4 col-lg-4 d-flex align-items-stretch">
           <div class="flipcard">
               <div class="flipcard-wrap">
@@ -77,10 +78,12 @@ transform: rotateY(-180deg);
                       </div>
                       <div class="card-footer">
                           <h3 style="color: #00acc1">{{.Title}} </h3>
+                          {{ with .Params.archived }}<span class="badge badge-secondary">Archived</span>{{ end }}
                       </div>
                   </div>
                   <div class="card card-back">
                       <div class="card-body">
+                          {{ with .Params.archived }}<p><strong>Archived {{ . }}. No longer maintained.</strong></p>{{ end }}
                           <p> {{.Params.Description}} </p>
                       </div>
                           <div class="card-footer">
@@ -92,7 +95,7 @@ transform: rotateY(-180deg);
               </div> 
           </div>
         </div>
-    {{end}}       
+    {{end}}{{end}}{{end}}
   </div>
 </div>
 
