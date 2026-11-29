@@ -29,6 +29,7 @@ workshops, tutorials, and presentations:
 -   [NARSC 2024](https://github.com/sjsrey/workshop-pysal-narsc24)
 -   [WRSA 2024](https://github.com/sjsrey/workshop-pysal-wrsa24)
 -   [NARSC & SEA 2023: Spatial Analysis and Econometrics with PySAL](https://github.com/knaaptime/workshop-pysal-narsc23)
+-   [SciPy 2022: Spatial and Urban Data Science with PySAL](https://www.youtube.com/watch?v=4AHJVMs7iH4)
 -   [NARSC 2022: Spatial and Urban Data Science](https://github.com/knaaptime/pysal-narsc22)
 -   [NARSC 2021: PySAL and geosnap](https://github.com/sjsrey/pysalgeosnapnarsc21)
 -   [SciPy India 2020](https://github.com/sjsrey/2020-scipy-india)
