@@ -10,7 +10,7 @@ Users can begin the journey with PySAL by exploring the courses,
 workshops, tutorials, and presentations:
 
 ### Books
--   [Rey, S., Arribas-Bel, D., & Wolf, L. J. (2023). Geographic data science with python. Chapman and Hall/CRC.](https://geographicdata.science/book/intro.html)
+-   [Rey, S., Arribas-Bel, D., & Wolf, L. J. (2023). Geographic data science with python. Chapman and Hall/CRC.](https://geographicdata.science/book/)
 -   [Anselin, L., & Rey, S. J. (2014). Modern spatial econometrics in practice: A guide to GeoDa, GeoDaSpace and PySAL](https://www.google.com/books/edition/Modern_Spatial_Econometrics_in_Practice/MBLwrQEACAAJ?hl=en)
 
 ### Courses
