@@ -17,7 +17,7 @@ All interactions between community members are covered by the [PySAL Code of Con
 
 ## History
 
-PySAL was founded as a collaboration between Serge Rey and Luc Anselin in 2005. The first formal release, [PySAL 1.0.0](https://code.google.com/archive/p/pysal/downloads?page=2), came on July 31, 2010, and the project has continued on a six-month release cycle since then. In 2018, PySAL was restructured as a meta-package that brings together a family of packages for spatial data science.
+PySAL was founded as a collaboration between Serge Rey and Luc Anselin in 2005 and announced in [Rey and Anselin (2007)](https://rrs.scholasticahq.com/article/8285-pysal-a-python-library-of-spatial-analytical-methods). The first formal release, [PySAL 1.0.0](https://code.google.com/archive/p/pysal/downloads?page=2), came on July 31, 2010, and the project has continued on a six-month release cycle since then. In 2018, PySAL was restructured as a meta-package that brings together a family of packages for spatial data science.
 
 
 
