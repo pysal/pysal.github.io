@@ -64,19 +64,24 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 </a>
 
 <sc-for list="{{ years }}" as="y" hint-placeholder-count="3">
-<div style="display: flex; flex-wrap: wrap; gap: 16px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0 8px; border-top: 1px solid #DDE3E6">
 <h2 style="flex: 0 0 96px; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; color: #4A5A63">{{ y.year }}</h2>
-<ul style="flex: 1 1 600px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<ol style="flex: 1 1 600px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
 <sc-for list="{{ y.items }}" as="h" hint-placeholder-count="3">
-<li style="display: flex">
-<a href="{{ h.href }}" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #DDE3E6; border-radius: 12px; text-decoration: none; color: #14232B; background: #FFFFFF">
-<span style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase"><span style="color: {{ h.color }}">{{ h.kind }}</span><span style="color: #5A6A73; font-weight: 500; letter-spacing: 0; text-transform: none">{{ h.date }}</span></span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25">{{ h.title }}</span>
-<span style="font-size: 14px; line-height: 1.5; color: #4A5A63">{{ h.body }}</span>
+<li>
+<a href="{{ h.href }}" style="display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 6px 0 18px; text-decoration: none; color: #14232B">
+<span style="flex: 0 0 120px; display: flex; flex-direction: column; gap: 4px; padding-top: 3px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: {{ h.color }}">{{ h.kind }}</span>
+<span style="font-size: 13px; color: #5A6A73">{{ h.date }}</span>
+</span>
+<span style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.3; text-decoration: underline; text-decoration-color: #C5D3D9; text-underline-offset: 4px">{{ h.title }}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A5A63; max-width: 680px">{{ h.body }}</span>
+</span>
 </a>
 </li>
 </sc-for>
-</ul>
+</ol>
 </div>
 </sc-for>
 </section>
@@ -143,6 +148,7 @@ class Component extends DCLogic {
 
     const hl = [
       ['2026-11-27', 'Award', 'GeoPandas and PySAL win a Hidden REF award', 'Our joint entry, Core Scientific Infrastructure for Spatial Computing, won the Applications of Research category at the Hidden REF Competition 2026, chosen from a record 222 submissions.', 'https://hidden-ref.org/hidden-ref-competition/'],
+      ['2026-09-16', 'Paper', 'segregation in JOSS', 'A new Journal of Open Source Software paper describes segregation: segregation analysis, inference and decomposition in Python.', 'https://joss.theoj.org/papers/10.21105/joss.11126'],
       ['2025-11-18', 'Event', 'JupyterCon 2025 tutorial', 'Watch the recording of Spatial Data Science with PySAL, a hands-on introduction to spatial data structures, exploratory analysis and modelling.', 'https://www.youtube.com/watch?v=zOmEAxmI7rI'],
       ['2025-04-10', 'Milestone', 'PySAL is a Scientific Python core project', 'PySAL joins NumPy, SciPy, pandas, scikit-learn and others on the Scientific Python core projects list, helping shape the ecosystem-wide SPEC standards.', 'https://scientific-python.org/specs/core-projects/'],
       ['2024-10-04', 'Funding', 'NSF POSE award', 'PySAL receives an NSF Pathways to Enable Open-Source Ecosystems award to expand the spatial data science ecosystem.', 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2345820'],

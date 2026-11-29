@@ -119,19 +119,15 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 
 <div style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{ years }}" as="y" hint-placeholder-count="5">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 16px 0; border-top: 1px solid #EDF1F3">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 12px 0; border-top: 1px solid #DDE3E6">
 <h3 style="flex: 0 0 72px; margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #4A5A63">{{ y.year }}</h3>
-<ul style="flex: 1 1 600px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px">
+<ul style="flex: 1 1 600px; min-width: 0; list-style: none; margin: 0; padding: 0">
 <sc-for list="{{ y.items }}" as="w" hint-placeholder-count="3">
-<li style="display: flex">
-<a href="{{ w.href }}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #DDE3E6; border-radius: 10px; text-decoration: none; color: #14232B; background: #FFFFFF">
-<span aria-hidden="true" style="flex: 0 0 36px; width: 36px; height: 36px; border-radius: 8px; background: {{ w.iconBg }}; display: flex; align-items: center; justify-content: center">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ w.iconFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ w.icon }}"></path></svg>
-</span>
-<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-<span style="font-weight: 600; font-size: 15px">{{ w.title }}</span>
-<span style="font-size: 13px; color: #4A5A63">{{ w.kindLabel }}</span>
-</span>
+<li style="border-bottom: 1px solid #EDF1F3">
+<a href="{{ w.href }}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; padding: 10px 0; text-decoration: none; color: #14232B">
+<span style="flex: 1 1 340px; min-width: 0; font-weight: 500; font-size: 15px">{{ w.title }}</span>
+<span style="flex: 0 0 80px; font-size: 13px; color: #4A5A63">{{ w.kindShort }}</span>
+<span style="flex: 0 0 130px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: {{ w.iconFg }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ w.icon }}"></path></svg>{{ w.mediaLabel }}</span>
 </a>
 </li>
 </sc-for>
@@ -190,6 +186,7 @@ class Component extends DCLogic {
       [2024, 'NARSC 2024', 'workshop', 'code', 'https://github.com/sjsrey/workshop-pysal-narsc24'],
       [2024, 'WRSA 2024', 'workshop', 'code', 'https://github.com/sjsrey/workshop-pysal-wrsa24'],
       [2023, 'NARSC & SEA 2023: Spatial analysis and econometrics with PySAL', 'workshop', 'code', 'https://github.com/knaaptime/workshop-pysal-narsc23'],
+      [2022, 'SciPy 2022: Spatial and urban data science with PySAL', 'workshop', 'video', 'https://www.youtube.com/watch?v=4AHJVMs7iH4'],
       [2022, 'NARSC 2022: Spatial and urban data science', 'workshop', 'code', 'https://github.com/knaaptime/pysal-narsc22'],
       [2021, 'NARSC 2021: PySAL and geosnap', 'workshop', 'code', 'https://github.com/sjsrey/pysalgeosnapnarsc21'],
       [2020, 'SciPy India 2020 keynote', 'talk', 'video', 'https://www.youtube.com/watch?v=C4vKO5qTPhI'],
@@ -225,6 +222,8 @@ class Component extends DCLogic {
     ].map(([year, title, kind, media, href]) => ({
       year: String(year), title, kind, media, href,
       kindLabel: (kind === 'talk' ? 'Talk · ' : 'Workshop · ') + LABEL[media],
+      kindShort: kind === 'talk' ? 'Talk' : 'Workshop',
+      mediaLabel: { code: 'Code', video: 'Video', page: 'Event page' }[media],
       icon: ICON[media].d, iconBg: ICON[media].bg, iconFg: ICON[media].fg
     }));
 
