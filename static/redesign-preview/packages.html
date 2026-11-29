@@ -51,6 +51,7 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #9FB3BC"><span>Meta-package</span><span>pysal 26.07 · Jul 2026</span></div>
 <code style="font-family: 'JetBrains Mono', monospace; font-size: 15px"><span style="color: #5FC9E0">$</span> pip install pysal</code>
 <code style="font-family: 'JetBrains Mono', monospace; font-size: 15px"><span style="color: #5FC9E0">$</span> conda install -c conda-forge pysal</code>
+<a href="https://github.com/conda-forge/pysal-feedstock" style="font-size: 13px; color: #5FC9E0">conda-forge feedstock</a>
 </div>
 </div>
 </section>
@@ -88,10 +89,11 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <span style="font-family: 'JetBrains Mono', monospace; color: #14232B; background: #F0F3F5; padding: 3px 8px; border-radius: 6px">{{ p.version }}</span>
 <span>{{ p.date }}</span>
 </div>
-<div style="display: flex; gap: 8px; border-top: 1px solid #EDF1F3; padding-top: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid #EDF1F3; padding-top: 14px">
 <a href="{{ p.docs }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #00718A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Docs</a>
 <a href="{{ p.gh }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">GitHub</a>
 <a href="{{ p.pypi }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">PyPI</a>
+<a href="{{ p.feedstock }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">conda-forge</a>
 </div>
 </article>
 </sc-for>
@@ -104,10 +106,12 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <li style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px dashed #B9C5CB; border-radius: 12px; background: #F5F8F9">
 <span style="display: flex; justify-content: space-between; gap: 12px"><a href="https://github.com/pysal/spvcm" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 16px">spvcm</a><span style="font-size: 13px; color: #4A5A63">0.3.0 · archived Jul 2024</span></span>
 <span style="font-size: 14px; line-height: 1.5; color: #3F5059">Gibbs sampling for spatially correlated variance components (multilevel) models.</span>
+<a href="https://github.com/conda-forge/spvcm-feedstock" style="font-size: 13px; font-weight: 500">conda-forge feedstock</a>
 </li>
 <li style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px dashed #B9C5CB; border-radius: 12px; background: #F5F8F9">
 <span style="display: flex; justify-content: space-between; gap: 12px"><a href="https://github.com/pysal/legendgram" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 16px">legendgram</a><span style="font-size: 13px; color: #4A5A63">0.0.3 · archived Jul 2025</span></span>
 <span style="font-size: 14px; line-height: 1.5; color: #3F5059">Map legends that show the distribution of values behind each colour.</span>
+<a href="https://github.com/conda-forge/legendgram-feedstock" style="font-size: 13px; font-weight: 500">conda-forge feedstock</a>
 </li>
 </ul>
 </section>
@@ -164,7 +168,8 @@ class Component extends DCLogic {
       color: COLORS[layer], layerLabel: LABELS[layer],
       docs: docsUrl[name] || ('https://pysal.org/' + name + '/'),
       gh: 'https://github.com/pysal/' + name,
-      pypi: 'https://pypi.org/project/' + name + '/'
+      pypi: 'https://pypi.org/project/' + name + '/',
+      feedstock: 'https://github.com/conda-forge/' + name + '-feedstock'
     }));
 
     const q = norm(this.state.query);

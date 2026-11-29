@@ -63,7 +63,7 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
 <sc-for list="{{ core }}" as="m" hint-placeholder-count="12">
 <li style="display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid #DDE3E6; border-radius: 14px; background: #FFFFFF">
-<div aria-hidden="true" style="flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; background: {{ m.bg }}; color: {{ m.fg }}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px">{{ m.initials }}</div>
+<div aria-hidden="true" style="position: relative; flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; background: {{ m.bg }}; color: {{ m.fg }}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px">{{ m.initials }}<img src="https://github.com/{{ m.gh }}.png?size=112" alt="" width="56" height="56" loading="lazy" onerror="this.remove()" style="position: absolute; inset: 0; width: 56px; height: 56px; border-radius: 50%; object-fit: cover"></div>
 <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
 <span style="font-weight: 600; font-size: 16px">{{ m.name }}</span>
 <span style="font-size: 14px; line-height: 1.4; color: #4A5A63">{{ m.aff }}</span>
