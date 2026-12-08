@@ -1,0 +1,13 @@
+text: "Rey, S. J., Anselin, L., Amaral, P., Arribas-Bel, D., Cortes, R. X., Gaboardi, J. D., Kang, W., Knaap, E., Li, Z., Lumnitz, S., Oshan, T. M., Shao, H., & Wolf, L. J. (2022). The PySAL ecosystem: Philosophy and implementation. <em>Geographical Analysis</em>, 54(3), 467–487."
+doi: https://doi.org/10.1111/gean.12276
+bibtex: |-
+  @article{rey2022pysal,
+    title   = {The {PySAL} Ecosystem: Philosophy and Implementation},
+    author  = {Rey, Sergio J. and Anselin, Luc and Amaral, Pedro and Arribas-Bel, Daniel and Cortes, Renan Xavier and Gaboardi, James David and Kang, Wei and Knaap, Elijah and Li, Ziqi and Lumnitz, Stefanie and Oshan, Taylor M. and Shao, Hu and Wolf, Levi John},
+    journal = {Geographical Analysis},
+    volume  = {54},
+    number  = {3},
+    pages   = {467--487},
+    year    = {2022},
+    doi     = {10.1111/gean.12276}
+  }

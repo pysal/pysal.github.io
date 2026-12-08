@@ -1,0 +1,127 @@
+# The PySAL federation, shown on /packages/ and the home page.
+# Version and release date are NOT kept here: they come from the newest
+# release entry for the package in content/news/ (written nightly by
+# scripts/generate_news.py), so this file only changes when a package is
+# added, renamed, archived or re-described.
+#
+# keywords: method/class names the package search on /packages/ matches.
+# cite: preferred citation, a JOSS paper where one exists, else the
+#       package's Zenodo concept DOI (all versions).
+# docs: defaults to https://pysal.org/<name>/
+layers:
+  - id: lib
+    label: Lib
+    color: "#00A8CC"
+    blurb: Core data structures shared by every package.
+  - id: explore
+    label: Explore
+    color: "#E07B39"
+    blurb: Exploratory analysis of spatial and spatio-temporal data.
+  - id: model
+    label: Model
+    color: "#1D4E89"
+    on_dark: "#8DB8DA"   # lighter accent for the dark home-page panel
+    blurb: Spatial statistical models and optimization.
+  - id: viz
+    label: Viz
+    color: "#9E9E9E"
+    blurb: Maps and statistical graphics for spatial analysis.
+
+packages:
+  - name: libpysal
+    layer: lib
+    desc: "Core data structures: spatial weights and graphs, file I/O, and computational geometry."
+    keywords: [spatial weights, Graph, Queen, Rook, contiguity, KNN, k-nearest neighbors, DistanceBand, Kernel weights, block weights, spatial lag, alpha shapes, minimum spanning tree, GAL, GWT, shapefile, example datasets]
+    cite: https://doi.org/10.5281/zenodo.1472807
+  - name: esda
+    layer: explore
+    desc: Global and local spatial autocorrelation for continuous and binary data.
+    keywords: ["Moran's I", Local Moran, LISA, "Geary's C", Local Geary, Getis-Ord G, "Gi*", hot spots, cold spots, join counts, bivariate Moran, Moran rate, "Lee's L", LOSH, rate smoothing, empirical Bayes, shape statistics, A-DBSCAN, silhouettes, boundary strength]
+    cite: https://doi.org/10.5281/zenodo.1403275
+  - name: giddy
+    layer: explore
+    desc: "Distribution dynamics: spatial Markov chains, rank mobility, directional LISA."
+    keywords: [Markov chain, spatial Markov, LISA Markov, rank Markov, "Kendall's tau", spatial tau, theta, rank mobility, directional LISA, rose diagram, sequence analysis, optimal matching, ergodic]
+    cite: https://doi.org/10.5281/zenodo.1322825
+  - name: inequality
+    layer: explore
+    desc: Inequality over space and time, including Theil and Gini decompositions.
+    keywords: [Theil, Theil decomposition, Gini, spatial Gini, Atkinson, Wolfson, Pengram, sigma convergence, interregional inequality]
+    cite: https://doi.org/10.5281/zenodo.10050549
+  - name: pointpats
+    layer: explore
+    desc: "Point pattern analysis: centrography, quadrat tests, distance statistics."
+    keywords: ["Ripley's K", L function, G function, F function, J function, quadrat test, CSR, Poisson process, mean center, standard distance, standard deviational ellipse, convex hull, minimum bounding rectangle, nearest neighbor]
+    cite: https://doi.org/10.5281/zenodo.7706219
+  - name: segregation
+    layer: explore
+    desc: Over 40 segregation indices with inference, decomposition and spatial variants.
+    keywords: [dissimilarity index, isolation, exposure, entropy, multigroup, local segregation, spatial proximity, relative centralization, decomposition, Lorenz curve, inference]
+    cite: https://doi.org/10.5281/zenodo.3265359
+  - name: spaghetti
+    layer: explore
+    desc: "Analysis on networks: shortest paths, snapping points, network K-functions."
+    keywords: [network, shortest path, Dijkstra, snapping, network K function, cross function, connected components, regular lattice, minimum spanning tree, network distance]
+    cite: https://doi.org/10.5281/zenodo.1343650
+  - name: momepy
+    layer: explore
+    desc: "Urban morphometrics: quantitative analysis of urban form."
+    docs: https://docs.momepy.org
+    keywords: [urban morphology, buildings, street network, morphological tessellation, centrality, closeness, betweenness, compactness, orientation, shape index, coverage, density]
+    cite: https://doi.org/10.21105/joss.01807
+  - name: access
+    layer: model
+    desc: Spatial accessibility measures, including RAAM and classic access models.
+    keywords: [RAAM, two-step floating catchment, 2SFCA, E2SFCA, gravity model, floating catchment, travel time, supply and demand]
+  - name: mgwr
+    layer: model
+    desc: Single- and multiscale geographically weighted regression.
+    keywords: [GWR, MGWR, geographically weighted regression, bandwidth selection, Sel_BW, local regression, spatially varying coefficients]
+  - name: spglm
+    layer: model
+    desc: "Sparse generalized linear models: Gaussian, Poisson and logistic."
+    keywords: [GLM, generalized linear model, Poisson regression, logistic regression, Gaussian, sparse matrices, IRLS]
+  - name: spint
+    layer: model
+    desc: "Spatial interaction models: gravity, production- and attraction-constrained."
+    keywords: [gravity model, spatial interaction, production-constrained, attraction-constrained, doubly constrained, flows, origin-destination, OD matrix]
+  - name: spml
+    layer: model
+    desc: Spatial machine learning, including geographically weighted models (formerly gwlearn).
+    keywords: [machine learning, geographically weighted, random forest, gradient boosting, logistic regression, local models, scikit-learn, gwlearn]
+    cite: https://doi.org/10.5281/zenodo.18173180
+  - name: spopt
+    layer: model
+    desc: "Spatial optimization: regionalization, facility location, transportation."
+    keywords: [regionalization, max-p, SKATER, AZP, REDCAP, Ward, spectral clustering, facility location, p-median, p-center, p-dispersion, MCLP, LSCP, coverage, transportation problem]
+    cite: https://doi.org/10.5281/zenodo.4444156
+  - name: spreg
+    layer: model
+    desc: "Spatial econometrics: spatial lag, error and regimes regression models."
+    keywords: [OLS, spatial lag, spatial error, SAR, SEM, SLX, spatial Durbin, GM_Lag, ML_Lag, ML_Error, GMM, two-stage least squares, 2SLS, regimes, panel, SUR, Lagrange multiplier, LM tests, diagnostics, heteroskedasticity]
+    cite: https://doi.org/10.5281/zenodo.4421373
+  - name: tobler
+    layer: model
+    desc: Areal interpolation and dasymetric mapping between incompatible zones.
+    keywords: [areal interpolation, area-weighted interpolation, dasymetric, pycnophylactic, harmonize, raster, H3, hexagons]
+    cite: https://doi.org/10.5281/zenodo.3386576
+  - name: mapclassify
+    layer: viz
+    desc: "Choropleth classification: fifteen schemes including Fisher–Jenks and quantiles."
+    keywords: [Fisher-Jenks, natural breaks, Jenks-Caspall, quantiles, equal interval, box plot, head/tail breaks, max breaks, percentiles, std mean, user defined, greedy coloring]
+    cite: https://doi.org/10.5281/zenodo.1473131
+  - name: splot
+    layer: viz
+    desc: "Statistical visualization for spatial analysis: Moran plots, LISA maps and more."
+    keywords: [Moran scatterplot, LISA cluster map, spatial weights plot, value-by-alpha, choropleth, rose diagram plot]
+    cite: https://doi.org/10.21105/joss.01882
+
+archived:
+  - name: spvcm
+    version: 0.3.0
+    archived: Jul 2024
+    desc: Gibbs sampling for spatially correlated variance components (multilevel) models.
+  - name: legendgram
+    version: 0.0.3
+    archived: Jul 2025
+    desc: Map legends that show the distribution of values behind each colour.

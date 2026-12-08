@@ -1,0 +1,8 @@
+# Home page "What do you want to do?" tiles. icon: key into the icon partial.
+tasks:
+  - {title: "Build spatial weights & graphs", body: "Contiguity, distance and kernel weights, network graphs, and the I/O to read them from anything.", pkgs: [libpysal], icon: graph}
+  - {title: "Find clusters & hot spots", body: "Global and local spatial autocorrelation, with maps and plots that show where patterns are significant.", pkgs: [esda, splot], icon: target}
+  - {title: Model spatial relationships, body: "Spatial econometrics, geographically weighted regression, and spatially aware machine learning.", pkgs: [spreg, mgwr, spml], icon: trend}
+  - {title: Track change over time, body: "Spatial Markov chains, rank mobility, and how inequality evolves across regions.", pkgs: [giddy, inequality], icon: clock}
+  - {title: "Optimize regions & locations", body: "Regionalization, facility location, and measuring how accessible services are.", pkgs: [spopt, access], icon: pin}
+  - {title: "Measure cities & neighborhoods", body: "Urban morphometrics, segregation indices, and moving data between incompatible zones.", pkgs: [momepy, segregation, tobler], icon: grid}

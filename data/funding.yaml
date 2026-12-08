@@ -1,0 +1,32 @@
+# /funding/ — sources: ORCID 0000-0001-5857-9762 (fundings) and
+# https://sergerey.org/cv.html, fetched 2026-12-07; award numbers from NSF
+# and NIH RePORTER. A grant is "current" while its end year is after this year.
+# url defaults to the NSF award page when the funder is NSF and award is set.
+grants:
+  - {start: 2024, end: 2027, title: "POSE: Phase II: An Open Source Ecosystem for Spatial Data Science", funder: National Science Foundation, award: "2345820"}
+  - {start: 2024, end: 2026, title: Spatial Homogeneity Learning Models with Applications to Socioeconomic Problems, funder: National Science Foundation, award: "2412922"}
+  - {start: 2021, end: 2024, title: Neighborhoods and Education, funder: "Bill & Melinda Gates Foundation"}
+  - {start: 2021, end: 2024, title: "Collaborative Research: Encoding Geography – Scaling up an RPP to Achieve Inclusive Geocomputational Education", funder: National Science Foundation, award: "2031418"}
+  - {start: 2020, end: 2025, title: "Colorado Adoption/Twin Study of Lifespan Behavioral Development & Cognitive Aging (CATSLife2)", funder: "National Institutes of Health · NIA", award: R01AG046938, url: "https://reporter.nih.gov/project-details/10052608"}
+  - {start: 2021, end: 2023, title: "Building an Innovative Ethno-Geographic Information System (EGIS) to Address Opioid Overdose Disparities in Inland Southern California", funder: "National Institutes of Health · NIDA", award: R21DA054611, url: "https://reporter.nih.gov/project-details/10302741"}
+  - {start: 2018, end: 2021, title: "RIDIR: Scalable Geospatial Analytics for Social Science Research", funder: "National Science Foundation · SBE", award: "1831615"}
+  - {start: 2018, end: 2021, title: "Comparative Regional Inequality Dynamics: Multiscalar and Multinational Perspectives", funder: "National Science Foundation · SBE", award: "1759746"}
+  - {start: 2018, end: 2020, title: "Encoding Geography: Building Capacity for Inclusive Geo-Computational Thinking with Geospatial Technologies", funder: "National Science Foundation · CISE", award: "1837577"}
+  - {start: 2018, end: 2019, title: Scalable Geospatial Analysis, funder: Climate Corporation}
+  - {start: 2017, end: 2020, title: Neighborhoods in Space-Time Contexts, funder: "National Science Foundation · SBE", award: "1762160"}
+  - {start: 2017, end: 2018, title: "Doctoral Dissertation Research: New Methods for Spatial Analysis of Electoral Districts", funder: "National Science Foundation · SBE", award: "1657689"}
+  - {start: 2014, end: 2017, title: New Approaches for Spatial Distribution Dynamics, funder: "National Science Foundation · SBE", award: "1421935"}
+  - {start: 2011, end: 2012, title: "Doctoral Dissertation Research: Residential Segregation Measures and Their Spatial Properties", funder: "National Science Foundation · SBE", award: "1102553"}
+  - {start: 2009, end: 2011, title: "Collaborative Research: Spatial Analytical Framework for Examining Community Risk Issues over Space and Time", funder: "National Science Foundation · SBE", award: "0924001"}
+  - {start: 2008, end: 2010, title: "Doctoral Dissertation Research: Comparative Space-Time Dynamics", funder: "National Science Foundation · SBE", award: "0826594"}
+  - {start: 2006, end: 2007, title: "Doctoral Dissertation Research: Comparative Regional Income Dynamics: Clustering, Scale, and Geocomputation", funder: "National Science Foundation · SBE", award: "0602581"}
+  - {start: 2004, end: 2008, title: "HSD: An Exploratory Space-Time Data Analysis Toolkit for Spatial Social Science Research", funder: "National Science Foundation · SBE", award: "0433132"}
+# Shown as the "Funding & partners" strip on the home, About and Funding pages.
+partners:
+  - {name: National Science Foundation, href: "https://www.nsf.gov/"}
+  - {name: NumFOCUS, href: "https://numfocus.org/"}
+  - {name: San Diego State University, href: "https://www.sdsu.edu/"}
+  - {name: NITC, href: "http://nitc.trec.pdx.edu/"}
+  - {name: National Academies, href: "http://www.nationalacademies.org"}
+  - {name: Utah Transit Authority, href: "https://www.rideuta.com/"}
+  - {name: US DOT, href: "https://www.transportation.gov/"}
