@@ -33,6 +33,7 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <a href="news.html" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">News</a>
 <a href="index-material.html#community" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">Community</a>
 <a href="about.html" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">About</a>
+<a href="funding.html" style="color: rgba(255,255,255,.75); text-decoration: none; padding: 12px 0">Funding</a>
 </div>
 <a href="packages-material.html" style="display: flex; align-items: center; gap: 10px; min-width: 220px; min-height: 40px; padding: 0 12px; border-radius: 4px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.75); text-decoration: none; font-size: 15px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>Search packages</a>
 <a href="https://github.com/pysal" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #FFFFFF; text-decoration: none; font-size: 13px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg>pysal</a>
@@ -93,6 +94,9 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <a href="{{ p.gh }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 4px; border: 1px solid #E0E0E0; color: #212121; text-decoration: none; font-weight: 500; font-size: 14px">GitHub</a>
 <a href="{{ p.pypi }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 4px; border: 1px solid #E0E0E0; color: #212121; text-decoration: none; font-weight: 500; font-size: 14px">PyPI</a>
 <a href="{{ p.feedstock }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 4px; border: 1px solid #E0E0E0; color: #212121; text-decoration: none; font-weight: 500; font-size: 14px">conda-forge</a>
+<sc-if value="{{ p.hasCite }}" hint-placeholder-val="{{ true }}">
+<a href="{{ p.cite }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 4px; border: 1px solid #E0E0E0; color: #212121; text-decoration: none; font-weight: 500; font-size: 14px">Cite</a>
+</sc-if>
 </div>
 </article>
 </sc-for>
@@ -160,6 +164,23 @@ class Component extends DCLogic {
       ['mapclassify', 'viz', 'Choropleth classification: fifteen schemes including Fisher–Jenks and quantiles.', '2.11.0', 'Aug 2026', 'Fisher-Jenks, natural breaks, Jenks-Caspall, quantiles, equal interval, box plot, head/tail breaks, max breaks, percentiles, std mean, user defined, greedy coloring'],
       ['splot', 'viz', 'Statistical visualization for spatial analysis: Moran plots, LISA maps and more.', '1.1.7', 'Sep 2024', 'Moran scatterplot, LISA cluster map, spatial weights plot, value-by-alpha, choropleth, rose diagram plot']
     ];
+    // Preferred citation per package: JOSS paper where one exists, else the package's Zenodo concept DOI (all versions).
+    const CITE = {
+      libpysal: 'https://doi.org/10.5281/zenodo.1472807',
+      esda: 'https://doi.org/10.5281/zenodo.1403275',
+      giddy: 'https://doi.org/10.5281/zenodo.1322825',
+      inequality: 'https://doi.org/10.5281/zenodo.10050549',
+      pointpats: 'https://doi.org/10.5281/zenodo.7706219',
+      segregation: 'https://doi.org/10.5281/zenodo.3265359',
+      spaghetti: 'https://doi.org/10.5281/zenodo.1343650',
+      momepy: 'https://doi.org/10.21105/joss.01807',
+      spml: 'https://doi.org/10.5281/zenodo.18173180',
+      spopt: 'https://doi.org/10.5281/zenodo.4444156',
+      spreg: 'https://doi.org/10.5281/zenodo.4421373',
+      tobler: 'https://doi.org/10.5281/zenodo.3386576',
+      mapclassify: 'https://doi.org/10.5281/zenodo.1473131',
+      splot: 'https://doi.org/10.21105/joss.01882'
+    };
     const norm = (s) => s.toLowerCase().replace(/['’]s\b/g, '').replace(/[^a-z0-9*]+/g, ' ').trim();
     const pkgs = raw.map(([name, layer, desc, version, date, kw]) => ({
       name, layer, desc, version, date,
@@ -168,7 +189,8 @@ class Component extends DCLogic {
       docs: docsUrl[name] || ('https://pysal.org/' + name + '/'),
       gh: 'https://github.com/pysal/' + name,
       pypi: 'https://pypi.org/project/' + name + '/',
-      feedstock: 'https://github.com/conda-forge/' + name + '-feedstock'
+      feedstock: 'https://github.com/conda-forge/' + name + '-feedstock',
+      cite: CITE[name] || '', hasCite: !!CITE[name]
     }));
 
     const q = norm(this.state.query);

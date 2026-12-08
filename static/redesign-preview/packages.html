@@ -33,6 +33,7 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <a href="news.html" style="color: #14232B; text-decoration: none; padding: 10px 0">News</a>
 <a href="index.html#community" style="color: #14232B; text-decoration: none; padding: 10px 0">Community</a>
 <a href="about.html" style="color: #14232B; text-decoration: none; padding: 10px 0">About</a>
+<a href="funding.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Funding</a>
 </div>
 <div style="display: flex; gap: 8px">
 <a href="https://github.com/pysal" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">GitHub</a>
@@ -94,6 +95,9 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <a href="{{ p.gh }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">GitHub</a>
 <a href="{{ p.pypi }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">PyPI</a>
 <a href="{{ p.feedstock }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">conda-forge</a>
+<sc-if value="{{ p.hasCite }}" hint-placeholder-val="{{ true }}">
+<a href="{{ p.cite }}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDE3E6; color: #14232B; text-decoration: none; font-weight: 500; font-size: 14px">Cite</a>
+</sc-if>
 </div>
 </article>
 </sc-for>
@@ -161,6 +165,23 @@ class Component extends DCLogic {
       ['mapclassify', 'viz', 'Choropleth classification: fifteen schemes including Fisher–Jenks and quantiles.', '2.11.0', 'Aug 2026', 'Fisher-Jenks, natural breaks, Jenks-Caspall, quantiles, equal interval, box plot, head/tail breaks, max breaks, percentiles, std mean, user defined, greedy coloring'],
       ['splot', 'viz', 'Statistical visualization for spatial analysis: Moran plots, LISA maps and more.', '1.1.7', 'Sep 2024', 'Moran scatterplot, LISA cluster map, spatial weights plot, value-by-alpha, choropleth, rose diagram plot']
     ];
+    // Preferred citation per package: JOSS paper where one exists, else the package's Zenodo concept DOI (all versions).
+    const CITE = {
+      libpysal: 'https://doi.org/10.5281/zenodo.1472807',
+      esda: 'https://doi.org/10.5281/zenodo.1403275',
+      giddy: 'https://doi.org/10.5281/zenodo.1322825',
+      inequality: 'https://doi.org/10.5281/zenodo.10050549',
+      pointpats: 'https://doi.org/10.5281/zenodo.7706219',
+      segregation: 'https://doi.org/10.5281/zenodo.3265359',
+      spaghetti: 'https://doi.org/10.5281/zenodo.1343650',
+      momepy: 'https://doi.org/10.21105/joss.01807',
+      spml: 'https://doi.org/10.5281/zenodo.18173180',
+      spopt: 'https://doi.org/10.5281/zenodo.4444156',
+      spreg: 'https://doi.org/10.5281/zenodo.4421373',
+      tobler: 'https://doi.org/10.5281/zenodo.3386576',
+      mapclassify: 'https://doi.org/10.5281/zenodo.1473131',
+      splot: 'https://doi.org/10.21105/joss.01882'
+    };
     const norm = (s) => s.toLowerCase().replace(/['’]s\b/g, '').replace(/[^a-z0-9*]+/g, ' ').trim();
     const pkgs = raw.map(([name, layer, desc, version, date, kw]) => ({
       name, layer, desc, version, date,
@@ -169,7 +190,8 @@ class Component extends DCLogic {
       docs: docsUrl[name] || ('https://pysal.org/' + name + '/'),
       gh: 'https://github.com/pysal/' + name,
       pypi: 'https://pypi.org/project/' + name + '/',
-      feedstock: 'https://github.com/conda-forge/' + name + '-feedstock'
+      feedstock: 'https://github.com/conda-forge/' + name + '-feedstock',
+      cite: CITE[name] || '', hasCite: !!CITE[name]
     }));
 
     const q = norm(this.state.query);

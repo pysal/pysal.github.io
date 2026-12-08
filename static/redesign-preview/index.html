@@ -34,6 +34,7 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <a href="news.html" style="color: #14232B; text-decoration: none; padding: 10px 0">News</a>
 <a href="#community" style="color: #14232B; text-decoration: none; padding: 10px 0">Community</a>
 <a href="about.html" style="color: #14232B; text-decoration: none; padding: 10px 0">About</a>
+<a href="funding.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Funding</a>
 </div>
 <div style="display: flex; gap: 8px">
 <a href="https://github.com/pysal" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">GitHub</a>
@@ -188,8 +189,8 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #00718A">Cite PySAL</span>
 <p style="margin: 0; font-size: 16px; line-height: 1.6">Rey, S. J., Anselin, L., Amaral, P., Arribas-Bel, D., Cortes, R. X., Gaboardi, J. D., Kang, W., Knaap, E., Li, Z., Lumnitz, S., Oshan, T. M., Shao, H., &amp; Wolf, L. J. (2022). The PySAL ecosystem: Philosophy and implementation. <em>Geographical Analysis</em>, 54(3), 467–487.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-<button style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #B9C5CB; background: #FFFFFF; color: #14232B; font: 600 15px Inter, sans-serif; cursor: pointer">Copy BibTeX</button>
-<a href="#learn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; font-size: 15px">Package-specific citations →</a>
+<button onClick="{{ copyBib }}" aria-live="polite" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #B9C5CB; background: #FFFFFF; color: #14232B; font: 600 15px Inter, sans-serif; cursor: pointer">{{ bibLabel }}</button>
+<a href="packages.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; font-size: 15px">Package-specific citations →</a>
 </div>
 </div>
 </section>
@@ -254,10 +255,28 @@ Redesign preview: a static snapshot of the proposed pysal.org, not the live site
 </script>
 <script src="preview.js"></script>
 <script>
+const BIBTEX = `@article{rey2022pysal,
+  title   = {The {PySAL} Ecosystem: Philosophy and Implementation},
+  author  = {Rey, Sergio J. and Anselin, Luc and Amaral, Pedro and Arribas-Bel, Daniel and Cortes, Renan Xavier and Gaboardi, James David and Kang, Wei and Knaap, Elijah and Li, Ziqi and Lumnitz, Stefanie and Oshan, Taylor M. and Shao, Hu and Wolf, Levi John},
+  journal = {Geographical Analysis},
+  volume  = {54},
+  number  = {3},
+  pages   = {467--487},
+  year    = {2022},
+  doi     = {10.1111/gean.12276}
+}`;
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } finally { document.body.removeChild(ta); }
+  return Promise.resolve();
+}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { method: 'pip', copied: false };
+    this.state = { method: 'pip', copied: false, bibCopied: false };
   }
   renderVals() {
     const pip = this.state.method === 'pip';
@@ -312,6 +331,13 @@ class Component extends DCLogic {
       pickConda: () => this.setState({ method: 'conda', copied: false }),
       installCmd: cmd,
       copyLabel: this.state.copied ? 'Copied' : 'Copy',
+      bibLabel: this.state.bibCopied ? 'BibTeX copied' : 'Copy BibTeX',
+      copyBib: () => {
+        copyText(BIBTEX).then(() => {
+          this.setState({ bibCopied: true });
+          setTimeout(() => this.setState({ bibCopied: false }), 2000);
+        });
+      },
       copy: () => {
         try { navigator.clipboard && navigator.clipboard.writeText(cmd); } catch (e) {}
         this.setState({ copied: true });
