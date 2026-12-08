@@ -16,7 +16,13 @@ follow the Submodule Contract below:
 
 #### Python Version
 
--   must support python 3.6 and 3.7.
+-   must follow [SPEC 0](https://scientific-python.org/specs/spec-0000/),
+    the Scientific Python ecosystem's minimum supported dependencies
+    policy, for the Python versions it supports: a Python release is
+    supported for at least 3 years after its initial release, and
+    support for it may be dropped after that. SPEC 0 also recommends
+    supporting core dependencies such as NumPy and pandas for at least
+    2 years after their release.
 
 #### Structure
 
