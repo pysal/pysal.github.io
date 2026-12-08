@@ -11,6 +11,6 @@ There are many ways to contribute to PySAL. A great starting point is to join ou
 
 If you are new to open source development and interested in programming for spatial data science, we are happy to offer mentoring opportunities. Let us know of your interest by joining the discord channel and introducing yourself to the community.
 
-If you have questions about how to contribute code to PySAL, please see our [development guidelines](https://github.com/pysal/pysal/wiki).
+If you have questions about how to contribute code to PySAL, please see our [development guidelines](/docs/devs/).
 
 To learn about the current and future directions of the project, see the [agenda and discussion for our monthly developer meetings](https://github.com/orgs/pysal/discussions/1278).  
