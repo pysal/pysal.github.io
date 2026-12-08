@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Funding · PySAL (redesign preview)</title>
+<link rel="icon" href="pysal-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00718A}a:hover{color:#004F61}
+</style>
+</head>
+<body>
+<div style="font: 500 13px/1.4 Inter, system-ui, sans-serif; background: #FFF4D6; color: #4A3B00; border-bottom: 1px solid #E8D48A; padding: 8px 16px; text-align: center">
+Redesign preview: a static snapshot of the proposed pysal.org, not the live site. Links to other sites are real; content is draft. Two styles to compare: <a href="index.html" style="color: inherit">current design</a> · <a href="index-material.html" style="color: inherit">Material (docs look)</a>.
+</div>
+<div id="dc-root"></div>
+<script type="text/x-template" id="dc-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #14232B; background: #FFFFFF; width: 100%; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DDE3E6; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14232B">
+<img src="pysal-icon.png" alt="" width="36" height="36" style="display: block">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">PySAL</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="packages.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Packages</a>
+<a href="learn.html" style="color: #14232B; text-decoration: none; padding: 10px 0">Learn</a>
+<a href="news.html" style="color: #14232B; text-decoration: none; padding: 10px 0">News</a>
+<a href="index.html#community" style="color: #14232B; text-decoration: none; padding: 10px 0">Community</a>
+<a href="about.html" aria-current="page" style="color: #00718A; text-decoration: none; padding: 10px 0; box-shadow: inset 0 -2px 0 #00718A">About</a>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="https://github.com/pysal" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">GitHub</a>
+<a href="https://discord.gg/BxFTEPFFZn" style="display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #DDE3E6; border-radius: 8px; color: #14232B; text-decoration: none; font-size: 14px; font-weight: 500">Discord</a>
+</div>
+</nav>
+</header>
+
+<section style="background: #F5F8F9; border-bottom: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: end">
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<a href="about.html" style="font-size: 14px; font-weight: 500; text-decoration: none">← About PySAL</a>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; letter-spacing: -1.2px">Funding</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #3F5059; max-width: 680px">PySAL grew out of grant-funded research in spatial analysis. Below are the grants held by the research team, newest first.</p>
+</div>
+<dl style="flex: 1 1 280px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column-reverse; gap: 2px">
+<dt style="font-size: 13px; color: #4A5A63">{{ s.label }}</dt>
+<dd style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; color: #00718A">{{ s.value }}</dd>
+</div>
+</sc-for>
+</dl>
+</div>
+</section>
+
+<section aria-labelledby="current" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 24px">
+<h2 id="current" style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.6px">Current support</h2>
+<sc-for list="{{ current }}" as="g" hint-placeholder-count="1">
+<a href="{{ g.href }}" style="display: flex; flex-direction: column; gap: 10px; padding: 32px; border-radius: 16px; background: #14232B; color: #FFFFFF; text-decoration: none">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #5FC9E0">{{ g.funder }} · {{ g.years }}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px">{{ g.title }}</span>
+<sc-if value="{{ g.hasAward }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 14px; color: #C5D3D9">Award {{ g.award }} →</span>
+</sc-if>
+</a>
+</sc-for>
+</section>
+
+<section aria-labelledby="past" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 72px">
+<h2 id="past" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.6px">Past grants</h2>
+<p style="margin: 0 0 24px; font-size: 16px; color: #4A5A63">Research grants and doctoral dissertation awards since 2004.</p>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #DDE3E6">
+<sc-for list="{{ past }}" as="g" hint-placeholder-count="13">
+<li style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 0; border-bottom: 1px solid #DDE3E6">
+<div style="flex: 0 0 104px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A5A63; padding-top: 3px">{{ g.years }}</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 600; font-size: 17px; line-height: 1.4">{{ g.title }}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 14px; color: #4A5A63">
+<span>{{ g.funder }}</span>
+<sc-if value="{{ g.dissertation }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #E6F4F7; color: #004F61">Doctoral dissertation</span>
+</sc-if>
+</span>
+</div>
+<sc-if value="{{ g.hasAward }}" hint-placeholder-val="{{ true }}">
+<a href="{{ g.href }}" style="flex: 0 0 auto; align-self: start; font-family: 'JetBrains Mono', monospace; font-size: 14px; padding-top: 3px">{{ g.award }}</a>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section aria-labelledby="partners" style="border-top: 1px solid #DDE3E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 20px">
+<h2 id="partners" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #4A5A63">Funding &amp; partners</h2>
+<p style="margin: 0; font-size: 15px; color: #4A5A63">National Science Foundation · NumFOCUS · San Diego State University · NITC · National Academies · Utah Transit Authority · US DOT</p>
+</div>
+</section>
+
+<footer style="background: #14232B; color: #C5D3D9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+<span>© PySAL Developers · BSD 3-Clause · NumFOCUS affiliated project</span>
+<a href="index.html" style="color: #C5D3D9">Back to home</a>
+</div>
+</footer>
+
+</div>
+</script>
+<script src="preview.js"></script>
+<script>
+// Sources: ORCID public record 0000-0001-5857-9762 (fundings) and https://sergerey.org/cv.html
+// (post-2010 grants missing from ORCID), fetched 2026-12-07. Award numbers from NSF and NIH RePORTER.
+const NSF = (a) => 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=' + a;
+const GRANTS = [
+  [2024, 2027, 'POSE: Phase II: An Open Source Ecosystem for Spatial Data Science', 'National Science Foundation', '2345820', NSF('2345820')],
+  [2024, 2026, 'Spatial Homogeneity Learning Models with Applications to Socioeconomic Problems', 'National Science Foundation', '2412922', NSF('2412922')],
+  [2021, 2024, 'Neighborhoods and Education', 'Bill & Melinda Gates Foundation', '', ''],
+  [2021, 2024, 'Collaborative Research: Encoding Geography – Scaling up an RPP to Achieve Inclusive Geocomputational Education', 'National Science Foundation', '2031418', NSF('2031418')],
+  [2020, 2025, 'Colorado Adoption/Twin Study of Lifespan Behavioral Development & Cognitive Aging (CATSLife2)', 'National Institutes of Health · NIA', 'R01AG046938', 'https://reporter.nih.gov/project-details/10052608'],
+  [2021, 2023, 'Building an Innovative Ethno-Geographic Information System (EGIS) to Address Opioid Overdose Disparities in Inland Southern California', 'National Institutes of Health · NIDA', 'R21DA054611', 'https://reporter.nih.gov/project-details/10302741'],
+  [2018, 2021, 'RIDIR: Scalable Geospatial Analytics for Social Science Research', 'National Science Foundation · SBE', '1831615', NSF('1831615')],
+  [2018, 2021, 'Comparative Regional Inequality Dynamics: Multiscalar and Multinational Perspectives', 'National Science Foundation · SBE', '1759746', NSF('1759746')],
+  [2018, 2020, 'Encoding Geography: Building Capacity for Inclusive Geo-Computational Thinking with Geospatial Technologies', 'National Science Foundation · CISE', '1837577', NSF('1837577')],
+  [2018, 2019, 'Scalable Geospatial Analysis', 'Climate Corporation', '', ''],
+  [2017, 2020, 'Neighborhoods in Space-Time Contexts', 'National Science Foundation · SBE', '1762160', NSF('1762160')],
+  [2017, 2018, 'Doctoral Dissertation Research: New Methods for Spatial Analysis of Electoral Districts', 'National Science Foundation · SBE', '1657689', NSF('1657689')],
+  [2014, 2017, 'New Approaches for Spatial Distribution Dynamics', 'National Science Foundation · SBE', '1421935', NSF('1421935')],
+  [2011, 2012, 'Doctoral Dissertation Research: Residential Segregation Measures and Their Spatial Properties', 'National Science Foundation · SBE', '1102553', NSF('1102553')],
+  [2009, 2011, 'Collaborative Research: Spatial Analytical Framework for Examining Community Risk Issues over Space and Time', 'National Science Foundation · SBE', '0924001', NSF('0924001')],
+  [2008, 2010, 'Doctoral Dissertation Research: Comparative Space-Time Dynamics', 'National Science Foundation · SBE', '0826594', NSF('0826594')],
+  [2006, 2007, 'Doctoral Dissertation Research: Comparative Regional Income Dynamics: Clustering, Scale, and Geocomputation', 'National Science Foundation · SBE', '0602581', NSF('0602581')],
+  [2004, 2008, 'HSD: An Exploratory Space-Time Data Analysis Toolkit for Spatial Social Science Research', 'National Science Foundation · SBE', '0433132', NSF('0433132')]
+].map(([start, end, title, funder, award, href]) => ({
+  start, end, title, funder, award, href,
+  years: start === end ? String(start) : start + '–' + end,
+  hasAward: !!award,
+  dissertation: title.startsWith('Doctoral Dissertation Research'),
+  active: end > new Date().getFullYear()
+})).sort((a, b) => b.start - a.start || b.end - a.end);
+
+class Component extends DCLogic {
+  renderVals() {
+    const years = GRANTS.map((g) => g.start).concat(GRANTS.map((g) => g.end));
+    const funders = new Set(GRANTS.map((g) => g.funder.split(' · ')[0]));
+    return {
+      stats: [
+        { label: 'grants', value: GRANTS.length },
+        { label: 'funders', value: funders.size },
+        { label: 'years of support', value: Math.max(...years) - Math.min(...years) + 1 }
+      ],
+      current: GRANTS.filter((g) => g.active),
+      past: GRANTS.filter((g) => !g.active)
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
