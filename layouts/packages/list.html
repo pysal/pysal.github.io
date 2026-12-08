@@ -1,5 +1,83 @@
 {{ define "main" }}
+{{ $d := hugo.Data.packages -}}
+{{ $rels := partialCached "site/releases.html" . -}}
+{{ $meta := index (where $rels "pkg" "pysal") 0 -}}
+{{ $layers := dict -}}
+{{ range $d.layers }}{{ $layers = merge $layers (dict .id .) }}{{ end -}}
 
-{{ partial "maincards.html" . }}
+<section class="band">
+<div class="wrap page-head">
+<div class="page-head-text">
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ len $d.packages }} actively maintained packages that share one foundation. Install only what you need, or everything at once.</p>
+</div>
+<div class="term term-card" style="flex:0 1 420px;min-width:0">
+<div class="label" style="display:flex;justify-content:space-between;gap:12px"><span>Meta-package</span>{{ with $meta }}<span>pysal {{ .version }} · {{ .date.Format "Jan 2006" }}</span>{{ end }}</div>
+<code><span class="prompt">$ </span>pip install pysal</code>
+<code><span class="prompt">$ </span>conda install -c conda-forge pysal</code>
+<a href="https://github.com/conda-forge/pysal-feedstock">conda-forge feedstock</a>
+</div>
+</div>
+</section>
 
+<section class="wrap section" data-pkg-filter>
+<div class="toolbar no-js-hide">
+<div class="chips" role="group" aria-label="Filter by layer">
+<button class="chip" type="button" aria-pressed="true" data-layer="all"><span class="dot all" style="--c:var(--dark)"></span>All <span class="n"></span></button>
+{{- range $d.layers }}
+<button class="chip" type="button" aria-pressed="false" data-layer="{{ .id }}"><span class="dot" style="--c:{{ .color }}"></span>{{ .label }} <span class="n"></span></button>
+{{- end }}
+</div>
+<label class="search" id="search">
+{{ partial "site/icon.html" "search" }}
+<span class="sr-only">Search packages</span>
+<input type="search" data-q placeholder="Search methods, e.g. Geary, max-p, GWR" autocomplete="off">
+</label>
+</div>
+<p class="small" data-summary style="margin:0 0 16px">{{ len $d.packages }} packages</p>
+
+<div class="grid pkg-grid">
+{{- range $d.packages }}
+{{- $l := index $layers .layer }}
+{{- $r := index (where $rels "pkg" .name) 0 }}
+<article class="card pkg" id="{{ .name }}" data-name="{{ .name }}" data-layer="{{ .layer }}" data-desc="{{ .desc }}" data-keywords="{{ delimit .keywords "|" }}">
+<div class="pkg-head">
+<h2><a href="#{{ .name }}">{{ .name }}</a></h2>
+<span class="layer-tag" style="--c:{{ $l.color }}">{{ $l.label }}</span>
+</div>
+<p class="grow">{{ .desc }}</p>
+<p class="hits" hidden><b>Matches:</b> <span></span></p>
+{{- with $r }}
+<div class="pkg-ver"><code>{{ .version }}</code><span>{{ .date.Format "Jan 2006" }}</span></div>
+{{- end }}
+<div class="pkg-links">
+<a class="btn btn-sm btn-primary" href="{{ .docs | default (printf "https://pysal.org/%s/" .name) }}">Docs</a>
+<a class="btn btn-sm" href="https://github.com/pysal/{{ .name }}">GitHub</a>
+<a class="btn btn-sm" href="https://pypi.org/project/{{ .name }}/">PyPI</a>
+<a class="btn btn-sm" href="https://github.com/conda-forge/{{ .name }}-feedstock">conda-forge</a>
+{{- with .cite }}
+<a class="btn btn-sm" href="{{ . }}">Cite</a>
+{{- end }}
+</div>
+</article>
+{{- end }}
+</div>
+
+<div class="empty" data-empty hidden>No packages match. <button class="linkish" type="button" data-reset>Clear filters</button></div>
+
+<section aria-labelledby="archived" style="margin-top:56px;padding-top:32px;border-top:1px solid var(--line)">
+<h2 id="archived" class="h2-sm" style="margin-bottom:6px">Archived</h2>
+<p class="muted" style="margin:0 0 18px;font-size:15px">No longer maintained. They still install from PyPI, but get no fixes or releases.</p>
+<ul class="archived-list">
+{{- range $d.archived }}
+<li id="{{ .name }}">
+<span class="top"><a href="https://github.com/pysal/{{ .name }}">{{ .name }}</a><span class="small">{{ .version }} · archived {{ .archived }}</span></span>
+<span class="desc">{{ .desc }}</span>
+<a class="small" style="font-weight:500" href="https://github.com/conda-forge/{{ .name }}-feedstock">conda-forge feedstock</a>
+</li>
+{{- end }}
+</ul>
+</section>
+<p class="small" style="margin-top:32px">Versions update nightly from GitHub releases.</p>
+</section>
 {{ end }}

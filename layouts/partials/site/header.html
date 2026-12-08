@@ -1,0 +1,16 @@
+{{ $sec := .Section -}}
+<header class="site-header">
+<nav class="wrap site-nav" aria-label="Main">
+<a class="brand" href="{{ "/" | relURL }}"><img src="{{ "images/pysal-icon.png" | relURL }}" alt="" width="32" height="32">PySAL</a>
+<div class="nav-links">
+{{- range site.Menus.main }}
+{{- $s := .Params.section }}
+{{- $cur := or (eq $sec $s) (and (eq $s "about") (eq $sec "team")) }}
+<a href="{{ .URL | relURL }}"{{ if $cur }} aria-current="page"{{ end }}>{{ .Name }}</a>
+{{- end }}
+</div>
+<a class="nav-search" href="{{ "/packages/#search" | relURL }}">{{ partial "site/icon.html" "search" }}Search packages</a>
+<a class="nav-ext" href="{{ site.Params.github }}">{{ partial "site/icon.html" "github" }}pysal</a>
+<a class="nav-ext" href="{{ site.Params.discord }}">Discord</a>
+</nav>
+</header>

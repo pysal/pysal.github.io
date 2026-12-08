@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{ $year := now.Year -}}
+{{ $grants := sort (sort hugo.Data.funding.grants "end" "desc") "start" "desc" -}}
+{{ $funders := slice }}{{ $min := 9999 }}{{ $max := 0 -}}
+{{ range $grants }}{{ $funders = $funders | append (index (split .funder " · ") 0) }}{{ $min = math.Min $min .start }}{{ $max = math.Max $max .end }}{{ end -}}
+{{ $current := where $grants "end" "gt" $year -}}
+{{ $past := where $grants "end" "le" $year -}}
+<section class="band">
+<div class="wrap page-head" style="padding-bottom:56px">
+<div class="page-head-text" style="flex:2 1 560px">
+<a class="crumb" href="{{ "/about/" | relURL }}">← About PySAL</a>
+<h1>{{ .Title }}</h1>
+<p class="lede" style="font-size:19px">PySAL grew out of grant-funded research in spatial analysis. Below are the grants held by the research team, newest first.</p>
+</div>
+<dl class="stats">
+<div><dt>grants</dt><dd>{{ len $grants }}</dd></div>
+<div><dt>funders</dt><dd>{{ len (uniq $funders) }}</dd></div>
+<div><dt>years of support</dt><dd>{{ add (sub (int $max) (int $min)) 1 }}</dd></div>
+</dl>
+</div>
+</section>
+
+{{ with $current }}
+<section class="wrap section" aria-labelledby="current">
+<h2 id="current" class="h2" style="margin-bottom:24px">Current support</h2>
+<div style="display:flex;flex-direction:column;gap:16px">
+{{- range . }}
+{{- $url := .url | default (cond (and .award (hasPrefix .funder "National Science Foundation")) (printf "https://www.nsf.gov/awardsearch/showAward?AWD_ID=%s" (.award | default "")) "") }}
+<a class="dark-link" href="{{ $url }}">
+<span class="eyebrow">{{ .funder }} · {{ .start }}–{{ .end }}</span>
+<span class="t">{{ .title }}</span>
+{{ with .award }}<span class="small" style="color:var(--dark-fg)">Award {{ . }} →</span>{{ end }}
+</a>
+{{- end }}
+</div>
+</section>
+{{ end }}
+
+<section class="wrap section" aria-labelledby="past">
+<h2 id="past" class="h2">Past grants</h2>
+<p class="muted" style="margin:0 0 24px">Research grants and doctoral dissertation awards since {{ $min }}.</p>
+<ul class="grants">
+{{- range $past }}
+{{- $url := .url | default (cond (and .award (hasPrefix .funder "National Science Foundation")) (printf "https://www.nsf.gov/awardsearch/showAward?AWD_ID=%s" (.award | default "")) "") }}
+<li>
+<div class="yrs">{{ if eq .start .end }}{{ .start }}{{ else }}{{ .start }}–{{ .end }}{{ end }}</div>
+<div class="main"><span class="t">{{ .title }}</span><span class="f"><span>{{ .funder }}</span>{{ if hasPrefix .title "Doctoral Dissertation Research" }}<span class="badge">Doctoral dissertation</span>{{ end }}</span></div>
+{{ with .award }}{{ if $url }}<a class="award" href="{{ $url }}">{{ . }}</a>{{ else }}<span class="award">{{ . }}</span>{{ end }}{{ end }}
+</li>
+{{- end }}
+</ul>
+</section>
+
+{{ partial "site/partners.html" (dict "more" false) }}
+{{ end }}

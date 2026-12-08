@@ -1,128 +1,53 @@
-# PySAL's Main Site 
+# pysal.org
 
-This is the updated source to pysal.org
+Source for [pysal.org](https://pysal.org), built with [Hugo](https://gohugo.io/)
+(0.172 or later; CI pins the version in `.github/workflows/gh-pages.yml`).
+No theme: the site's own templates are in `layouts/`.
 
-# Build instructions
-
-This site is built using Hugo, see [Hugo website](https://gohugo.io/) for documentation and details. 
-
-# Local testing 
-
-Clone this repository locally, and cd into it:
-
-``` 
-git clone https://github.com/pysal/pysal.github.io
-cd pysal.github.io 
-```
-
-Install `Hugo` to build the site. You can use [Homebrew](https://brew.sh/) to install Hugo on macOS and Linux.
+## Local preview
 
 ```
-brew install hugo
+hugo server
 ```
 
-If you work with a different operating system please see the [Hugo documentation](https://gohugo.io/getting-started/installing/) for additional installing instructions. 
+then open http://localhost:1313/.
 
-Run the following commands on your terminal to verify that Hugo runs correctly:
+## Where things live
 
-Show Hugo's location:
-```
-which hugo
-/usr/local/bin/hugo
-```
-Verify it runs correctly:
-```
-hugo version
-```
-You should see something similar to this:
-```
-Hugo Static Site Generator v0.13 BuildDate: 2020-10-23T21:34:47-05:00
-```
-Now you can have Hugo build the website:
+| To change | Edit |
+|---|---|
+| Packages (description, layer, search keywords, citation, archived) | `data/packages.yaml` |
+| Team and alumni | `data/team.yaml` |
+| Books, courses, workshops and talks | `data/learn.yaml` |
+| About page history timeline | `data/history.yaml` |
+| Grants and the funding & partners strip | `data/funding.yaml` |
+| Home page task tiles | `data/home.yaml` |
+| The PySAL citation and BibTeX | `data/cite.yaml` |
+| News | `content/news/*.md` |
+| Community, install, user and developer docs | `content/community/`, `content/docs/` |
+| Look and feel | `static/css/site.css`, `layouts/` |
+| Filters, tabs and copy buttons | `static/js/site.js` |
 
-```
-hugo server -D
-```
-Open your browser to `localhost:1313/`
+### News: releases and highlights
 
-Hugo is a fast site generator and will rebuild pages almost instantly. Depending on your text editor, you may have to manually save the file(s) you are working on to see the changes made to the website. 
+`scripts/generate_news.py` runs nightly and opens a PR with a
+`content/news/<pkg>_<version>.md` entry for each new package release. Release
+entries feed the Releases tab on /news/, "Recent releases" on the home page,
+and the version and date on each card on /packages/.
 
-To stop the server simply press `Ctrl` - `C` in your terminal. 
+Any other news (an award, paper, event, ...) is a highlight: give it a `kind`
+in its front matter, a one-sentence `description`, and a `link`:
 
-# Site Structure
-
-Hugo uses the following [directory structure](https://gohugo.io/getting-started/directory-structure/) to organize content:
-
-```
-.
-├── archetypes
-├── config.toml
-├── content
-├── data
-├── layouts
-├── static
-└── themes
-```
-The PySAL wesbite structure emulates this directory structure. 
-
-# Updating the website
-
-We have set up the website so that Hugo will automatically use the `partials` files under the `layouts` folder to render markdown files under the `content` folder. Unless the format/appereance needs to be changed, the files under `layouts` should be kept the same. 
-
-The magic will happen once new files are added to the appropiate `content` folder which includes all of the files needed to render the site.
-
-### how it works
-Hugo will automatically look for front matter in each of the `markdown` file under the `content` directory and render the content using the structure of an html file under the `layouts/partials` directory. 
-
-# what could potentially need to change
-
-## subpackages
-### how to update
-If a new PySAL release contains a new subpackage, you will want to update the website with a new subpackage page. To do this, add another markdown file to the `content/"package"`  directory (replacing the "package" with the appropiate directory) and fill in the information contained in the front matter in the following format:
-
-```
+```yaml
 ---
-title: "esda" <!--name of the subpack-->
-type : "explore" <!-- name of package that the submodule belongs to-->
-image: "/esda.png" <!--path to image-->
-description: "Esda implements methods for the analysis of both global (map-wide) and local (focal) spatial autocorrelation, for both continuous and binary data. In addition, the package increasingly offers cutting-edge statistics about boundary strength and measures of aggregation error in statistical analyses." <!-- description of package-->
-link: "https://pysal.org/esda/index.html" <!--url to landing page of the submodule-->
+title: "spopt in JOSS"
+date: 2022-06-14
+description: "A new Journal of Open Source Software paper describes spopt."
+kind: Paper        # Award | Paper | Event | Milestone | Funding | Community
+link: "https://joss.theoj.org/papers/10.21105/joss.03330"
+type: news
 ---
 ```
 
-
-## team
-### how to update
-to update the team page with a new team member, add another markdown file to the `content/team/` directory and fill in the information contained in the front matter in the following format:
-```
----
-type: "people" <!-- type wiill always equal people -->
-title: "Levi Wolf" <!-- full name here -->
-avatar: ""<!-- link to a user's image -->
-affiliation: "University of Bristol" <!-- developer's affiliation -->
-ghname: "ljwolf" <!-- Github username here -->
-dev: "core" <!-- options are 'core' and 'alumni'-->
----
-```
-be sure to include the three dashes for YAML. Use "lastname.md" for the file naming convention
-
-
-## news
-### how to update
-Add another markdown file with the following format to the `content/news/` directory:
-```
----
-title: "esda 2.0.0"
-date: 2018-08-25
-month: "08.25"
-year: "2018"
-rls: "08.25.2018"
-description: "esda 2.0.0 released" 
-type: "news"
-url: "pypi.org/project/esda/2.0.0/"
----
-```
-
-## Deploying to GitHub Pages
-
-Once you are happy with the local rendering, push to your origin and issue a pr upstream.
+The newest highlight is featured on /news/ and the three newest appear on the
+home page.

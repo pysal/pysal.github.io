@@ -1,0 +1,20 @@
+{{- /*
+  Package releases, newest first, as a slice of dicts
+  {pkg, version, date (time), href, page}.
+
+  A release is a content/news/ entry with no `kind` whose title is
+  "<package> <version>", the shape scripts/generate_news.py writes nightly.
+  Entries with a `kind` (Award, Paper, Event, ...) are highlights.
+*/ -}}
+{{- $out := slice -}}
+{{- range (where site.RegularPages "Section" "news").ByDate.Reverse -}}
+  {{- if and (not .Params.kind) (findRE `^\S+ v?\d` .Title) -}}
+    {{- $parts := split .Title " " -}}
+    {{- $pkg := lower (index $parts 0) -}}
+    {{- $ver := strings.TrimPrefix "v" (delimit (after 1 $parts) " ") -}}
+    {{- $href := .Params.link | default .RelPermalink -}}
+    {{- if and .Params.link (not (hasPrefix $href "http")) }}{{ $href = printf "https://%s" $href }}{{ end -}}
+    {{- $out = $out | append (dict "pkg" $pkg "version" $ver "date" .Date "href" $href "page" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

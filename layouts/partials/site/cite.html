@@ -1,0 +1,11 @@
+{{ $c := hugo.Data.cite -}}
+<div class="panel panel-tint" id="cite">
+<span class="eyebrow">Cite PySAL</span>
+<p>{{ $c.text | safeHTML }}</p>
+<div class="btn-row" style="margin-top:8px">
+<button class="btn" type="button" data-copy-bib aria-live="polite">Copy BibTeX</button>
+<a class="btn" href="{{ $c.doi }}">DOI</a>
+{{ if .more }}<a class="link-more" style="align-self:center" href="{{ "/packages/" | relURL }}">Package-specific citations →</a>{{ end }}
+</div>
+<template data-bibtex>{{ $c.bibtex }}</template>
+</div>

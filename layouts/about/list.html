@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{ $dot := dict "origin" "#00A8CC" "release" "#1D4E89" "community" "#E07B39" "honor" "#4051B5" -}}
+<section class="band">
+<div class="wrap page-head" style="padding-bottom:56px">
+<div class="page-head-text" style="flex:2 1 560px">
+<h1>About PySAL</h1>
+<p class="lede" style="font-size:19px">PySAL is an open-source project supporting spatial data science. Since 2005 it has grown from one library into a federation of packages, built by a distributed community and governed in the open.</p>
+</div>
+<nav class="toc" aria-label="In this section">
+<a href="#how">How the project works</a>
+<a href="#history">History</a>
+<a href="{{ "/team/" | relURL }}">Team</a>
+<a href="{{ "/funding/" | relURL }}">Funding</a>
+<a href="#cite">Citing PySAL</a>
+</nav>
+</div>
+</section>
+
+<section class="wrap section" id="how">
+<h2 class="h2" style="margin-bottom:28px">How the project works</h2>
+<div class="grid" style="--min:260px">
+<a class="card" href="https://github.com/pysal/pysal/blob/main/LICENSE.txt"><span class="card-title">Open source</span><span class="card-body">Released under the BSD 3-Clause license. Every official repository is public on GitHub.</span></a>
+<a class="card" href="https://github.com/pysal/governance"><span class="card-title">Governed by consensus</span><span class="card-body">Decisions follow a documented consensus process, open to every contributor.</span></a>
+<a class="card" href="{{ site.Params.meetings }}"><span class="card-title">Monthly meetings</span><span class="card-body">Developers meet on the second Thursday of each month. The agenda is on GitHub Discussions.</span></a>
+<a class="card" href="https://github.com/pysal/governance/blob/master/conduct/code_of_conduct.rst"><span class="card-title">Code of conduct</span><span class="card-body">An open, collaborative, empathetic and inquisitive environment for everyone who takes part.</span></a>
+</div>
+</section>
+
+<section class="wrap section" id="history">
+<h2 class="h2">History</h2>
+<p class="muted" style="margin:0 0 32px">Two decades of spatial analysis in Python.</p>
+<ol class="timeline">
+{{- range hugo.Data.history }}
+<li style="--c:{{ index $dot .kind }}">
+<div class="yr">{{ .year }}</div>
+<div class="rail" aria-hidden="true"></div>
+<div class="body">
+<span class="t">{{ .title }}</span>
+<span class="b">{{ .body }}</span>
+{{ if .href }}<a href="{{ .href }}">{{ .source }}</a>{{ end }}
+</div>
+</li>
+{{- end }}
+</ol>
+</section>
+
+<section class="wrap split" style="padding-bottom:72px">
+<a class="dark-link" href="{{ "/team/" | relURL }}" style="flex:1 1 360px"><span class="eyebrow">Team</span><span class="t">Meet the core developers and alumni →</span></a>
+<div style="flex:2 1 520px;min-width:0">{{ partial "site/cite.html" (dict "more" true) }}</div>
+</section>
+
+{{ partial "site/partners.html" (dict "more" true) }}
+{{ end }}

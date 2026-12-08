@@ -1,139 +1,57 @@
-
-################################# Default configuration ###################
-# provide your domain here
 baseURL = "https://pysal.org"
-
-# theme
-theme = "dot"
-
-# site title
 title = "PySAL"
+locale = "en-US"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
 
 [markup.goldmark.renderer]
-unsafe= true
+unsafe = true
 
+[params]
+description = "PySAL is an open-source family of Python packages for spatial data science: spatial weights and graphs, exploratory analysis, spatial econometrics, optimization and visualization."
+discord = "https://discord.gg/BxFTEPFFZn"
+github = "https://github.com/pysal"
+meetings = "https://github.com/orgs/pysal/discussions/1278"
 
-################################# navigation ################################
+# Main navigation. `section` marks the link as current on that section's pages.
 [[menu.main]]
 name = "Packages"
-url = "packages"
+url = "/packages/"
 weight = 1
+[menu.main.params]
+section = "packages"
 
+[[menu.main]]
+name = "Learn"
+url = "/learn/"
+weight = 2
+[menu.main.params]
+section = "learn"
 
 [[menu.main]]
 name = "News"
-url = "/news"
-weight = 2
+url = "/news/"
+weight = 3
+[menu.main.params]
+section = "news"
+
+[[menu.main]]
+name = "Community"
+url = "/community/"
+weight = 4
+[menu.main.params]
+section = "community"
 
 [[menu.main]]
 name = "About"
-url = "about"
-weight = 3
-hasChildren = true
+url = "/about/"
+weight = 5
+[menu.main.params]
+section = "about"
 
-  [[menu.main]]
-  parent = "About"
-  name = "About Us"
-  url = "about"
-  weight = 1
-
-  [[menu.main]]
-  parent = "About"
-  name = "Team"
-  url = "team"
-  weight = 2
-
-  [[menu.main]]
-  parent = "About"
-  name = "Community Guidelines"
-  url = "community"
-  weight = 3
-
-# Dropdown menu
 [[menu.main]]
-weight = 4
-name ="Documentation"
-url = "docs"
-hasChildren = true
-
-  [[menu.main]]
-  parent = "Documentation"
-  name = "Installation"
-  url = "docs/install"
-  weight = 1
-
-  [[menu.main]]
-  parent = "Documentation"
-  name = "User Docs"
-  url = "docs/users"
-  weight = 2
-
-  [[menu.main]]
-  parent = "Documentation"
-  name = "Developer Docs"
-  url = "docs/devs"
-  weight = 3
-
-
-############################# Default Parameters ##########################
-[params]
-# logo is for all page
-logo = "pysal_nav_logo.svg"
-# logo white is for homepage logo, you can use colorful logo too...
-logo_white = "pysal_nav_logo.svg"
-# when logo is empty, it will shown your site title
-
-# customize color 
-primary_color = "#00A8CC"
-body_color = "#ffffff"
-text_color = "#636363"
-text_color_dark = "#242738"
-white_color = "#ffffff"
-light_color = "#f8f9fa"
-
-# font family
-font_family = "Inria Sans" # Choose font family from : https://fonts.google.com/
-
-# contact form action
-contact_form_action = "#" # contact form works with : https://formspree.io
-
-
-############################## social links ##############################
-
-[[params.social]]
-icon = "ti-twitter-alt" # themify icon pack : https://themify.me/themify-icons
-link = "https://twitter.com/pysal_devs"
-  
-[[params.social]]
-icon = "ti-github" # themify icon pack : https://themify.me/themify-icons
-link = "https://github.com/pysal"
-  
-################################ English Language ######################
-[Languages.en]
-languageName = "En"
-languageCode = "en-us"
-weight = 1
-home = "Home"
-copyright = "© PySAL Developers"
-
-
-# banner
-[Languages.en.params.banner]
-title = "PySAL"
-subtitle='The Python Spatial Analysis Library'
-#bg_image = "pysal_logo.svg"
-#phrase1 = "open-source, cross-platform"
-#phrase2 = "## `geographic data science`"
-
-[Languages.en.params.carousel]
-
-
-# call to action
-[Languages.en.params.cta]
-enable = true
-content = "The PySAL family is divided into four primary components"
-
-
-# call to action button
-[Languages.en.params.cta.button]
-enable = false
+name = "Funding"
+url = "/funding/"
+weight = 6
+[menu.main.params]
+section = "funding"

@@ -1,128 +1,140 @@
 {{ define "main" }}
-<head>
-  <style>
-    .header{
-  padding: 30px;
-  text-align: center;
-  color: rgb(1, 1, 1);
-  background-color: #00A8CC;
-  font-size: 50px;
-  font-family: 'Inria Sans';
-}
-  </style>
-</head>
-<!-- carousel-->
+{{ $pkgs := hugo.Data.packages.packages -}}
+{{ $rels := partialCached "site/releases.html" . -}}
+{{ $meta := index (where $rels "pkg" "pysal") 0 -}}
+{{ $cite := hugo.Data.cite -}}
 
-  <div id="demo" class="carousel slide" data-ride="carousel">
-  
-    <!-- Indicators -->
-    <ol class="carousel-indicators">
-      <li data-target="#demo" data-slide-to="0" class="active"></li>
-      <li data-target="#demo" data-slide-to="1"></li>
-      <li data-target="#demo" data-slide-to="2"></li>
-      <li data-target="#demo" data-slide-to="3"></li>
-    </ol> 
-    
-    <!-- The slideshow -->
-    <div class="carousel-inner" align="center">
-      <div class="carousel-item active">
-      <img src="pysal1.png">
-      </div>
+<section class="band">
+<div class="wrap hero">
+<div class="hero-text">
+<p class="eyebrow eyebrow-lg">Python Spatial Analysis Library</p>
+<h1>Open-source spatial data science for Python</h1>
+<p class="lede">A family of {{ len $pkgs }} packages for spatial weights and graphs, exploratory analysis, spatial econometrics, optimization and visualization. Built on the scientific Python stack, developed in the open since 2005.</p>
 
-      <div class="carousel-item">
-          <a
-              href="https://www.routledge.com/Geographic-Data-Science-with-Python/Rey-Arribas-Bel-Wolf/p/book/9781032445953"><img src="gdsbook.png"></a>
-        </div>
-      <div class="carousel-item">
-          <a href="https://carto.com/blog/announcing-spatial-data-scientist-of-the-year-2020/"><img src="dani.png"></a>
-        </div>
-      <div class="carousel-item">
-          <a href="https://pysal.org/segregation/"><img src="hisp.png"></a> 
-      </div>
-    </div>
-    
-    <!-- Left and right controls -->
-    <a class="carousel-control-prev" href="#demo" data-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-    </a>
-    <a class="carousel-control-next" href="#demo" data-slide="next">
-      <span class="carousel-control-next-icon"></span>
-    </a>
-    </div>
-
-    <!--end carousel-->
-
-  {{ "<!-- topics -->" | safeHTML }}
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-12 text-center">
-          <h2 class="section-title">{{ i18n "topics_title" | safeHTML }}</h2>
-        </div>
-        {{ "<!-- topic-item -->" | safeHTML }}
-        {{ range (where .Site.Pages "Type" "none") }}
-        <div class="col-lg-3 col-sm-6 mb-3 d-flex align-items-stretch">
-          <a href="{{ .Permalink }}" class="px-4 py-5 bg-white shadow text-center d-block match-height">
-            <i class="{{ .Params.Icon }} icon text-primary d-block mb-4"></i>
-            <h3 class="mb-3 mt-0">{{ .Title }}</h3>
-            <p class="mb-0">{{ .Params.Description }}</p>
-          </a>
-        </div>
-        {{ end }}
-
-      </div>
-    </div>
-  {{ "<!-- /topics -->" | safeHTML }}
-
-<!--sponsors-->
-<br>
-<br>
-<div class="header">
-<h3>Funding & Partners</h3>
+<div class="term" data-install>
+<div class="term-tabs" role="tablist" aria-label="Install method">
+<button class="term-tab" role="tab" aria-selected="true" data-cmd="pip install pysal">pip</button>
+<button class="term-tab" role="tab" aria-selected="false" data-cmd="conda install -c conda-forge pysal">conda</button>
+</div>
+<div class="term-body">
+<code><span class="prompt">$ </span><span data-cmd-text>pip install pysal</span></code>
+<button class="term-copy" type="button" data-copy aria-label="Copy install command">Copy</button>
+</div>
 </div>
 
-<div class="container" style="padding-top:10px; text-align: center;z-index: 0">
-  <div class="row equal-height">
-  <div class="col-sm-4">
-  <a href="https://www.nsf.gov/">
-      <img alt="nsf" class="img-responsive center-block" src="/nsf_logo_square.jpg" width="150px">
-  </a>
-  </div>
-  <div class="col-sm-4">
-  <a href="http://www.sdsu.edu/">
-      <img class="img-responsive center-block" alt="ucr" src="/sdsu.png" width="300px">
-  </a>
-  </div>
-  
-  <div class="col-sm-4">
-    <a href="https://numfocus.org/">
-        <img alt="USDOT" class="img-responsive center-block" src="/NumFocus_LRG.png" width="150px">
-    </a>
-    </div>
-  </div>
-  <div class="row equal-height">
-  <div class="col-sm-3">
-  <a href="http://nitc.trec.pdx.edu/">
-      <img alt="nitc" class="img-responsive center-block" src="/nitc_logo_square.jpg" width="180px">
-  </a>
-  </div>
-  <div class="col-sm-3">
-  <a href="http://www.nationalacademies.org">
-      <img alt="NASEM" class="img-responsive center-block" src="/NASEM_logo_square.jpeg" width="210px">
-  </a>
-  </div>
-  <div class="col-sm-3">
-  <a href="https://www.rideuta.com/">
-      <img alt="uta" class="img-responsive center-block" src="/uta-logo_square.jpg" width="180px">
-  </a>
-  </div>
-  <div class="col-sm-3">
-  <a href="https://www.transportation.gov/">
-      <img alt="USDOT" class="img-responsive center-block" src="/USDOT_logo_square.jpg" width="150px">
-  </a>
-  </div>
-  </div> 
+<div class="btn-row">
+<a class="btn btn-primary btn-lg" href="{{ "/learn/" | relURL }}">Get started</a>
+<a class="btn btn-lg" href="{{ "/packages/" | relURL }}">Browse packages</a>
+</div>
+</div>
 
+<figure class="hero-fig">
+{{ partial "site/hexmap.svg.html" . }}
+<figcaption class="legend">
+<span class="sw" style="--c:#B4410F">High–High</span>
+<span class="sw" style="--c:#1D4E89">Low–Low</span>
+<span class="sw" style="--c:#F2A56B">High–Low</span>
+<span class="sw" style="--c:#8DB8DA">Low–High</span>
+<span class="cap">Local Moran's I cluster map, computed with <code>esda</code></span>
+</figcaption>
+</figure>
+</div>
+</section>
 
+<section aria-label="Project facts" style="border-bottom:1px solid var(--line)">
+<div class="wrap facts">
+<div><div class="fact-value">{{ len $pkgs }}</div><div class="fact-label">packages in the federation</div></div>
+<div><div class="fact-value">Since 2005</div><div class="fact-label">founded by Rey &amp; Anselin</div></div>
+<div><div class="fact-value">Twice yearly</div><div class="fact-label">meta-package releases{{ with $meta }} (latest {{ .version }}){{ end }}</div></div>
+<div><div class="fact-value">BSD-3</div><div class="fact-label">licensed, governed by consensus</div></div>
+</div>
+</section>
 
+<section class="wrap" style="padding-top:88px;padding-bottom:40px">
+<div class="section-head">
+<div>
+<h2 class="h2">What do you want to do?</h2>
+<p class="muted" style="font-size:17px">Start from the question, not the package name.</p>
+</div>
+<a class="link-more" href="{{ "/packages/" | relURL }}">All {{ len $pkgs }} packages →</a>
+</div>
+<div class="grid">
+{{- range hugo.Data.home.tasks }}
+<a class="card" href="{{ "/packages/" | relURL }}?q={{ index .pkgs 0 }}">
+<div class="icon-box">{{ partial "site/icon.html" .icon }}</div>
+<h3>{{ .title }}</h3>
+<p class="grow">{{ .body }}</p>
+<div class="pills">{{ range .pkgs }}<span class="pill">{{ . }}</span>{{ end }}</div>
+</a>
+{{- end }}
+</div>
+</section>
 
+<section class="wrap" style="padding-top:40px;padding-bottom:88px">
+<div class="layers">
+<div style="flex:1 1 320px;min-width:0">
+<h2 class="h2">Four layers, one ecosystem</h2>
+<p>Every package shares <code>libpysal</code>'s weights and graph structures, so results flow from exploration to models to maps. Install one package, or all of them with the <code>pysal</code> meta-package.</p>
+</div>
+<div class="layer-grid">
+{{- range hugo.Data.packages.layers }}
+{{- $n := len (where $pkgs "layer" .id) }}
+<a class="layer-tile" style="--c:{{ .on_dark | default .color }}" href="{{ "/packages/" | relURL }}?layer={{ .id }}"><strong>{{ .label }}</strong><span>{{ $n }} package{{ if ne $n 1 }}s{{ end }}</span></a>
+{{- end }}
+</div>
+</div>
+</section>
+
+<section class="band band-top" id="news">
+<div class="wrap news-split">
+<div class="main">
+<div class="section-head">
+<h2 class="h2" style="margin:0">Highlights</h2>
+<a class="link-more" href="{{ "/news/" | relURL }}">All news →</a>
+</div>
+<div class="grid" style="--min:220px;gap:16px">
+{{- range first 3 (partialCached "site/highlights.html" .) }}
+<a class="card hl-card" href="{{ partial "site/href.html" . }}">
+<span class="eyebrow">{{ .Params.kind }}</span>
+<span class="card-title">{{ .Title }}</span>
+<span class="card-body">{{ .Description }}</span>
+<span class="date">{{ .Date.Format "Jan 2, 2006" }}</span>
+</a>
+{{- end }}
+</div>
+</div>
+<div class="side">
+<h2 class="h2-sm">Recent releases</h2>
+<ul class="rel-list">
+{{- range first 6 $rels }}
+<li><a href="{{ .href }}"><strong>{{ .pkg }}</strong> <span class="v">{{ .version }}</span></a><span class="date">{{ .date.Format "Jan 2" }}</span></li>
+{{- end }}
+</ul>
+<p class="small" style="margin:12px 0 0">Updated automatically from GitHub releases.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap split" id="learn" style="padding-top:88px;padding-bottom:88px">
+<div class="panel">
+<span class="eyebrow">Learn</span>
+<h2>Geographic Data Science with Python</h2>
+<p class="muted">The open textbook by Rey, Arribas-Bel and Wolf teaches spatial data science end to end with PySAL. Free to read online, in print from CRC Press.</p>
+<div class="btn-row" style="margin-top:8px">
+<a class="btn btn-primary" href="https://geographicdata.science/book/">Read the book</a>
+<a class="btn" href="{{ "/learn/#workshops" | relURL }}">Courses &amp; workshops</a>
+</div>
+</div>
+{{ partial "site/cite.html" (dict "more" true) }}
+</section>
+
+<section class="wrap" id="community" style="padding-bottom:88px">
+<div class="grid" style="--min:260px">
+<a class="card" href="{{ site.Params.discord }}"><span class="card-title">Join the Discord</span><span class="card-body">Day-to-day discussion between users and developers.</span></a>
+<a class="card" href="{{ site.Params.meetings }}"><span class="card-title">Monthly dev meetings</span><span class="card-body">Second Thursday of every month. Agenda and discussion on GitHub.</span></a>
+<a class="card" href="{{ "/community/" | relURL }}"><span class="card-title">Contribute</span><span class="card-body">Development guidelines, good first issues and mentoring.</span></a>
+</div>
+</section>
+
+{{ partial "site/partners.html" (dict "more" false) }}
 {{ end }}

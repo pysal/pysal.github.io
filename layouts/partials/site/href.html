@@ -1,0 +1,4 @@
+{{- /* Where a news entry points: its external link, else its own page. */ -}}
+{{- $h := .Params.link | default .RelPermalink -}}
+{{- if and .Params.link (not (hasPrefix $h "http")) }}{{ $h = printf "https://%s" $h }}{{ end -}}
+{{- return $h -}}

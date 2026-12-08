@@ -1,0 +1,11 @@
+<section class="band-top" aria-labelledby="partners">
+<div class="wrap partners">
+<h2 id="partners" class="kicker">Funding &amp; partners</h2>
+<div class="partner-row">
+{{- range hugo.Data.funding.partners }}
+<a class="partner" href="{{ .href }}">{{ .name }}</a>
+{{- end }}
+</div>
+{{ with .more }}<a class="link-more" href="{{ "/funding/" | relURL }}">See all grants →</a>{{ end }}
+</div>
+</section>
