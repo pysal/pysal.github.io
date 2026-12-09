@@ -4,13 +4,60 @@ Source for [pysal.org](https://pysal.org), built with [Hugo](https://gohugo.io/)
 (0.172 or later; CI pins the version in `.github/workflows/gh-pages.yml`).
 No theme: the site's own templates are in `layouts/`.
 
-## Local preview
+## Building and testing
+
+### Install Hugo
+
+The site uses no Sass, so the standard Hugo build works (extended is not
+needed). Match the version CI pins in `.github/workflows/gh-pages.yml` so local
+builds behave like production: download it from
+<https://github.com/gohugoio/hugo/releases> or use your package manager.
+
+### Local preview
 
 ```
 hugo server
 ```
 
-then open http://localhost:1313/.
+then open http://localhost:1313/. Pages rebuild as you edit. Build output goes
+to `public/`, which is git-ignored: CI builds the site fresh on every deploy.
+
+To check on a phone, serve on your network address instead:
+
+```
+hugo server --bind 0.0.0.0 --baseURL http://<your-ip>:1313
+```
+
+### Before opening a PR
+
+- Run the build CI runs and check it prints no `WARN` or `ERROR` lines:
+
+  ```
+  hugo --minify
+  ```
+
+- Check links survive a site served from a subpath (a fork's GitHub Pages,
+  for example). Build with a base URL that has a path, and look for links in
+  `public/` that start with `/` but not `/sub/`:
+
+  ```
+  hugo --minify --baseURL https://example.org/sub/
+  ```
+
+  In templates, pass paths to `relURL` without a leading slash
+  (`"packages/" | relURL`); a leading slash drops the base URL's path.
+  Root-relative links in markdown (`[team](/team/)`) are handled by
+  `layouts/_default/_markup/render-link.html`.
+
+- If you changed `scripts/generate_news.py`, run it and see what it would add:
+
+  ```
+  GH_TOKEN=$(gh auth token) python scripts/generate_news.py
+  git status content/news/
+  ```
+
+  The site reads package versions from release entries titled
+  `<pkg> <version>`, so keep that title shape.
 
 ## Where things live
 
