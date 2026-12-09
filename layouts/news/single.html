@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="wrap prose">
-<a class="crumb" href="{{ "/news/" | relURL }}">← News</a>
+<a class="crumb" href="{{ "news/" | relURL }}">← News</a>
 <p class="eyebrow" style="margin-top:24px">{{ .Params.kind | default "Release" }} · {{ .Date.Format "January 2, 2006" }}</p>
 <h1 style="margin-top:8px">{{ .Title }}</h1>
 {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}

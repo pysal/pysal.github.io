@@ -23,8 +23,8 @@
 </div>
 
 <div class="btn-row">
-<a class="btn btn-primary btn-lg" href="{{ "/learn/" | relURL }}">Get started</a>
-<a class="btn btn-lg" href="{{ "/packages/" | relURL }}">Browse packages</a>
+<a class="btn btn-primary btn-lg" href="{{ "learn/" | relURL }}">Get started</a>
+<a class="btn btn-lg" href="{{ "packages/" | relURL }}">Browse packages</a>
 </div>
 </div>
 
@@ -56,11 +56,11 @@
 <h2 class="h2">What do you want to do?</h2>
 <p class="muted" style="font-size:17px">Start from the question, not the package name.</p>
 </div>
-<a class="link-more" href="{{ "/packages/" | relURL }}">All {{ len $pkgs }} packages →</a>
+<a class="link-more" href="{{ "packages/" | relURL }}">All {{ len $pkgs }} packages →</a>
 </div>
 <div class="grid">
 {{- range hugo.Data.home.tasks }}
-<a class="card" href="{{ "/packages/" | relURL }}?q={{ index .pkgs 0 }}">
+<a class="card" href="{{ "packages/" | relURL }}?q={{ index .pkgs 0 }}">
 <div class="icon-box">{{ partial "site/icon.html" .icon }}</div>
 <h3>{{ .title }}</h3>
 <p class="grow">{{ .body }}</p>
@@ -79,7 +79,7 @@
 <div class="layer-grid">
 {{- range hugo.Data.packages.layers }}
 {{- $n := len (where $pkgs "layer" .id) }}
-<a class="layer-tile" style="--c:{{ .on_dark | default .color }}" href="{{ "/packages/" | relURL }}?layer={{ .id }}"><strong>{{ .label }}</strong><span>{{ $n }} package{{ if ne $n 1 }}s{{ end }}</span></a>
+<a class="layer-tile" style="--c:{{ .on_dark | default .color }}" href="{{ "packages/" | relURL }}?layer={{ .id }}"><strong>{{ .label }}</strong><span>{{ $n }} package{{ if ne $n 1 }}s{{ end }}</span></a>
 {{- end }}
 </div>
 </div>
@@ -90,7 +90,7 @@
 <div class="main">
 <div class="section-head">
 <h2 class="h2" style="margin:0">Highlights</h2>
-<a class="link-more" href="{{ "/news/" | relURL }}">All news →</a>
+<a class="link-more" href="{{ "news/" | relURL }}">All news →</a>
 </div>
 <div class="grid" style="--min:220px;gap:16px">
 {{- range first 3 (partialCached "site/highlights.html" .) }}
@@ -122,7 +122,7 @@
 <p class="muted">The open textbook by Rey, Arribas-Bel and Wolf teaches spatial data science end to end with PySAL. Free to read online, in print from CRC Press.</p>
 <div class="btn-row" style="margin-top:8px">
 <a class="btn btn-primary" href="https://geographicdata.science/book/">Read the book</a>
-<a class="btn" href="{{ "/learn/#workshops" | relURL }}">Courses &amp; workshops</a>
+<a class="btn" href="{{ "learn/#workshops" | relURL }}">Courses &amp; workshops</a>
 </div>
 </div>
 {{ partial "site/cite.html" (dict "more" true) }}
@@ -132,7 +132,7 @@
 <div class="grid" style="--min:260px">
 <a class="card" href="{{ site.Params.discord }}"><span class="card-title">Join the Discord</span><span class="card-body">Day-to-day discussion between users and developers.</span></a>
 <a class="card" href="{{ site.Params.meetings }}"><span class="card-title">Monthly dev meetings</span><span class="card-body">Second Thursday of every month. Agenda and discussion on GitHub.</span></a>
-<a class="card" href="{{ "/community/" | relURL }}"><span class="card-title">Contribute</span><span class="card-body">Development guidelines, good first issues and mentoring.</span></a>
+<a class="card" href="{{ "community/" | relURL }}"><span class="card-title">Contribute</span><span class="card-body">Development guidelines, good first issues and mentoring.</span></a>
 </div>
 </section>
 
