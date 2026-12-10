@@ -44,7 +44,7 @@
 {{- $url := .url | default (cond (and .award (hasPrefix .funder "National Science Foundation")) (printf "https://www.nsf.gov/awardsearch/showAward?AWD_ID=%s" (.award | default "")) "") }}
 <li>
 <div class="yrs">{{ if eq .start .end }}{{ .start }}{{ else }}{{ .start }}–{{ .end }}{{ end }}</div>
-<div class="main"><span class="t">{{ .title }}</span><span class="f"><span>{{ .funder }}</span>{{ if hasPrefix .title "Doctoral Dissertation Research" }}<span class="badge">Doctoral dissertation</span>{{ end }}</span></div>
+<div class="main"><span class="t">{{ if and $url (not .award) }}<a href="{{ $url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span><span class="f"><span>{{ .funder }}</span>{{ if hasPrefix .title "Doctoral Dissertation Research" }}<span class="badge">Doctoral dissertation</span>{{ end }}</span></div>
 {{ with .award }}{{ if $url }}<a class="award" href="{{ $url }}">{{ . }}</a>{{ else }}<span class="award">{{ . }}</span>{{ end }}{{ end }}
 </li>
 {{- end }}

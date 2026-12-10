@@ -13,7 +13,7 @@ grants:
   - {start: 2017, end: 2020, title: "The Urban Form Resilience Project", funder: "Axel and Margaret Ax:son Johnson Foundation", url: "https://pureportal.strath.ac.uk/en/projects/the-urban-form-resilience-project/"}
   - {start: 2024, end: 2027, title: "POSE: Phase II: An Open Source Ecosystem for Spatial Data Science", funder: National Science Foundation, award: "2345820"}
   - {start: 2024, end: 2026, title: Spatial Homogeneity Learning Models with Applications to Socioeconomic Problems, funder: National Science Foundation, award: "2412922"}
-  - {start: 2021, end: 2024, title: Neighborhoods and Education, funder: "Bill & Melinda Gates Foundation"}
+  - {start: 2021, end: 2024, title: Neighborhoods and Education, funder: "Bill & Melinda Gates Foundation", url: "https://www.gatesfoundation.org/about/committed-grants?query-204001-s=024366"}
   - {start: 2021, end: 2024, title: "Collaborative Research: Encoding Geography – Scaling up an RPP to Achieve Inclusive Geocomputational Education", funder: National Science Foundation, award: "2031418"}
   - {start: 2020, end: 2025, title: "Colorado Adoption/Twin Study of Lifespan Behavioral Development & Cognitive Aging (CATSLife2)", funder: "National Institutes of Health · NIA", award: R01AG046938, url: "https://reporter.nih.gov/project-details/10052608"}
   - {start: 2021, end: 2023, title: "Building an Innovative Ethno-Geographic Information System (EGIS) to Address Opioid Overdose Disparities in Inland Southern California", funder: "National Institutes of Health · NIDA", award: R21DA054611, url: "https://reporter.nih.gov/project-details/10302741"}
