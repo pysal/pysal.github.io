@@ -6,6 +6,11 @@ grants:
   # GeoMUSES (#256): RSMF Round 2 lists the team; awards run 12 months from
   # 1 Oct 2026 at the earliest. Exact dates are not published.
   - {start: 2026, end: 2027, title: "Geospatial Maintenance for Urban Social and Environmental Sciences (GeoMUSES)", funder: "UK Research and Innovation · Research Software Maintenance Fund", url: "https://www.software.ac.uk/rsmf-round-2-projects"}
+  # momepy and spml (#256), listed at https://docs.momepy.org/stable/#funding;
+  # dates from each grant's own record (linked).
+  - {start: 2024, end: 2027, title: "Influence of Socioeconomic and Cultural Factors on Urban Structure in Central Europe", funder: "Charles University · Primus", award: PRIMUS/24/SCI/023, url: "https://uscuni.github.io/projects/"}
+  - {start: 2020, end: 2023, title: "Learning an urban grammar from satellite data through AI", funder: "UK Research and Innovation · ESRC", award: ES/T005238/1, url: "https://gtr.ukri.org/projects?ref=ES%2FT005238%2F1"}
+  - {start: 2017, end: 2020, title: "The Urban Form Resilience Project", funder: "Axel and Margaret Ax:son Johnson Foundation", url: "https://pureportal.strath.ac.uk/en/projects/the-urban-form-resilience-project/"}
   - {start: 2024, end: 2027, title: "POSE: Phase II: An Open Source Ecosystem for Spatial Data Science", funder: National Science Foundation, award: "2345820"}
   - {start: 2024, end: 2026, title: Spatial Homogeneity Learning Models with Applications to Socioeconomic Problems, funder: National Science Foundation, award: "2412922"}
   - {start: 2021, end: 2024, title: Neighborhoods and Education, funder: "Bill & Melinda Gates Foundation"}
@@ -27,6 +32,7 @@ grants:
 # Shown as the "Funding & partners" strip on the home, About and Funding pages.
 partners:
   - {name: National Science Foundation, href: "https://www.nsf.gov/"}
+  - {name: UK Research and Innovation, href: "https://www.ukri.org/"}
   - {name: NumFOCUS, href: "https://numfocus.org/"}
   - {name: San Diego State University, href: "https://www.sdsu.edu/"}
   - {name: NITC, href: "http://nitc.trec.pdx.edu/"}
