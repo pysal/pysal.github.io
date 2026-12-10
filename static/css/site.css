@@ -114,13 +114,34 @@ h1, h2, h3 { font-family: var(--sans); }
 .hero h1 { margin: 0; font-weight: 300; font-size: 56px; line-height: 1.05; color: var(--fg-2); }
 .hero .lede { font-size: 19px; max-width: 560px; }
 .hero .term { max-width: 520px; overflow: hidden; }
-.hero-fig { flex: 1 1 480px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.hero-fig { flex: 1 1 560px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .hexmap { display: block; width: 510px; max-width: 100%; height: auto; }
+.hero-maps { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.hero-map { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.hero-map .hexmap { width: 100%; }
+.map-title { margin: 0; font-size: 14px; font-weight: 500; color: var(--fg); }
+.map-title span { font-weight: 400; color: var(--fg-3); }
+.hero-map .legend { justify-content: flex-start; gap: 4px 14px; font-size: 12px; }
+.legend.legend-ramp { align-items: center; gap: 0; }
+.legend-ramp span:first-child { margin-right: 6px; }
+.legend-ramp span:last-child { margin-left: 6px; }
+.legend-ramp i { width: 18px; height: 12px; background: var(--c); }
+.legend-ramp i:first-of-type { border-radius: 3px 0 0 3px; }
+.legend-ramp i:last-of-type { border-radius: 0 3px 3px 0; }
+.legend.legend-grid { display: grid; grid-template-columns: auto auto; justify-content: start; }
+@media (max-width: 600px) { .hero-maps { grid-template-columns: 1fr; gap: 28px; } }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 13px; color: var(--fg-2); }
 .legend .sw { display: inline-flex; align-items: center; gap: 6px; }
 .legend .sw::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
 .legend .cap { width: 100%; text-align: center; }
 @media (max-width: 600px) { .hero { padding-top: 48px; padding-bottom: 56px; } .hero h1 { font-size: 40px; } }
+/* Phones: maps between the intro and the install block + buttons. */
+@media (max-width: 600px) {
+  .hero { flex-direction: column; align-items: stretch; gap: 24px; }
+  .hero-text { display: contents; }
+  .hero-fig { flex: none; order: 1; margin: 16px 0; }
+  .hero .term, .hero .btn-row { order: 2; }
+}
 
 .facts { padding-top: 28px; padding-bottom: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
 .fact-value { font-size: 28px; font-weight: 300; }

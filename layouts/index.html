@@ -29,14 +29,24 @@
 </div>
 
 <figure class="hero-fig">
-{{ partial "site/hexmap.svg.html" . }}
-<figcaption class="legend">
+<div class="hero-maps">
+<div class="hero-map">
+<p class="map-title">Attribute <span>quintiles</span></p>
+{{ partial "site/hexmap-values.svg.html" . }}
+<div class="legend legend-ramp" aria-hidden="true"><span>Low</span>{{ range slice "#F9D9C2" "#F2A56B" "#DC7232" "#B4410F" "#7F2C09" }}<i style="--c:{{ . }}"></i>{{ end }}<span>High</span></div>
+</div>
+<div class="hero-map">
+<p class="map-title">Local Moran's I <span>clusters</span></p>
+{{ partial "site/hexmap-clusters.svg.html" . }}
+<div class="legend legend-grid">
 <span class="sw" style="--c:#B4410F">High–High</span>
 <span class="sw" style="--c:#1D4E89">Low–Low</span>
 <span class="sw" style="--c:#F2A56B">High–Low</span>
 <span class="sw" style="--c:#8DB8DA">Low–High</span>
-<span class="cap">Local Moran's I cluster map, computed with <code>esda</code></span>
-</figcaption>
+</div>
+</div>
+</div>
+<figcaption class="legend"><span class="cap">A simulated attribute classified with <code>mapclassify</code>, and its significant clusters (p &lt; 0.05) found with <code>esda</code></span></figcaption>
 </figure>
 </div>
 </section>
