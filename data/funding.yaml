@@ -3,6 +3,9 @@
 # and NIH RePORTER. A grant is "current" while its end year is after this year.
 # url defaults to the NSF award page when the funder is NSF and award is set.
 grants:
+  # GeoMUSES (#256): RSMF Round 2 lists the team; awards run 12 months from
+  # 1 Oct 2026 at the earliest. Exact dates are not published.
+  - {start: 2026, end: 2027, title: "Geospatial Maintenance for Urban Social and Environmental Sciences (GeoMUSES)", funder: "UK Research and Innovation · Research Software Maintenance Fund", url: "https://www.software.ac.uk/rsmf-round-2-projects"}
   - {start: 2024, end: 2027, title: "POSE: Phase II: An Open Source Ecosystem for Spatial Data Science", funder: National Science Foundation, award: "2345820"}
   - {start: 2024, end: 2026, title: Spatial Homogeneity Learning Models with Applications to Socioeconomic Problems, funder: National Science Foundation, award: "2412922"}
   - {start: 2021, end: 2024, title: Neighborhoods and Education, funder: "Bill & Melinda Gates Foundation"}
