@@ -62,7 +62,7 @@
     var norm = function (s) { return s.toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9*]+/g, " ").trim(); };
     var pkgs = cards.map(function (el, i) {
       return {
-        el: el, i: i,
+        el: el, i: i, order: +(el.getAttribute("data-order") || i),
         name: el.getAttribute("data-name"),
         layer: el.getAttribute("data-layer"),
         desc: el.getAttribute("data-desc") || "",
@@ -99,7 +99,11 @@
         $("span", p.hits).textContent = h.join(" · ");
         if (ok) shown.push({ p: p, s: s });
       });
-      shown.sort(function (a, b) { return b.s - a.s || a.p.i - b.p.i; });
+      // "All" lists A-Z; a single layer keeps the curated order of packages.yaml.
+      var tie = state.layer === "all"
+        ? function (a, b) { return a.p.name.localeCompare(b.p.name); }
+        : function (a, b) { return a.p.order - b.p.order; };
+      shown.sort(function (a, b) { return b.s - a.s || tie(a, b); });
       shown.forEach(function (x) { grid.appendChild(x.p.el); });
       summary.textContent = "Showing " + shown.length + " of " + pkgs.length + " packages";
       empty.hidden = shown.length > 0;

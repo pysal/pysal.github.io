@@ -4,6 +4,10 @@
 {{ $meta := index (where $rels "pkg" "pysal") 0 -}}
 {{ $layers := dict -}}
 {{ range $d.layers }}{{ $layers = merge $layers (dict .id .) }}{{ end -}}
+{{/* Cards render A-Z (the "All" view); data-order keeps the curated order
+     of data/packages.yaml, which site.js uses when a layer is selected. */ -}}
+{{ $order := dict -}}
+{{ range $i, $p := $d.packages }}{{ $order = merge $order (dict $p.name $i) }}{{ end -}}
 
 <section class="band">
 <div class="wrap page-head">
@@ -37,10 +41,10 @@
 <p class="small" data-summary style="margin:0 0 16px">{{ len $d.packages }} packages</p>
 
 <div class="grid pkg-grid">
-{{- range $d.packages }}
+{{- range sort $d.packages "name" }}
 {{- $l := index $layers .layer }}
 {{- $r := index (where $rels "pkg" .name) 0 }}
-<article class="card pkg" id="{{ .name }}" data-name="{{ .name }}" data-layer="{{ .layer }}" data-desc="{{ .desc }}" data-keywords="{{ delimit .keywords "|" }}">
+<article class="card pkg" id="{{ .name }}" data-name="{{ .name }}" data-order="{{ index $order .name }}" data-layer="{{ .layer }}" data-desc="{{ .desc }}" data-keywords="{{ delimit .keywords "|" }}">
 <div class="pkg-head">
 <h2><a href="#{{ .name }}">{{ .name }}</a></h2>
 <span class="layer-tag" style="--c:{{ $l.color }}">{{ $l.label }}</span>
