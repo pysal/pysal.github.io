@@ -43,10 +43,11 @@
 <div class="grid pkg-grid">
 {{- range sort $d.packages "name" }}
 {{- $l := index $layers .layer }}
+{{- $docs := .docs | default (printf "https://pysal.org/%s/" .name) }}
 {{- $r := index (where $rels "pkg" .name) 0 }}
 <article class="card pkg" id="{{ .name }}" data-name="{{ .name }}" data-order="{{ index $order .name }}" data-layer="{{ .layer }}" data-desc="{{ .desc }}" data-keywords="{{ delimit .keywords "|" }}">
 <div class="pkg-head">
-<h2><a href="#{{ .name }}">{{ .name }}</a></h2>
+<h2><a href="{{ $docs }}" title="{{ .name }} documentation">{{ .name }}{{ partial "site/icon.html" "external" }}</a></h2>
 <span class="layer-tag" style="--c:{{ $l.color }}">{{ $l.label }}</span>
 </div>
 <p class="grow">{{ .desc }}</p>
@@ -55,7 +56,7 @@
 <div class="pkg-ver"><code>{{ .version }}</code><span>{{ .date.Format "Jan 2006" }}</span></div>
 {{- end }}
 <div class="pkg-links">
-<a class="btn btn-sm btn-primary" href="{{ .docs | default (printf "https://pysal.org/%s/" .name) }}">Docs</a>
+<a class="btn btn-sm btn-primary" href="{{ $docs }}">Docs</a>
 <a class="btn btn-sm" href="https://github.com/pysal/{{ .name }}">GitHub</a>
 <a class="btn btn-sm" href="https://pypi.org/project/{{ .name }}/">PyPI</a>
 <a class="btn btn-sm" href="https://github.com/conda-forge/{{ .name }}-feedstock">conda-forge</a>
