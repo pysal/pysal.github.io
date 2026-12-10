@@ -351,6 +351,11 @@ select.select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-
 .prose :not(pre) > code { background: var(--bg-2); padding: 2px 6px; border-radius: var(--radius); font-size: .9em; }
 .prose img { height: auto; }
 .prose table { border-collapse: collapse; }
+.gsoc h3 { margin-top: 24px; }
+.gsoc ul { margin: 0; padding-left: 20px; }
+.gsoc li { margin: 0 0 10px; }
+.gsoc .who { font-size: 14px; color: var(--fg-2); }
+.gsoc .mentors { color: var(--fg-3); }
 .prose th, .prose td { border: 1px solid var(--line); padding: 6px 10px; }
 .crumb { font-size: 14px; font-weight: 500; text-decoration: none; }
 
