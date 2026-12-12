@@ -1,5 +1,63 @@
 {{ define "main" }}
+{{ $hl := partialCached "site/highlights.html" . -}}
+{{ $rels := partialCached "site/releases.html" . -}}
+<section class="band">
+<div class="wrap" style="padding-top:64px;display:flex;flex-direction:column;gap:14px">
+<h1 style="margin:0;font-size:48px;font-weight:300;line-height:1.1;color:var(--fg-2)">{{ .Title }}</h1>
+<p class="lede" style="max-width:640px">Project milestones, papers and workshops, plus every package release as it ships.</p>
+<div class="tabs" role="tablist" aria-label="News type" data-tabs>
+<a class="tab" role="tab" href="#highlights" aria-selected="true" aria-controls="highlights">Highlights <span class="n">{{ len $hl }}</span></a>
+<a class="tab" role="tab" href="#releases" aria-selected="false" aria-controls="releases">Releases <span class="n">{{ len $rels }}</span></a>
+</div>
+</div>
+</section>
 
-{{ partial "news.html" . }}
+<section class="wrap" id="highlights" role="tabpanel" style="padding-top:48px;padding-bottom:88px">
+{{- with index $hl 0 }}
+<a class="featured" href="{{ partial "site/href.html" . }}">
+<span class="txt"><span class="eyebrow">Featured · {{ .Params.kind }}</span><span class="t">{{ .Title }}</span><span class="b">{{ .Description }}</span></span>
+<span class="d">{{ .Date.Format "Jan 2, 2006" }} →</span>
+</a>
+{{- end }}
+{{- $rest := after 1 $hl }}
+{{- range $rest.GroupByDate "2006" }}
+<div class="year-group">
+<h2>{{ .Key }}</h2>
+<ol>
+{{- range .Pages }}
+<li><a class="news-item" href="{{ partial "site/href.html" . }}">
+<span class="meta"><span class="k">{{ .Params.kind }}</span><span class="d">{{ .Date.Format "Jan 2, 2006" }}</span></span>
+<span class="txt"><span class="t">{{ .Title }}</span><span class="b">{{ .Description }}</span></span>
+</a></li>
+{{- end }}
+</ol>
+</div>
+{{- end }}
+</section>
 
-{{end}}
+<section class="wrap" id="releases" role="tabpanel" data-rel-filter style="padding-top:40px;padding-bottom:88px">
+<div class="toolbar">
+<label class="no-js-hide" style="align-items:center;gap:10px;font-size:14px;font-weight:500">Package
+<select class="select" data-pkg>
+<option value="">All packages</option>
+{{- $names := slice }}{{ range $rels }}{{ $names = $names | append .pkg }}{{ end }}
+{{- range sort (uniq $names) }}
+<option value="{{ . }}">{{ . }}</option>
+{{- end }}
+</select>
+</label>
+<span class="small" data-summary>{{ len $rels }} releases</span>
+</div>
+<div class="table-wrap">
+<table class="data">
+<thead><tr><th scope="col">Date</th><th scope="col">Package</th><th scope="col">Version</th><th scope="col"><span class="sr-only">Release notes</span></th></tr></thead>
+<tbody>
+{{- range $rels }}
+<tr data-pkg="{{ .pkg }}"><td class="date">{{ .date.Format "Jan 2, 2006" }}</td><td class="pkg">{{ .pkg }}</td><td class="v">{{ .version }}</td><td class="go"><a href="{{ .href }}">Release notes</a></td></tr>
+{{- end }}
+</tbody>
+</table>
+</div>
+<p class="small" style="margin:14px 0 0">Generated nightly from GitHub releases. Older releases are on each package's GitHub page.</p>
+</section>
+{{ end }}

@@ -1,0 +1,30 @@
+# /team/ — avatars come from https://github.com/<gh>.png
+core:
+  - {name: Pedro Amaral, aff: Universidade Federal de Minas Gerais, gh: pedrovma}
+  - {name: Luc Anselin, aff: University of Chicago, gh: lanselin}
+  - {name: Dani Arribas-Bel, aff: University of Liverpool, gh: darribas}
+  - {name: Germano Barcelos, aff: Universidade Federal de Viçosa, gh: gegen07}
+  - {name: Renan Cortes, aff: Sicredi, gh: renanxcortes}
+  - {name: Xin Feng, aff: University of Oklahoma, gh: xf37}
+  - {name: Martin Fleischmann, aff: Charles University, gh: martinfleis}
+  - {name: James Gaboardi, aff: Oak Ridge National Laboratory, gh: jgaboardi}
+  - {name: Wei Kang, aff: "University of California, Riverside", gh: weikang9009}
+  - {name: Eli Knaap, aff: "University of California, Irvine", gh: knaaptime}
+  - {name: Ziqi Li, aff: Florida State University, gh: Ziqi-Li}
+  - {name: Stefanie Lumnitz, aff: European Space Agency, gh: slumnitz}
+  - {name: Taylor Oshan, aff: University of Maryland, gh: tayloroshan}
+  - {name: Serge Rey, aff: San Diego State University, gh: sjsrey}
+  - {name: Jeff Sauer, aff: University of Maryland, gh: jeffcsauer}
+  - {name: Hu Shao, aff: Esri, gh: shaohu}
+  - {name: Philip Stephens, aff: Arizona State University, gh: pastephens}
+  - {name: Ran Wei, aff: "University of California, Riverside", gh: rwei5}
+  - {name: Levi Wolf, aff: University of Bristol, gh: ljwolf}
+alumni:
+  - {name: Matthew Conway, aff: University of North Carolina at Chapel Hill, gh: mattwigway}
+  - {name: Carson Farmer, aff: Textile, gh: carsonfarmer}
+  - {name: David C. Folch, aff: Northern Arizona University, gh: dfolch}
+  - {name: Myunghwa Hwang, aff: Arizona State University, gh: myunghwa}
+  - {name: Marynia Kolak, aff: University of Illinois Urbana-Champaign, gh: Makosak}
+  - {name: Jay Laura, aff: USGS, gh: jlaura}
+  - {name: Charles Schmidt, aff: GEOSCORE, gh: schmidtc}
+  - {name: Sizhe Wang, aff: Arizona State University, gh: sa9us}

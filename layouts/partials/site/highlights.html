@@ -1,0 +1,2 @@
+{{- /* News highlights (entries with a `kind`), newest first, as Pages. */ -}}
+{{- return (where (where site.RegularPages "Section" "news") "Params.kind" "ne" nil).ByDate.Reverse -}}

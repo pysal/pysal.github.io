@@ -63,7 +63,6 @@ PACKAGES = [
     "mapclassify",
     "splot",
     "spopt",
-    "gwlearn",
 ]
 
 UA = "pysal-news-generator (+https://github.com/pysal/pysal.github.io)"
@@ -199,6 +198,16 @@ def main(argv=None):
             continue
         if release["url"].rstrip("/") in known:
             continue
+        expected = f"https://github.com/{ORG}/{pkg}/".lower()
+        if not release["url"].lower().startswith(expected):
+            # GitHub follows repo renames, so a stale name in PACKAGES
+            # silently returns another package's release.
+            print(
+                f"  ! {pkg}: release URL {release['url']} is not under "
+                f"{expected} (repo renamed?), skipping",
+                file=sys.stderr,
+            )
+            continue
 
         version = _norm(release["tag"])
         filename = slugify_filename(pkg, version)
@@ -212,6 +221,7 @@ def main(argv=None):
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(render_entry(pkg, version, release["date"], release["url"]))
         created.append(path)
+        known.add(release["url"].rstrip("/"))
         print(f"  + {path}", file=sys.stderr)
 
     if created:

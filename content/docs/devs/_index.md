@@ -1,347 +1,172 @@
 ---
 title: "Developers"
-icon: "ti-panel"
-description: "Docmuentation and Information for Developers"
+description: "How PySAL packages are developed, tested, documented and released, and what a package needs to join the federation."
 type : "docs"
 ---
 
-Developers for PySAL and its submodules are expected to follow [Github
-Standard Operating
-Procedures](https://github.com/pysal/pysal/wiki/GitHub-Standard-Operating-Procedures).
+PySAL is a federation of independently released packages. Each package
+lives in its own repository under the [pysal GitHub
+organization](https://github.com/pysal), has its own maintainers and
+release schedule, and is bundled into the `pysal` meta-package, which is
+released twice a year.
 
-In order for packages to be included into PySAL as a submodule, it must
-follow the Submodule Contract below:
+New to contributing? Start with the [community guidelines](/community/),
+say hello on [Discord](https://discord.gg/BxFTEPFFZn), and look for issues
+labelled *good first issue* in the package you use. Day-to-day work
+follows the [GitHub standard operating
+procedures](https://github.com/pysal/pysal/wiki/GitHub-Standard-Operating-Procedures):
+fork the repository, work on a branch, and open a pull request against the
+default branch. Every change is reviewed by another maintainer before it
+is merged.
 
-### Submodule Contract
+[libpysal](https://github.com/pysal/libpysal) and
+[esda](https://github.com/pysal/esda) are good reference implementations
+of everything below: copy their configuration when setting up a package.
 
-#### Python Version
+## Package contract
 
--   must support python 3.6 and 3.7.
+To be included in the PySAL federation and the meta-package, a package
+must meet the requirements below.
 
-#### Structure
+### Python and dependency versions
 
--   must be organized in a hierarchical fashion. More specifically:
-    -   **tests** should be inside of the package folder, rather than
-        outside.
-    -   **data** within tests is only referred to by tests, and is used
-        as comparison output for testing.
-    -   **notebooks** is outside of the package folder.
+- Follow [SPEC 0](https://scientific-python.org/specs/spec-0000/), the
+  Scientific Python ecosystem's minimum supported dependencies policy. A
+  Python release is supported for at least 3 years after its initial
+  release, and support for it may be dropped after that. SPEC 0 also
+  recommends supporting core dependencies such as NumPy and pandas for at
+  least 2 years after their release.
+- Declare the supported range with `requires-python` and minimum
+  versions in `pyproject.toml`, and test against them (see
+  [Testing](#testing)).
 
-#### Documentation & Testing
+### Structure and packaging
 
--   must have unittesting on user-facing classes (those exposed by the
-    API)
--   must have docstrings for all user-facing functions
--   must run these tests nightly (using either
-    [nightli.es](https://nightli.es) or CRON jobs on travis)
--   must have three notebooks in `notebooks`
--   must host documentation (see the next section for guidelines of
-    building a doc website)
+- Build from a `pyproject.toml` that holds the package metadata, its
+  dependencies and optional dependency groups (for example `tests` and
+  `docs`), and the tool configuration (ruff, pytest, coverage).
+- Use a build backend such as setuptools, and take the version from git
+  tags with [setuptools_scm](https://setuptools-scm.readthedocs.io/)
+  rather than hard-coding it.
+- Keep tests inside the package (`PACKAGE_NAME/tests/`). Test data is only
+  used by the tests.
+- Keep notebooks and other documentation sources outside the package, in
+  `docs/` (and `notebooks/` if you have them).
+- License the package under the BSD 3-Clause license.
 
-#### Code Standards
+A typical layout:
 
--   must refer to data in `libpysal.examples`
--   must only have module-level imports that the package supports in its
-    `requirements.txt`
--   must write `from submodule import function` instead of
-    `import submodule.function` if it wants to use a function of a PySAL
-    submodule
--   all function-level imports (those made at the top of a function)
-    must be decorated with the [requires
-    decorator](https://github.com/pysal/libpysal/blob/master/libpysal/common.py#L104)
-    or raises an explicit exception (i.e. `raise ImportError('this
-    function requires "PACKAGE", which is not
-    installed.`)) if its requirements are not met.
--   must be pep8 compliant. We recommend using
-    [autopep8](https://github.com/hhatto/autopep8) to automatically
-    convert non-compliant code, and using
-    [flake8](http://flake8.pycqa.org/en/latest/) thereafter.
-    
-#### Release Instructions
-
-The submodules are expected to release on [The Python Package Index (PyPI)](https://pypi.org/), 
-[github](https://help.github.com/en/articles/creating-releases), and [conda-forge](https://conda-forge.org/).
-Detailed instructions of releasing a submodule can be found in [the wiki page of pysal/submodule_template](https://github.com/pysal/submodule_template/wiki/Release-Instructions).
-
-### Submodule Template
-
-The repo
-[pysal/submodule\_template](https://github.com/pysal/submodule_template)
-provides a useful template for submodules covering:
-
--    how to configure travis-CI dual tests: [.travis.yml](https://github.com/pysal/submodule_template/blob/master/.travis.yml)
-    -   assuming that `libpysal` is a dependency of the submodule, an example of dual travis-CI testing against `libpysal` is provided.
-    -   basically, the dual testing configures travis-CI to test
-            against two versions of `libpysal`: pypi released stable
-            version and the github development version.
--   how to describes the metadata about the submodule:
-    [setup.py](https://github.com/pysal/submodule_template/blob/master/setup.py)
--   how to customize Sphinx input and output behavior for mimicking
-    `giddy`\'s [online documentation](http://giddy.readthedocs.io/):
-    [doc/conf.py](https://github.com/pysal/submodule_template/blob/master/doc/conf.py)
--   how to structure the package:
-
+    PACKAGE_NAME/
+        LICENSE.txt
+        README.md
+        pyproject.toml
+        .pre-commit-config.yaml
+        codecov.yml
+        environment.yml
+        .github/workflows/
+            testing.yml
+            build_docs.yml
+            release_and_publish.yml
+        ci/
+            312-oldest.yaml
+            312-latest.yaml
+            314-latest.yaml
+            314-dev.yaml
         PACKAGE_NAME/
-            LICENSE.txt
-            README.txt
-            setup.py
-            .travis.yml
-            PACKAGE_NAME/
-                __init__.py
-            notebooks/
-            requirements.txt
-            requirements_tests.txt
-            requirements_docs.txt
-            readthedocs.yml
-            doc/
-                Makefile
+            __init__.py
+            tests/
+        docs/
+            Makefile
+            source/
                 conf.py
-                index.rst
-                installation.rst
+                index.md
+                installation.md
                 api.rst
-                references.rst
-                _static/
-                    references.bib
-                    pysal-styles.css
-                    images/
-                        pysal_favicon.ico
-                _build/
+                references.md
+                _static/references.bib
 
-All the files in the [doc/](https://github.com/pysal/submodule_template/tree/master/doc) directory together with
-[requirements\_docs.txt](https://github.com/pysal/submodule_template/blob/master/requirements_docs.txt) and 
-[readthedocs.yml](https://github.com/pysal/submodule_template/blob/master/readthedocs.yml)
-are essential for building the online docs for the submodule. More
-details are given below.
+### Code standards
 
-### Building an online documentation for the submodule mimicking [giddy\_docs](http://giddy.readthedocs.io) {#PySAL-submodule-docs}
+- Lint and format with [ruff](https://docs.astral.sh/ruff/), configured in
+  `pyproject.toml`, and run it through [pre-commit](https://pre-commit.com/)
+  so every pull request is checked
+  ([pre-commit.ci](https://pre-commit.ci/) runs it on GitHub).
+- Import only the dependencies the package declares at module level.
+  Optional dependencies are imported inside the functions that need them,
+  and raise an informative `ImportError` when they are missing.
+- Work with the shared data structures: spatial weights and graphs from
+  `libpysal` (prefer the newer `libpysal.graph.Graph` in new code),
+  GeoPandas data frames, and NumPy arrays.
+- Use the example data in `libpysal.examples` or
+  [geodatasets](https://geodatasets.readthedocs.io/) in tests, docstrings
+  and notebooks, rather than shipping large datasets.
 
-![giddy](img/giddy_docs.png)
+### Testing
 
-We recommend building a documentation website for your package with:
+- Test the public API with [pytest](https://docs.pytest.org/), and
+  report coverage to [Codecov](https://about.codecov.io/).
+- Run the tests on GitHub Actions for every pull request and push to the
+  default branch, and on a schedule so breakage from upstream releases
+  shows up quickly.
+- Test a matrix of environments, each defined by a conda environment file
+  in `ci/`:
+  - **oldest**: the oldest supported Python with the minimum supported
+    dependency versions;
+  - **latest**: current releases on each supported Python;
+  - **dev**: development versions of key upstream packages (NumPy,
+    pandas, GeoPandas, ...), as an early warning;
+  - plus macOS and Windows runs on the latest environment.
+- Examples in docstrings are optional, but if they are given they must
+  run and pass as doctests.
 
--   [sphinx](http://www.sphinx-doc.org/en/master/), the **Python
-    Documentation Generator**, which semi-automatically creates
-    beautiful documentation.
--   [sphinx\_bootstrap\_theme](https://sphinx-bootstrap-theme.readthedocs.io/en/latest/README.html),
-    a python package providing Sphinx themes which integrates the
-    Bootstrap CSS/JavaScript framework with various layout options.
--   [readthedocs](https://readthedocs.org/), which pull the code from
-    the github repository, build documentation and host it for free. It
-    is capable of hosting multiple versions of documentation.
--   An alternative host of the documentation website to [readthedocs](https://readthedocs.org/)
-    is [Github Page](https://pages.github.com/). The instruction of publishing the docs website with Github Page
-    will also be given.
+### Documentation
 
-The workflow is briefly introduced as follows:
+- Write docstrings for every user-facing function and class, following
+  the [NumPy docstring
+  standard](https://numpydoc.readthedocs.io/en/latest/format.html).
+- Build the documentation with [Sphinx](https://www.sphinx-doc.org/),
+  using:
+  - [sphinx-immaterial](https://jbms.github.io/sphinx-immaterial/), the
+    theme shared by the PySAL package docs;
+  - `sphinx.ext.autodoc`, `sphinx.ext.autosummary` and
+    `sphinx.ext.napoleon` for the API reference, generated from
+    docstrings and listed in `api.rst`;
+  - [MyST-NB](https://myst-nb.readthedocs.io/) so pages can be written
+    in Markdown and notebooks rendered as user guides;
+  - [sphinxcontrib-bibtex](https://sphinxcontrib-bibtex.readthedocs.io/)
+    for citations, with references in `docs/source/_static/references.bib`
+    cited as `` :cite:`key` ``.
+- Build and publish the docs with GitHub Actions to the repository's
+  `gh-pages` branch, so they are served at `https://pysal.org/PACKAGE_NAME/`.
+  Run `make html` in `docs/` to check a build locally.
+- Provide at least an installation page, an API reference and user-guide
+  notebooks that walk through the main functionality.
 
-#### Set up a `sphinx` project
+### Releases
 
--   Install `sphinx`, `sphinx_bootstrap_theme` as well as several
-    `sphinx` extensions which are very useful in generating an elegant
-    and user-friendly online documentation from `pip`:
+- Release on [PyPI](https://pypi.org/), as a [GitHub
+  release](https://docs.github.com/en/repositories/releasing-projects-on-github),
+  and on [conda-forge](https://conda-forge.org/).
+- Releasing starts with a version tag. Pushing a tag such as `v1.2.0` to
+  the pysal repository (not a fork) runs the `release_and_publish`
+  workflow, which:
+  1. builds the sdist and wheel and checks them with `twine check`;
+  2. creates the GitHub release with automatically generated release
+     notes;
+  3. publishes to PyPI using [trusted
+     publishing](https://docs.pypi.org/trusted-publishers/), so no API
+     token is stored in the repository.
+- The conda-forge bot then opens a pull request on the package's
+  feedstock (`github.com/conda-forge/PACKAGE_NAME-feedstock`). Review and
+  merge it, updating the recipe if dependencies changed.
+- A nightly job on this website records each new release on the [News
+  page](/news/#releases).
 
-        pip install sphinx sphinx_bootstrap_theme sphinxcontrib-bibtex numpydoc
--   Instead of initializing a new `sphinx` project using the tool,
-    **sphinx-quickstart**, developers wishing to mimic the
-    [giddy\_docs](http://giddy.readthedocs.io) can use the templates
-    provided by the
-    [pysal/submodule\_template](https://github.com/pysal/submodule_template)
-    by copying its directory
-    [doc/](https://github.com/pysal/submodule_template/tree/master/doc)
-    (together with all the files inside) to your submodule.
-    -   Open the copy of
-        [doc/conf.py](https://github.com/pysal/submodule_template/blob/master/doc/conf.py)
-        in your submodule, and change all the
-        `PACKAGE\_NAME` to your submodule name so that the
-        Sphinx input and output behavior of your submodule are
-        configured.
-    -   Open the copy of
-        [doc/Makefile](https://github.com/pysal/submodule_template/blob/master/doc/Makefile)
-        and
-        [doc/make.bat](https://github.com/pysal/submodule_template/blob/master/doc/make.bat)
-        in your submodule, and change the `PACKAGE\_NAME` to
-        your submodule name.
--   Now the online docs should be rendered in the same fashion as
-    [giddy\_docs](http://giddy.readthedocs.io). The next steps will be
-    to fill in the content.
+## Joining the federation
 
-#### Creating documentation for Python docstrings
-
-The pysal submodule is expected to contain two distinct forms of
-documentation: inline and non-inline. Inline docs are contained in the
-source code itself, in what are known as *docstrings*. Non-inline docs
-are written in reStructuredText and their sources (such as
-[doc/installation.rst](https://github.com/pysal/submodule_template/blob/master/doc/installation.rst))
-are in the `doc/` directory.
-
-##### Non-inline Documentation
-
-The non-inline docs should be written in
-[reStructuredText(.rst)](http://docutils.sourceforge.net/rst.html) and
-their sources live in the `doc/` directory.
-`sphinx` will create HTML (and LaTeX (for printable PDF
-versions), ePub, etc) files from the .rst sources. Currently, four .rst
-files are living in
-[doc/](https://github.com/pysal/submodule_template/tree/master/doc) of
-[pysal/submodule\_template](https://github.com/pysal/submodule_template),
-each of which will be read and built into four HTML files by \`sphinx\`:
-
--   [doc/index.rst](https://github.com/pysal/submodule_template/blob/master/doc/index.rst):
-    landing page for the online documentation. Should contain a brief
-    introduction of the submodule.
--   [doc/installation.rst](https://github.com/pysal/submodule_template/blob/master/doc/installation.rst):
-    installation page.
--   [doc/api.rst](https://github.com/pysal/submodule_template/blob/master/doc/api.rst):
-    API reference page providing links to inline documentation with the
-    help of sphinx extensions
-    [numpydoc](http://numpydoc.readthedocs.io),
-    [sphinx.ext.autodoc](http://www.sphinx-doc.org/en/stable/ext/autodoc.html)
-    and
-    [sphinx.ext.autosummary](http://www.sphinx-doc.org/en/stable/ext/autosummary.html).
--   [doc/reference.rst](https://github.com/pysal/submodule_template/blob/master/doc/references.rst):
-    bibliography page capable of cross-referencing with the help of the
-    sphinx extension
-    [sphinxcontrib-bibtex](http://sphinxcontrib-bibtex.readthedocs.io).
-
-To add all of them to the navigation bar menu of the online docs, the
-[navbar\_links
-property](https://github.com/pysal/submodule_template/blob/master/doc/conf.py#L169)
-in
-[doc/conf.py](https://github.com/pysal/submodule_template/blob/master/doc/conf.py)
-needs to be properly configured. Follow the same procedure to add other
-webpages to the online documentation of your submodule.
-
-##### Inline Documentation
-
-The following Sphinx extensions are used for parsing inline *docstrings*
-and semi-automatically pulling in documentation from docstrings:
-
--   [numpydoc](http://numpydoc.readthedocs.io)
--   [sphinx.ext.autodoc](http://www.sphinx-doc.org/en/stable/ext/autodoc.html)
--   [sphinx.ext.autosummary](http://www.sphinx-doc.org/en/stable/ext/autosummary.html)
-
-Since the extension [numpydoc](http://numpydoc.readthedocs.io) is used,
-it is recommended that the python *docstrings* in the submodule follow
-the [Numpy Docstring
-Standard](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard).
-
-To utilize the sphinx extension
-[sphinx.ext.autodoc](http://www.sphinx-doc.org/en/stable/ext/autodoc.html)
-which could import the module, and pull in documentation from docstrings
-in a semi-automatic way, you need to list all the classes/functions you
-wish to expose to users. As shown in
-[pysal/submodule\_template](https://github.com/pysal/submodule_template),
-we recommend organizing classes/functions and listing them in
-[doc/api.rst](https://github.com/pysal/submodule_template/blob/master/doc/api.rst).
-More specifically, open the copy of
-[doc/api.rst](https://github.com/pysal/submodule_template/blob/master/doc/api.rst)
-in your submodule, and change `PACKAGE\_NAME` right after
-the directive `currentmodule` to your submodule. Then, replace the
-classes `giddy.markov.Markov` and `giddy.markov.Spatial_Markov` with the
-classes and functions of the submodule.
-
-###### Interactive Python examples
-
-It should be noted that the interactive Python examples in the docstring
-are not required, but if given, they are required to follow the
-[doctest](https://docs.python.org/3.6/library/doctest.html) format and
-pass all doctests. They can be checked together with unit testing using
-\`nose\`: `nosetests --with-doctest submodule/`
-
-If `matplotlib` is imported in the interactive example, the
-[plot directive](https://matplotlib.org/devel/plot_directive.html)
-should be used for including the matplotlib plot (a .png file) in the
-html docs. An example is given in the
-[Rose](https://giddy.readthedocs.io/en/latest/generated/giddy.directional.Rose.html#giddy.directional.Rose)
-API of the giddy docs.
-
-#### Bibliography and cross-reference
-
-We leverage the functionality provided by the Sphinx extension for
-BibTeX style citations -
-[sphinxcontrib-bibtex](http://sphinxcontrib-bibtex.readthedocs.io) to
-quickly and conveniently build a bibliography list in the online docs.
-The bibliography list is customized to only show those cited in the
-online docs in
-[doc/reference.rst](https://github.com/pysal/submodule_template/blob/master/doc/references.rst).
-To properly create cross-reference and generate the bibliography list,
-the followings are needed:
-
--   update
-    [doc/\_static/references.bib](https://github.com/pysal/submodule_template/blob/master/doc/_static/references.bib)
-    with the relevant references of your submodule .
--   change the format of citations in *docstrings* and no-inline
-    documentation to follow `` :cite:`Press2007 `` in which
-    `Press2007` is the key of a bibtex entry in
-    [doc/\_static/references.bib]().
-
-#### Generate and test html locally
-
-Now that we have configured the behaviour of input and output of
-`sphinx` and added the content, we can run the build locally
-to test whether there is any issue and to see how the created html docs
-looks like. Since we have
-[doc/Makefile](https://github.com/pysal/submodule_template/blob/master/doc/Makefile)
-and
-[doc/make.bat](https://github.com/pysal/submodule_template/blob/master/doc/make.bat),
-we can achieve that very easily by running `make html`:
-
-    make html
-
-A `\_build` folder will be created where all the created
-html files live. You can double click to open the html files in a
-default browser to check the content and layout.
-
-#### Hosting
-
-There are two options for publishing the documentation:
-
-- readthedocs
-- github pages
-
-##### Building, versioning, and hosting the docs with [readthedocs](https://readthedocs.org/)
-
-[readthedocs](https://readthedocs.org/) is free and able to
-host and build multiple versions.
-
-After signing in with github to [readthedocs](https://readthedocs.org/),
-you can click *Import a Project* to import the submodule and start to
-build the online docs. Up to now, it is possible that the docs building
-will fail because of some configuration issues:
-
--   Programming Language: change the **Programming Language** value to
-    `python`.
--   Python interpreter: since the submodule supports 3.X only, you need
-    to change the **Python interpreter** value from the default `CPython
-    2.x` to `CPython 3.x` in Admin-Advanced
-    Settings.
--   Docs building dependencies: since we are relying on the python
-    package
-    [sphinx\_bootstrap\_theme](https://sphinx-bootstrap-theme.readthedocs.io/en/latest/README.html)
-    to build an elegant [bootstrap-Yeti](https://bootswatch.com/yeti/)
-    website, we need to configure `readthedocs` to install
-    the package when building the docs. A successful example of
-    configuration is given with the help of a
-    [readthedocs.yml](https://github.com/pysal/submodule_template/blob/master/readthedocs.yml)
-    and proper configuration of [tests and docs dependencies for
-    setup.py](https://github.com/pysal/submodule_template/blob/master/setup.py#L22).
-
-##### Publishing the docs with [Github Page](https://pages.github.com/)
-
-Publishing the documentation website wih [Github Page](https://pages.github.com/) can avoid the 
-the additional efforts of configuring and debugging [readthedocs](https://readthedocs.org/)
-as the locally built webpages will be published. Follow the procedure below to set up:
-
-1.  Assuming you already have a sphinx project for your submodule following the instructions above, and 
-    assuming the name of the folder for this project is `doc`, what you need to do is 
-    (1) rename `doc` to `docsrc`
-    (2) replace the old Makefile with [a new one from pysal/submodule_template](https://github.com/pysal/submodule_template/blob/master/docsrc/Makefile)
-    (3) copy the folder [`docs`](https://github.com/pysal/submodule_template/tree/master/docs) from pysal/submodule_template to your package
-2.  Generating the documentation html files locally by running `make html` from the command line (make sure you are currently in the `docsrc` directory).
-    Then run  `make sync` to move the generated html files to the `docs` directory.
-3.  [Update settings of your github repo](https://github.blog/2016-08-22-publish-your-project-documentation-with-github-pages/) as seen below:
-    ![setting](https://github.blog/wp-content/uploads/2016/08/47c2ecc4-6533-11e6-828a-91980daa7297.gif?fit=1360%2C500)
-
-Having setting up the github page for your project documentation website, you need to follow procedure 2 (`make html` and `make sync`)
-to update the website to reflect any changes you have made to the package. 
-    
+To propose a new package, or to bring an existing one under the pysal
+organization, open a discussion on
+[GitHub](https://github.com/orgs/pysal/discussions) or raise it at a
+[monthly developer
+meeting](https://github.com/orgs/pysal/discussions/1278). Decisions
+follow the project's [governance](https://github.com/pysal/governance).

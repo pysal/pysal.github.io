@@ -1,0 +1,16 @@
+{{- /* Google Summer of Code projects from data/gsoc.yaml, newest year first. */ -}}
+{{- $p := hugo.Data.gsoc.projects -}}
+{{- $years := slice }}{{ range $p }}{{ $years = $years | append .year }}{{ end -}}
+{{- $years = uniq $years -}}
+<p>Since {{ index (sort $years) 0 }}, PySAL has mentored {{ len $p }} Google Summer of Code projects: under the Python Software Foundation until 2019 and under NumFOCUS since 2020. Each project links to the contributor's final report, blog or code.</p>
+<div class="gsoc">
+{{- range sort $years "value" "desc" }}
+{{- $y := . }}
+<h3>{{ $y }}</h3>
+<ul>
+{{- range where $p "year" $y }}
+<li><a href="{{ .link }}">{{ .title }}</a><br><span class="who">{{ .contributor }}<span class="mentors">, mentored by {{ delimit .mentors ", " " and " }}</span></span></li>
+{{- end }}
+</ul>
+{{- end }}
+</div>

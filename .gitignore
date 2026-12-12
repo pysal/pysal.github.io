@@ -1,3 +1,6 @@
 .DS_Store
 _site/*
 *.swp
+
+# Hugo build output; CI builds the site fresh on every deploy
+/public/

@@ -1,0 +1,26 @@
+# Google Summer of Code projects with PySAL, shown on /community/.
+# Source: the GSoC archive (summerofcode.withgoogle.com/archive), projects of
+# the Python Software Foundation (2016-2019) and NumFOCUS (2020-) umbrella
+# organizations with PySAL in the title or abstract, fetched 2026-12-10.
+# Titles are shortened; names follow the project's own pages where the archive
+# shows a handle. Mentors as listed in the archive (umbrella org admins left out).
+# No PySAL projects in 2024 or 2026.
+projects:
+  - {year: 2016, umbrella: Python Software Foundation, contributor: Levi Wolf, title: A core data model for PySAL, mentors: [Jay Laura, Carson Farmer, Philip Stephens, Serge Rey], link: "http://nbviewer.jupyter.org/gist/ljwolf/b960c198742eb26c335d9e32bdc7b76c"}
+  - {year: 2016, umbrella: Python Software Foundation, contributor: Taylor Oshan, title: Poisson count models and spatial effects for spatial interaction modeling, mentors: [Dani Arribas-Bel, Carson Farmer, Philip Stephens, Serge Rey], link: "https://github.com/pysal/pysal/pull/861"}
+  - {year: 2017, umbrella: Python Software Foundation, contributor: yogabonito, title: Explicitly spatial unsupervised learning (regionalization), mentors: [Dani Arribas-Bel, Levi Wolf, Taylor Oshan, Serge Rey], link: "https://gist.github.com/yogabonito/713d3e9177480e6a8ca7b486b57c1fb3"}
+  - {year: 2018, umbrella: Python Software Foundation, contributor: Stefanie Lumnitz, title: A geovisualization package (splot), mentors: [Serge Rey, Dani Arribas-Bel, Joris Van den Bossche, Levi Wolf], link: "https://gist.github.com/slumnitz/a86ef4a5b48b1b5fac41e91cfd05fff2"}
+  - {year: 2019, umbrella: Python Software Foundation, contributor: Mehak Sachdeva, title: Generalized modeling and prediction in multiscale geographically weighted regression, mentors: [Wei Kang, Dani Arribas-Bel, Levi Wolf, Taylor Oshan, Serge Rey], link: "https://mehak-sachdeva.github.io/MGWR_book/"}
+  - {year: 2020, umbrella: NumFOCUS, contributor: Jeffery Sauer, title: "ESDA enhancements: local join count and LOSH statistics", mentors: [Stefanie Lumnitz, Dani Arribas-Bel, Levi Wolf], link: "https://github.com/jeffcsauer/GSOC2020/blob/master/blog_drafts/Sauer_GSOC2020_Summary.md"}
+  - {year: 2020, umbrella: NumFOCUS, contributor: Pablo Estrada, title: Panel data spatial econometrics, mentors: [Levi Wolf, Wei Kang], link: "https://gist.github.com/pabloestradac/ec7b50ab1d3772be63df9ba56278e9df"}
+  - {year: 2020, umbrella: NumFOCUS, contributor: Mragank Shekhar, title: Raster awareness in PySAL, mentors: [Stefanie Lumnitz, Dani Arribas-Bel, Levi Wolf], link: "https://gist.github.com/MgeeeeK/15426217eb5f368ca0ff12f66c2b5823"}
+  - {year: 2021, umbrella: NumFOCUS, contributor: Lenka Hasova, title: Competing destinations for spatial interaction models (spint), mentors: [Jeffery Sauer, Taylor Oshan, Levi Wolf], link: "https://lenkahas.com/post/gsoc.html"}
+  - {year: 2021, umbrella: NumFOCUS, contributor: Noah Bouchier, title: A multiscalar segregation metric, mentors: [Jeffery Sauer, Taylor Oshan, Levi Wolf], link: "https://github.com/noahbouchier/GSoC-PySAL-21/blob/master/NoahBouchier_GSoC21_NumFOCUS_PySAL_Summary.md"}
+  - {year: 2021, umbrella: NumFOCUS, contributor: Germano Barcelos, title: Open source facility location modeling (spopt), mentors: [Levi Wolf, Qunshan Zhao, James Gaboardi], link: "https://gist.github.com/gegen07/576dcdfad046cc91246bdb3ea3a47ce1"}
+  - {year: 2022, umbrella: NumFOCUS, contributor: Erin Olson, title: Facility location modeling (spopt) development, mentors: [Levi Wolf, James Gaboardi, Qunshan Zhao], link: "https://erinrolson.github.io/2022/09/08/GSOC-fifth-blog.html"}
+  - {year: 2022, umbrella: NumFOCUS, contributor: Tyler Hoffman, title: Interfaces for consistent statistical analysis in PySAL, mentors: [Levi Wolf, Taylor Oshan, Serge Rey, Eli Knaap], link: "https://www.tdhoffman.com/gsoc2022"}
+  - {year: 2022, umbrella: NumFOCUS, contributor: Greg Maya, title: "Street network simplification: a combined approach", mentors: [James Gaboardi, Martin Fleischmann, Andres Morfin Veytia], link: "https://github.com/gregmaya/gsoc2022_network_simpl"}
+  - {year: 2022, umbrella: NumFOCUS, contributor: Gabriel Agostini, title: Morphological street network simplification, mentors: [James Gaboardi, Martin Fleischmann, Andres Morfin Veytia], link: "https://github.com/gsagostini/network-simplification"}
+  - {year: 2023, umbrella: NumFOCUS, contributor: Rongbo Xu, title: P-median model with near-far cost allocation (spopt), mentors: [Levi Wolf, James Gaboardi, Serge Rey, Qunshan Zhao, Germano Barcelos], link: "https://github.com/rongboxu/P-Median-Model-with-Near-Far-Cost-Allocation"}
+  - {year: 2025, umbrella: NumFOCUS, contributor: Zixin Feng, title: spopt development, mentors: [Levi Wolf, Qunshan Zhao, Germano Barcelos], link: "https://github.com/fengzixin0617/gsoc25-final-submission-Pysal-spopt/blob/main/GSOC25%20final%20submission%20spopt.md"}
+  - {year: 2025, umbrella: NumFOCUS, contributor: fiendskrah, title: A routing engine for spopt, mentors: [Levi Wolf, Germano Barcelos], link: "https://fiendskrah.github.io/gsoc-2025-blog/2025/08/25/closing.html"}

@@ -1,182 +1,48 @@
-
 {{ define "main" }}
-
-<!--GitHub tag + CSS-->
-<head> 
-  <script async defer src="https://buttons.github.io/buttons.js"></script>
-  <style>
-    #cards_landscape_wrap-2{
-  text-align: center;
-  background: #ffffff;
-}
-#cards_landscape_wrap-2 .container{
-  padding-top: 0px; 
-  padding-bottom: 0px;
-}
-#cards_landscape_wrap-2 a{
-  text-decoration: none;
-  outline: none;
-}
-#cards_landscape_wrap-2 .card-flyer {
-  border-radius: 20px;
-}
-#cards_landscape_wrap-2 .card-flyer .image-box{
-  background: #ffffff;
-  overflow: hidden;
-  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.50);
-  border-radius: 20px;
-}
-#cards_landscape_wrap-2 .card-flyer .image-box img{
-  -webkit-transition:all .9s ease; 
-  -moz-transition:all .9s ease; 
-  -o-transition:all .9s ease;
-  -ms-transition:all .9s ease; 
-  width: 100%;
-  height: 250px;
-}
-#cards_landscape_wrap-2 .card-flyer:hover .image-box img{
-  opacity: 0.7;
-  -webkit-transform:scale(1.15);
-  -moz-transform:scale(1.15);
-  -ms-transform:scale(1.15);
-  -o-transform:scale(1.15);
-  transform:scale(1.15);
-}
-#cards_landscape_wrap-2 .card-flyer .text-box{
-  text-align: center;
-}
-#cards_landscape_wrap-2 .card-flyer .text-box .text-container{
-  padding: 25px 15px; 
-}
-#cards_landscape_wrap-2 .card-flyer{
-  background: #FFFFFF;
-  margin-top: 50px;
-  -webkit-transition: all 0.2s ease-in;
-  -moz-transition: all 0.2s ease-in;
-  -ms-transition: all 0.2s ease-in;
-  -o-transition: all 0.2s ease-in;
-  transition: all 0.2s ease-in;
-  box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.40);
-}
-#cards_landscape_wrap-2 .card-flyer:hover{
-  background: #fff;
-  box-shadow: 0px 15px 26px rgba(0, 0, 0, 0.50);
-  -webkit-transition: all 0.2s ease-in;
-  -moz-transition: all 0.2s ease-in;
-  -ms-transition: all 0.2s ease-in;
-  -o-transition: all 0.2s ease-in;
-  transition: all 0.2s ease-in;
-  margin-top: 50px;
-}
-#cards_landscape_wrap-2 .card-flyer .text-box p{
-  margin-top: 4px;
-  margin-bottom: 0px;
-  padding-bottom: 0px; 
-  font-size: 15px;
-  letter-spacing: 1px;
-  color: #000000;
-}
-#cards_landscape_wrap-2 .card-flyer .text-box h6{
-  margin-top: 0px;
-  margin-bottom: 5px; 
-  font-size: 19px;
-  font-weight: bold;
-  text-transform: uppercase;
-  font-family: 'Roboto Black', sans-serif;
-  letter-spacing: 1px;
-  color: #00acc1;
-}
-.header{
-  padding: 10px;
-  text-align: center;
-  color: white;
-  font-size: 30px;
-  font-family: 'Roboto Black', sans-serif;
-}
-</style>
-</head> 
-<!--End tag--> 
-
-
-<!-- header--> 
-<div class="header">
-  <h1>Core Developers</h1>
+{{ $t := hugo.Data.team -}}
+<section class="band">
+<div class="wrap page-head">
+<div class="page-head-text">
+<p class="eyebrow eyebrow-lg"><a href="{{ "about/" | relURL }}" style="text-decoration:none">About</a> · Team</p>
+<h1>The people behind PySAL</h1>
+<p class="lede">PySAL is built by a distributed team of researchers and engineers. Decisions are made by consensus under the project's open governance, and anyone can join.</p>
 </div>
-<!--end hd-->
-
-<!--Core developers-->
-<div id="cards_landscape_wrap-2">
-  <div class="container">
-    <div class="row">
-      {{ range (where .Site.Pages "Type" "people") }}   <!--loop for cards-->
-      {{if eq .Params.Dev "core"}}  <!--loop if core dev-->
-      <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
-        <a href="">
-          <div class="card-flyer">
-            <div class="text-box">
-              <div class="image-box">
-                <img src={{ .Params.Avatar }} alt="User's github avatar" />
-              </div>
-              <div class="text-container">
-                <h6>{{ .Title }}</h6>  <!-- front matter "title"-->
-                <p> {{ .Params.Affiliation }} </p>   <!-- front matter "affiliation"-->
-                <br>
-                <a class="github-button" style="display: inline;" href="https://github.com/{{ .Params.Ghname }}" aria-label="Follow @{{ .Params.Ghname }} on GitHub">Follow {{ .Params.Ghname }}</a> <!-- pulled from md files under content-->
-
-              </div>
-            </div>
-          </div>
-        </a>
-      </div>
-      {{end}}
-      {{end}}
-
-      </div>
-      </div>
-      </div>
+<div class="btn-row">
+<a class="btn btn-lg" href="https://github.com/pysal/governance">Governance</a>
+<a class="btn btn-primary btn-lg" href="{{ "community/" | relURL }}">Get involved</a>
 </div>
-<!--end developers-->
-
-<br>
-
-<!--alumni developers header-->
-<div class="header">
-  <h1>Alumni Developers</h1>
 </div>
-<!--end header-->
+</section>
 
-<!-- alumni developers-->
-<div id="cards_landscape_wrap-2"> 
-  <div class="container">
-    <div class="row">
-      {{ range (where .Site.Pages "Type" "people") }}
-      {{if eq .Params.Dev "alumni"}}
-      <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
-        <a href="">
-          <div class="card-flyer">
-            <div class="text-box">
-              <div class="image-box">
-                <img src={{ .Params.Avatar }} alt="User's github avatar" />
-              </div>
-              <div class="text-container">
-                <h6>{{ .Title }}</h6>
-                <p> {{ .Params.Affiliation }} </p>
-                <br>
-                <a class="github-button" style="display: inline;" href="https://github.com/{{ .Params.Ghname }}" aria-label="Follow @{{ .Params.Ghname }} on GitHub">Follow {{ .Params.Ghname }}</a>
+<section class="wrap" style="padding-top:56px;padding-bottom:32px">
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:24px"><h2 class="h2" style="margin:0">Core developers</h2><span class="muted">{{ len $t.core }} people</span></div>
+<ul class="people">
+{{- range $t.core }}
+{{- $ini := slice }}{{ range first 2 (split .name " ") }}{{ $ini = $ini | append (substr . 0 1) }}{{ end }}
+<li class="person">
+<div class="avatar" aria-hidden="true">{{ delimit $ini "" }}<img src="https://github.com/{{ .gh }}.png?size=112" alt="" width="56" height="56" loading="lazy" onerror="this.remove()"></div>
+<div class="info"><span class="name">{{ .name }}</span><span class="aff">{{ .aff }}</span><a class="handle" href="https://github.com/{{ .gh }}">@{{ .gh }}</a></div>
+</li>
+{{- end }}
+</ul>
+</section>
 
-              </div>
-            </div>
-          </div>
-        </a>
-      </div>
-      {{end}}
-      {{end}}
+<section class="wrap" style="padding-top:32px;padding-bottom:64px">
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px"><h2 class="h2" style="margin:0;font-size:24px">Alumni</h2><span class="muted">{{ len $t.alumni }} people</span></div>
+<ul class="alumni">
+{{- range $t.alumni }}
+<li><span><span class="name">{{ .name }}</span><span class="aff">{{ .aff }}</span></span><a class="handle" href="https://github.com/{{ .gh }}">@{{ .gh }}</a></li>
+{{- end }}
+</ul>
+</section>
 
-      </div>
-      </div>
-      </div>
+<section class="wrap" style="padding-bottom:88px">
+<div class="cta-dark">
+<div style="flex:1 1 420px;min-width:0">
+<h2>Plus everyone who has contributed</h2>
+<p>Hundreds of people have filed issues, written docs and sent pull requests across the PySAL packages.</p>
 </div>
-<!--end alumni--> 
-
-{{end}}
- 
+<a class="btn btn-lg" href="https://github.com/pysal">See contributors on GitHub</a>
+</div>
+</section>
+{{ end }}

@@ -1,128 +1,100 @@
-# PySAL's Main Site 
+# pysal.org
 
-This is the updated source to pysal.org
+Source for [pysal.org](https://pysal.org), built with [Hugo](https://gohugo.io/)
+(0.172 or later; CI pins the version in `.github/workflows/gh-pages.yml`).
+No theme: the site's own templates are in `layouts/`.
 
-# Build instructions
+## Building and testing
 
-This site is built using Hugo, see [Hugo website](https://gohugo.io/) for documentation and details. 
+### Install Hugo
 
-# Local testing 
+The site uses no Sass, so the standard Hugo build works (extended is not
+needed). Match the version CI pins in `.github/workflows/gh-pages.yml` so local
+builds behave like production: download it from
+<https://github.com/gohugoio/hugo/releases> or use your package manager.
 
-Clone this repository locally, and cd into it:
-
-``` 
-git clone https://github.com/pysal/pysal.github.io
-cd pysal.github.io 
-```
-
-Install `Hugo` to build the site. You can use [Homebrew](https://brew.sh/) to install Hugo on macOS and Linux.
+### Local preview
 
 ```
-brew install hugo
+hugo server
 ```
 
-If you work with a different operating system please see the [Hugo documentation](https://gohugo.io/getting-started/installing/) for additional installing instructions. 
+then open http://localhost:1313/. Pages rebuild as you edit. Build output goes
+to `public/`, which is git-ignored: CI builds the site fresh on every deploy.
 
-Run the following commands on your terminal to verify that Hugo runs correctly:
-
-Show Hugo's location:
-```
-which hugo
-/usr/local/bin/hugo
-```
-Verify it runs correctly:
-```
-hugo version
-```
-You should see something similar to this:
-```
-Hugo Static Site Generator v0.13 BuildDate: 2020-10-23T21:34:47-05:00
-```
-Now you can have Hugo build the website:
+To check on a phone, serve on your network address instead:
 
 ```
-hugo server -D
+hugo server --bind 0.0.0.0 --baseURL http://<your-ip>:1313
 ```
-Open your browser to `localhost:1313/`
 
-Hugo is a fast site generator and will rebuild pages almost instantly. Depending on your text editor, you may have to manually save the file(s) you are working on to see the changes made to the website. 
+### Before opening a PR
 
-To stop the server simply press `Ctrl` - `C` in your terminal. 
+- Run the build CI runs and check it prints no `WARN` or `ERROR` lines:
 
-# Site Structure
+  ```
+  hugo --minify
+  ```
 
-Hugo uses the following [directory structure](https://gohugo.io/getting-started/directory-structure/) to organize content:
+- Check links survive a site served from a subpath (a fork's GitHub Pages,
+  for example). Build with a base URL that has a path, and look for links in
+  `public/` that start with `/` but not `/sub/`:
 
-```
-.
-├── archetypes
-├── config.toml
-├── content
-├── data
-├── layouts
-├── static
-└── themes
-```
-The PySAL wesbite structure emulates this directory structure. 
+  ```
+  hugo --minify --baseURL https://example.org/sub/
+  ```
 
-# Updating the website
+  In templates, pass paths to `relURL` without a leading slash
+  (`"packages/" | relURL`); a leading slash drops the base URL's path.
+  Root-relative links in markdown (`[team](/team/)`) are handled by
+  `layouts/_default/_markup/render-link.html`.
 
-We have set up the website so that Hugo will automatically use the `partials` files under the `layouts` folder to render markdown files under the `content` folder. Unless the format/appereance needs to be changed, the files under `layouts` should be kept the same. 
+- If you changed `scripts/generate_news.py`, run it and see what it would add:
 
-The magic will happen once new files are added to the appropiate `content` folder which includes all of the files needed to render the site.
+  ```
+  GH_TOKEN=$(gh auth token) python scripts/generate_news.py
+  git status content/news/
+  ```
 
-### how it works
-Hugo will automatically look for front matter in each of the `markdown` file under the `content` directory and render the content using the structure of an html file under the `layouts/partials` directory. 
+  The site reads package versions from release entries titled
+  `<pkg> <version>`, so keep that title shape.
 
-# what could potentially need to change
+## Where things live
 
-## subpackages
-### how to update
-If a new PySAL release contains a new subpackage, you will want to update the website with a new subpackage page. To do this, add another markdown file to the `content/"package"`  directory (replacing the "package" with the appropiate directory) and fill in the information contained in the front matter in the following format:
+| To change | Edit |
+|---|---|
+| Packages (description, layer, search keywords, citation, archived) | `data/packages.yaml` |
+| Team and alumni | `data/team.yaml` |
+| Books, courses, workshops and talks | `data/learn.yaml` |
+| About page history timeline | `data/history.yaml` |
+| Grants and the funding & partners strip | `data/funding.yaml` |
+| Home page task tiles | `data/home.yaml` |
+| The PySAL citation and BibTeX | `data/cite.yaml` |
+| News | `content/news/*.md` |
+| Community, install, user and developer docs | `content/community/`, `content/docs/` |
+| Look and feel | `static/css/site.css`, `layouts/` |
+| Filters, tabs and copy buttons | `static/js/site.js` |
 
-```
+### News: releases and highlights
+
+`scripts/generate_news.py` runs nightly and opens a PR with a
+`content/news/<pkg>_<version>.md` entry for each new package release. Release
+entries feed the Releases tab on /news/, "Recent releases" on the home page,
+and the version and date on each card on /packages/.
+
+Any other news (an award, paper, event, ...) is a highlight: give it a `kind`
+in its front matter, a one-sentence `description`, and a `link`:
+
+```yaml
 ---
-title: "esda" <!--name of the subpack-->
-type : "explore" <!-- name of package that the submodule belongs to-->
-image: "/esda.png" <!--path to image-->
-description: "Esda implements methods for the analysis of both global (map-wide) and local (focal) spatial autocorrelation, for both continuous and binary data. In addition, the package increasingly offers cutting-edge statistics about boundary strength and measures of aggregation error in statistical analyses." <!-- description of package-->
-link: "https://pysal.org/esda/index.html" <!--url to landing page of the submodule-->
----
-```
-
-
-## team
-### how to update
-to update the team page with a new team member, add another markdown file to the `content/team/` directory and fill in the information contained in the front matter in the following format:
-```
----
-type: "people" <!-- type wiill always equal people -->
-title: "Levi Wolf" <!-- full name here -->
-avatar: ""<!-- link to a user's image -->
-affiliation: "University of Bristol" <!-- developer's affiliation -->
-ghname: "ljwolf" <!-- Github username here -->
-dev: "core" <!-- options are 'core' and 'alumni'-->
----
-```
-be sure to include the three dashes for YAML. Use "lastname.md" for the file naming convention
-
-
-## news
-### how to update
-Add another markdown file with the following format to the `content/news/` directory:
-```
----
-title: "esda 2.0.0"
-date: 2018-08-25
-month: "08.25"
-year: "2018"
-rls: "08.25.2018"
-description: "esda 2.0.0 released" 
-type: "news"
-url: "pypi.org/project/esda/2.0.0/"
+title: "spopt in JOSS"
+date: 2022-06-14
+description: "A new Journal of Open Source Software paper describes spopt."
+kind: Paper        # Award | Paper | Event | Milestone | Funding | Community
+link: "https://joss.theoj.org/papers/10.21105/joss.03330"
+type: news
 ---
 ```
 
-## Deploying to GitHub Pages
-
-Once you are happy with the local rendering, push to your origin and issue a pr upstream.
+The newest highlight is featured on /news/ and the three newest appear on the
+home page.

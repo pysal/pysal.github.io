@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="wrap prose">
+<a class="crumb" href="{{ "news/" | relURL }}">← News</a>
+<p class="eyebrow" style="margin-top:24px">{{ .Params.kind | default "Release" }} · {{ .Date.Format "January 2, 2006" }}</p>
+<h1 style="margin-top:8px">{{ .Title }}</h1>
+{{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+{{ .Content }}
+{{ with .Params.link }}<p><a class="btn btn-primary" href="{{ cond (hasPrefix . "http") . (printf "https://%s" .) }}">Read more</a></p>{{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,79 @@
+{{ define "main" }}
+{{ $d := hugo.Data.learn -}}
+{{ $ws := $d.workshops -}}
+{{ $latest := index $ws 0 -}}
+<section class="band">
+<div class="wrap" style="padding-top:64px;padding-bottom:56px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:14px;max-width:680px">
+<h1 style="margin:0;font-size:48px;font-weight:300;line-height:1.1;color:var(--fg-2)">{{ .Title }}</h1>
+<p class="lede">Books, university courses, and more than a decade of workshop materials and recorded talks. Most are free, and the workshop repositories include notebooks you can run.</p>
+</div>
+<ol class="steps">
+<li><span class="n">1 · Install</span><code class="cmd">pip install pysal</code><a href="#install">conda and per-package options</a></li>
+<li><span class="n">2 · Work through a workshop</span><p>Each workshop repository has notebooks you can run. The most recent is {{ index (split (index $latest 1) ":") 0 }}.</p><a href="{{ index $latest 4 }}">Open the {{ index (split (index $latest 1) ":") 0 }} workshop</a></li>
+<li><span class="n">3 · Read the book</span><p>Geographic Data Science with Python, free online, built on PySAL.</p><a href="https://geographicdata.science/book/">Read online</a></li>
+</ol>
+</div>
+</section>
+
+<section class="wrap section" id="books">
+<h2 class="h2" style="margin-bottom:24px">Books</h2>
+<div class="grid">
+{{- range $d.books }}
+<a class="card" href="{{ .href }}"><span class="eyebrow">{{ .meta }}</span><span class="card-title">{{ .title }}</span><span class="card-body">{{ .body }}</span></a>
+{{- end }}
+</div>
+</section>
+
+<section class="wrap section" id="courses">
+<h2 class="h2" style="margin-bottom:24px">Courses</h2>
+<div class="grid" style="--min:360px">
+{{- range $d.courses }}
+<a class="card card-tint" href="{{ .href }}"><span class="eyebrow">{{ .meta }}</span><span class="card-title">{{ .title }}</span><span class="card-body">{{ .body }}</span></a>
+{{- end }}
+</div>
+</section>
+
+<section class="wrap section" id="workshops" data-ws-filter>
+<div class="section-head" style="margin-bottom:24px">
+<div>
+<h2 class="h2" style="margin-bottom:6px">Workshops &amp; talks</h2>
+<p class="muted" style="font-size:15px" data-summary>{{ len $ws }} items, {{ index (last 1 $ws) 0 0 }} to {{ index $latest 0 }}. Newest first.</p>
+</div>
+<div class="chips no-js-hide" role="group" aria-label="Filter materials">
+<button class="chip" type="button" aria-pressed="true" data-f="all">All <span class="n"></span></button>
+<button class="chip" type="button" aria-pressed="false" data-f="workshop">Workshops <span class="n"></span></button>
+<button class="chip" type="button" aria-pressed="false" data-f="talk">Talks <span class="n"></span></button>
+<button class="chip" type="button" aria-pressed="false" data-f="code">Runnable materials <span class="n"></span></button>
+</div>
+</div>
+{{- $media := dict "code" "Code" "video" "Video" "page" "Event page" }}
+{{- $years := slice }}{{ range $ws }}{{ $years = $years | append (index . 0) }}{{ end }}
+{{- range uniq $years }}
+{{- $y := . }}
+<div class="year-group">
+<h3>{{ $y }}</h3>
+<ul>
+{{- range $ws }}{{ if eq (index . 0) $y }}
+<li data-kind="{{ index . 2 }}" data-media="{{ index . 3 }}"><a class="row-link" href="{{ index . 4 }}"><span class="row-title">{{ index . 1 }}</span><span class="row-kind">{{ cond (eq (index . 2) "talk") "Talk" "Workshop" }}</span><span class="row-media">{{ partial "site/icon.html" (index . 3) }}{{ index $media (index . 3) }}</span></a></li>
+{{- end }}{{ end }}
+</ul>
+</div>
+{{- end }}
+</section>
+
+<section class="band band-top" id="install" style="border-bottom:0">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:32px">
+<div style="flex:1 1 340px;min-width:0">
+<h2 class="h2" style="font-size:28px">Install</h2>
+<p class="muted" style="margin:0;line-height:1.6">The <code>pysal</code> meta-package installs the whole federation. Every package can also be installed on its own. More options, including development installs, are in the <a href="{{ "docs/install/" | relURL }}">installation guide</a>.</p>
+</div>
+<div class="term-grid">
+<div class="term term-card"><span class="label">Everything, with conda</span><code>conda install -c conda-forge pysal</code></div>
+<div class="term term-card"><span class="label">Everything, with pip</span><code>pip install pysal</code></div>
+<div class="term term-card"><span class="label">One package</span><code>pip install esda</code></div>
+<div class="term term-card"><span class="label">Development version</span><code>pip install git+https://github.com/pysal/esda</code></div>
+</div>
+</div>
+</section>
+{{ end }}
