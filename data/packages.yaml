@@ -104,7 +104,7 @@ packages:
     layer: model
     desc: Areal interpolation and dasymetric mapping between incompatible zones.
     keywords: [areal interpolation, area-weighted interpolation, dasymetric, pycnophylactic, harmonize, raster, H3, hexagons]
-    cite: https://doi.org/10.5281/zenodo.3386576
+    cite: https://doi.org/10.21105/joss.11384
   - name: mapclassify
     layer: viz
     desc: "Choropleth classification: fifteen schemes including Fisher–Jenks and quantiles."
