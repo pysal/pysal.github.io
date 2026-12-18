@@ -369,3 +369,14 @@ select.select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-
 .site-footer .col span { color: #FFF; font-weight: 600; }
 .site-footer a { color: var(--dark-fg); }
 .site-footer a:hover { color: #FFF; }
+
+/* gallery */
+.gal { padding: 0; gap: 0; overflow: hidden; }
+.gal > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; padding: 12px; background: #FFF; border-bottom: 1px solid var(--line); }
+.gal-body { display: flex; flex-direction: column; gap: 12px; padding: 24px; flex: 1 1 auto; }
+.gal h2.card-title a { color: var(--fg); text-decoration: none; }
+.gal h2.card-title a:hover { color: var(--accent); text-decoration: underline; }
+.gal-pkgs { display: flex; flex-wrap: wrap; gap: 8px; }
+.gal-pkgs .pill { text-decoration: none; }
+.gal-pkgs .pill:hover { background: var(--line-2); }
+.gal .gal-cite { margin-top: auto; padding-top: 4px; font-size: 13px; color: var(--fg-3); }

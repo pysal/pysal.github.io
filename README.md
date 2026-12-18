@@ -64,6 +64,7 @@ hugo server --bind 0.0.0.0 --baseURL http://<your-ip>:1313
 | To change | Edit |
 |---|---|
 | Packages (description, layer, search keywords, citation, archived) | `data/packages.yaml` |
+| Gallery of published work (rules for adding entries are in the file) | `data/gallery.yaml`, figures in `static/images/gallery/` |
 | Team and alumni | `data/team.yaml` |
 | Books, courses, workshops and talks | `data/learn.yaml` |
 | About page history timeline | `data/history.yaml` |

@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{ $d := hugo.Data.gallery -}}
+{{ $papers := sort $d.papers "date" "desc" -}}
+{{ $labels := dict -}}
+{{ range $d.topics }}{{ $labels = merge $labels (dict .id .label) }}{{ end -}}
+{{ $pkgs := slice -}}
+{{ range $papers }}{{ range .packages }}{{ $pkgs = $pkgs | append . }}{{ end }}{{ end -}}
+<section class="band">
+<div class="wrap page-head">
+<div class="page-head-text">
+<h1>{{ .Title }}</h1>
+<p class="lede">Published research that uses PySAL. Each entry says which part of the library did the work and links to the paper.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap section" data-gallery-filter>
+<div class="toolbar no-js-hide">
+<div class="chips" role="group" aria-label="Filter by topic">
+<button class="chip" type="button" aria-pressed="true" data-topic="all">All <span class="n"></span></button>
+{{- range $d.topics }}
+<button class="chip" type="button" aria-pressed="false" data-topic="{{ .id }}">{{ .label }} <span class="n"></span></button>
+{{- end }}
+</div>
+<label><span class="sr-only">Filter by package</span>
+<select class="select" data-package>
+<option value="">All packages</option>
+{{- range sort (uniq $pkgs) }}
+<option>{{ . }}</option>
+{{- end }}
+</select></label>
+</div>
+<p class="small" data-summary aria-live="polite" style="margin:0 0 16px">{{ len $papers }} papers, newest first</p>
+
+<div class="grid">
+{{- range $i, $p := $papers }}
+{{- $url := printf "https://doi.org/%s" .doi }}
+{{- $f := .figure }}
+<article class="card gal" id="{{ .id }}" data-topic="{{ .topic }}" data-packages="{{ delimit .packages " " }}">
+<img src="{{ printf "images/gallery/%s.webp" .id | relURL }}" alt="{{ $f.alt }}" width="{{ $f.width }}" height="{{ $f.height }}"{{ if ge $i 3 }} loading="lazy"{{ end }}>
+<div class="gal-body">
+<span class="eyebrow">{{ index $labels .topic }}</span>
+<h2 class="card-title"><a href="{{ $url }}">{{ .title }}</a></h2>
+<p>{{ .blurb }}</p>
+<p class="gal-use"><b>PySAL:</b> {{ .use }}</p>
+{{- with .packages }}
+<div class="gal-pkgs">{{ range . }}<a class="pill" href="{{ printf "packages/#%s" . | relURL }}">{{ . }}</a>{{ end }}</div>
+{{- end }}
+<p class="small gal-cite">{{ .authors }} ({{ (time .date).Format "2006" }}). {{ .paper }}. <i>{{ .journal }}</i>. Figure {{ $f.number }}{{ if $f.cropped }}, cropped{{ end }}, <a href="https://creativecommons.org/licenses/by/4.0/">{{ $f.license }}</a>.{{ with $f.credit }} {{ . }}{{ end }}</p>
+</div>
+</article>
+{{- end }}
+</div>
+<div class="empty" data-empty hidden>No papers match. <button class="linkish" type="button" data-reset>Clear filters</button></div>
+<p class="small" style="margin-top:32px">Where a paper credits only PySAL as a whole, the packages listed are our reading of its methods. Inclusion is not an endorsement by the authors.</p>
+</section>
+{{ end }}

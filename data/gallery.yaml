@@ -1,0 +1,176 @@
+# /gallery/ — published work that uses PySAL. Listed newest first.
+#
+# To add an entry: confirm the paper *uses* PySAL (a citation alone is not
+# enough) and paste the sentence that shows it, verbatim, as `evidence`.
+# Reuse a figure only if the paper is CC BY and the caption credits no third
+# party; set `cropped` if it was cut down, since CC BY requires saying so.
+#
+# packages: PySAL packages used. Leave empty if the paper predates them.
+# inferred: true when the paper says only "PySAL" and the packages are our
+#           reading of the methods it describes.
+topics:
+  - {id: cities, label: Cities & society}
+  - {id: health, label: Health}
+  - {id: environment, label: Energy & environment}
+  - {id: biology, label: Biology}
+
+papers:
+  - id: icat
+    title: "Mapping cancer risk for 8 million Chicagoland residents"
+    topic: health
+    packages: [esda, mapclassify]
+    blurb: "iCAT 2.0 is an interactive platform that combines census, cancer registry and health data for a cancer center's catchment area."
+    use: "Global and local Moran's I with esda; map classes with mapclassify."
+    evidence: "Spatial analyses employ Python packages GeoPandas (v1.1.2), PySAL (v4.13.0), esda (v2.7.1), and mapclassify (v2.10.0) libraries to compute measures such as Global Moran’s I and Local Moran’s I (LISA) cluster detection. scikit-learn (v1.8.0) is used for regression, classification, and ensemble methods, with SHAP used for model interpretability and feature attribution."
+    paper: "Geospatial AI in cancer: Visualizing community health outcomes"
+    authors: "Fadiel et al."
+    journal: "PLOS One"
+    date: 2026-12-14
+    doi: 10.1371/journal.pone.0364156
+    figure: {number: 5, width: 915, height: 720, cropped: true, license: CC BY 4.0, alt: "Bivariate map of Chicago community areas comparing two health and population indicators.", credit: "Base map © OpenStreetMap contributors."}
+  - id: bus-access
+    title: "Where can you get to by bus in England?"
+    topic: cities
+    packages: [esda, libpysal, spreg]
+    blurb: "Compares what is reachable in 40 minutes by bus and by car from all 33,755 small areas of England, and maps where the gap clusters."
+    use: "Local Moran clusters with esda and libpysal; spatial lag and error models with spreg."
+    evidence: "All spatial models are fitted with the generalized method-of-moments estimators implemented in the PySAL (Rey and Anselin, 2007) spreg module (GM_Error, GM_Lag, and GM_Combo_Het), which have well-established properties at the sample size considered here (Arraíz et al., 2010)."
+    paper: "How transport coverage shapes access to opportunities: a national-scale isochrone analysis of bus network accessibility in England"
+    authors: "Townley & Botta"
+    journal: "Frontiers in Big Data"
+    date: 2026-10-22
+    doi: 10.3389/fdata.2026.1942887
+    figure: {number: 7, width: 960, height: 564, cropped: false, license: CC BY 4.0, alt: "Two maps of England showing clusters of high and low bus access to destinations."}
+  - id: radon
+    title: "Estimating indoor radon across Pennsylvania"
+    topic: environment
+    packages: [tobler]
+    blurb: "Machine learning models trained on 718,111 radon tests estimate typical and extreme exposure for each ZIP code area."
+    use: "Areal interpolation with tobler, to move data between mismatched zones."
+    evidence: "This conversion was performed with the area_interpolate() function, which implements areal interpolation methods from the PySAL Tobler spatial analysis library58."
+    paper: "Quantifying mean, variability, and uncertainty in indoor radon exposure in Pennsylvania using random forest and quantile regression forest models"
+    authors: "Lee et al."
+    journal: "Scientific Reports"
+    date: 2026-03-05
+    doi: 10.1038/s41598-026-37891-3
+    figure: {number: 17, width: 960, height: 460, cropped: false, license: CC BY 4.0, alt: "Map of Pennsylvania ZIP code areas shaded by predicted median radon level."}
+  - id: spottedpy
+    title: "Finding hotspots inside breast tumors"
+    topic: biology
+    packages: [esda, libpysal]
+    blurb: "SpottedPy treats a tissue slide like a map, locating tumor hotspots and measuring how close they sit to other cell environments."
+    use: "Getis-Ord Gi* hotspots with esda, on neighbor weights from libpysal."
+    evidence: "Hotspots were calculated using The Getis-Ord Gi* statistic as implemented using the PySAL package [99], using 10 as the neighborhood size parameter by default (number of spot neighbors surrounding the central Visium spot) and a p-value cut-off of 0.05, unless otherwise stated."
+    paper: "SpottedPy quantifies relationships between spatial transcriptomic hotspots and uncovers environmental cues of epithelial-mesenchymal plasticity in breast cancer"
+    authors: "Withnell & Secrier"
+    journal: "Genome Biology"
+    date: 2024-11-11
+    doi: 10.1186/s13059-024-03428-y
+    figure: {number: 2, width: 709, height: 224, cropped: true, license: CC BY 4.0, alt: "Breast tissue slide shown three times with different tumor hotspots highlighted."}
+  - id: plaque
+    title: "Who carries resistance genes in dental plaque?"
+    topic: biology
+    packages: [esda, libpysal, pointpats]
+    inferred: true
+    blurb: "Microscopy maps mobile genetic elements and the bacteria that host them, revealing clusters of antimicrobial resistance plasmids."
+    use: "Voronoi neighbors, Moran's I and nearest-neighbor point pattern tests on segmented cells."
+    evidence: "The weight matrix and marked cells were used in a global Moran’s I test from Pysal to calculate spot autocorrelation."
+    paper: "Spatial mapping of mobile genetic elements and their bacterial hosts in complex microbiomes"
+    authors: "Grodner et al."
+    journal: "Nature Microbiology"
+    date: 2024-06-25
+    doi: 10.1038/s41564-024-01735-5
+    figure: {number: 4, width: 723, height: 720, cropped: true, license: CC BY 4.0, alt: "Microscope image of dental plaque with bacteria colored by genus."}
+  - id: segregation-walks
+    title: "Measuring segregation with random walks"
+    topic: cities
+    packages: [segregation]
+    inferred: true
+    blurb: "Random walks over city neighborhoods give a scale-free way to compare ethnic segregation across US and UK metropolitan areas."
+    use: "Classical segregation indices from PySAL, as the benchmark for the new measure."
+    evidence: "We used the Pysal library43 to compute a variety of classical and more recently devised ethnic segregation measures in US cities, and we correlated them with those socio-economic indicators."
+    paper: "Quantifying ethnic segregation in cities through random walks"
+    authors: "Sousa & Nicosia"
+    journal: "Nature Communications"
+    date: 2022-10-03
+    doi: 10.1038/s41467-022-33344-3
+    figure: {number: 5, width: 960, height: 348, cropped: true, license: CC BY 4.0, alt: "Maps of ten US and UK metropolitan areas shaded by segregation measure."}
+  - id: bitcoin
+    title: "The geography of Bitcoin mining"
+    topic: environment
+    packages: [esda]
+    inferred: true
+    blurb: "Tracks mining to more than 6,000 places in 139 countries and regions, and finds computing power concentrated near energy production."
+    use: "Moran's I for computing power, tested with 999 permutations."
+    evidence: "We use Python’s PySAL42 package to calculate Moran’s I statistic for the hash rate and the related reference distribution under 999 permutations."
+    paper: "Spatial analysis of global Bitcoin mining"
+    authors: "Sun et al."
+    journal: "Scientific Reports"
+    date: 2022-06-23
+    doi: 10.1038/s41598-022-14987-0
+    figure: {number: 3, width: 960, height: 381, cropped: true, license: CC BY 4.0, alt: "World map of hot and cold spots of Bitcoin mining."}
+  - id: salton-sea
+    title: "Emergency care around California's Salton Sea"
+    topic: health
+    packages: [access]
+    blurb: "Residents near the lake drive 50 to 61 minutes on average to a county emergency department, against 14 to 20 minutes elsewhere in the county."
+    use: "Rational Agent Access Model scores from the web app for PySAL's access package."
+    evidence: "To generate RAAM scores, this study used the PySAL Spatial Access Package LiveApp [24]."
+    paper: "Assessing emergency healthcare accessibility in the Salton Sea region of Imperial County, California"
+    authors: "Juturu"
+    journal: "PLOS One"
+    date: 2021-06-30
+    doi: 10.1371/journal.pone.0253301
+    figure: {number: 4, width: 960, height: 467, cropped: false, license: CC BY 4.0, alt: "Map of Imperial County census tracts shaded by hospital access score."}
+  - id: energy-regions
+    title: "Drawing better regions for energy models"
+    topic: environment
+    packages: [libpysal, spopt]
+    blurb: "Groups European administrative areas into regions with similar electricity use, production and storage, demonstrated here on Germany."
+    use: "The max-p regions heuristic in spopt, with queen contiguity weights from libpysal."
+    evidence: "As described in the pseudocode 1 below, the MaxPHeuristic function of the spopt library, in conjunction with the libpysal python library, is used to implement the max-p-regions method."
+    paper: "Using the max-p regions problem algorithm to define regions for energy system modelling"
+    authors: "Fleischer"
+    journal: "MethodsX"
+    date: 2021-01-06
+    doi: 10.1016/j.mex.2021.101211
+    figure: {number: 2, width: 764, height: 352, cropped: false, license: CC BY 4.0, alt: "Maps of Germany showing energy attributes combined into three regions."}
+  - id: mgwr-obesity
+    title: "Which drivers of obesity are local?"
+    topic: health
+    packages: [mgwr]
+    blurb: "In metropolitan Phoenix, some factors act the same way everywhere while others vary by neighborhood, which matters for targeting policy."
+    use: "Multiscale geographically weighted regression with mgwr."
+    evidence: "All GWR and MGWR results were obtained using the mgwr module in the Python Spatial Analysis Library (PySAL) [43], which is enhanced with several computational optimizations [92]."
+    paper: "Targeting the spatial context of obesity determinants via multiscale geographically weighted regression"
+    authors: "Oshan et al."
+    journal: "International Journal of Health Geographics"
+    date: 2020-04-05
+    doi: 10.1186/s12942-020-00204-6
+    figure: {number: 3, width: 960, height: 689, cropped: false, license: CC BY 4.0, alt: "Four maps of Phoenix comparing GWR and MGWR parameter estimates."}
+  - id: wuhan-collisions
+    title: "How traffic collision hotspots move through the day"
+    topic: cities
+    packages: [giddy]
+    blurb: "Follows clusters of collisions along the street network of Wuhan's Jianghan District, between hours and from weekdays to weekends."
+    use: "Local Moran's I on a network, and mobility association measures built on giddy."
+    evidence: "The network local indicators of mobility association measures are implemented based on the PySAL-giddy package, which originates from the spatial dynamic module of PySAL for analyzing the dynamics of longitudinal spatial data [64]."
+    paper: "Network-constrained spatio-temporal clustering analysis of traffic collisions in Jianghan District of Wuhan, China"
+    authors: "Fan et al."
+    journal: "PLOS One"
+    date: 2018-04-19
+    doi: 10.1371/journal.pone.0195093
+    figure: {number: 8, width: 625, height: 720, cropped: true, license: CC BY 4.0, alt: "Street network of Jianghan District with collision clusters colored."}
+  - id: acs-regions
+    title: "Making census survey estimates more reliable"
+    topic: cities
+    packages: []
+    blurb: "Merges neighboring census tracts into new regions until the margins of error in the American Community Survey are acceptably small."
+    use: "A regionalization algorithm built on PySAL's core data structures."
+    evidence: "The algorithm uses only open-source free software and relies heavily on the PySAL library [25]; maps and figures are produced in R using the ggplot2 library [26]."
+    paper: "Reducing uncertainty in the american community survey through data-driven regionalization"
+    authors: "Spielman & Folch"
+    journal: "PLOS One"
+    date: 2015-02-27
+    doi: 10.1371/journal.pone.0115626
+    figure: {number: 2, width: 750, height: 720, cropped: false, license: CC BY 4.0, alt: "Four maps of Washington, DC comparing tract and region estimates and their uncertainty."}

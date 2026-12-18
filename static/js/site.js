@@ -172,4 +172,40 @@
     };
     sel.addEventListener("change", rapply);
   }
+
+  /* ---- gallery: topic chips + package select ---- */
+  var gf = $("[data-gallery-filter]");
+  if (gf) {
+    var gchips = $$("button[data-topic]", gf), gcards = $$("article[data-topic]", gf);
+    var gsel = $("[data-package]", gf), gsum = $("[data-summary]", gf), gempty = $("[data-empty]", gf);
+    var gbase = gsum.textContent, gp = new URLSearchParams(location.search);
+    var gs = { topic: gp.get("topic") || "all", pkg: gp.get("package") || "" };
+    if (!gchips.some(function (c) { return c.getAttribute("data-topic") === gs.topic; })) gs.topic = "all";
+    gsel.value = gs.pkg;
+    if (gsel.selectedIndex < 0) { gs.pkg = ""; gsel.value = ""; }
+    var gapply = function () {
+      var hasPkg = function (el) { return !gs.pkg || el.getAttribute("data-packages").split(" ").indexOf(gs.pkg) >= 0; };
+      var hasTopic = function (el, t) { return t === "all" || el.getAttribute("data-topic") === t; };
+      var n = 0;
+      gcards.forEach(function (el) { var ok = hasPkg(el) && hasTopic(el, gs.topic); el.hidden = !ok; if (ok) n++; });
+      gchips.forEach(function (c) {
+        var t = c.getAttribute("data-topic");
+        $(".n", c).textContent = gcards.filter(function (el) { return hasPkg(el) && hasTopic(el, t); }).length;
+        c.setAttribute("aria-pressed", t === gs.topic ? "true" : "false");
+      });
+      gsum.textContent = n === gcards.length ? gbase : n + " of " + gcards.length + " papers, newest first";
+      gempty.hidden = n > 0;
+      var u = new URLSearchParams();
+      if (gs.topic !== "all") u.set("topic", gs.topic);
+      if (gs.pkg) u.set("package", gs.pkg);
+      var qs = u.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    };
+    gchips.forEach(function (c) {
+      c.addEventListener("click", function () { gs.topic = c.getAttribute("data-topic"); gapply(); });
+    });
+    gsel.addEventListener("change", function () { gs.pkg = gsel.value; gapply(); });
+    $("[data-reset]", gf).addEventListener("click", function () { gs.topic = "all"; gs.pkg = ""; gsel.value = ""; gapply(); });
+    gapply();
+  }
 })();
