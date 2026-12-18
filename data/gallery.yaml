@@ -5,7 +5,8 @@
 # Reuse a figure only if the paper is CC BY and the caption credits no third
 # party; set `cropped` if it was cut down, since CC BY requires saying so.
 #
-# packages: PySAL packages used. Leave empty if the paper predates them.
+# packages: PySAL packages used. Leave empty if the paper predates them
+#           or does not describe its use closely enough to tell.
 # inferred: true when the paper says only "PySAL" and the packages are our
 #           reading of the methods it describes.
 topics:
@@ -41,6 +42,32 @@ papers:
     date: 2026-10-22
     doi: 10.3389/fdata.2026.1942887
     figure: {number: 7, width: 960, height: 564, cropped: false, license: CC BY 4.0, alt: "Two maps of England showing clusters of high and low bus access to destinations."}
+  - id: canada-avian-flu
+    title: "Tracking avian flu across Canada"
+    topic: health
+    packages: [libpysal]
+    blurb: "Finds hot and cold spots of highly pathogenic avian influenza and the local conditions that best predict where it occurs."
+    use: "Spatially lagged predictors computed with libpysal."
+    evidence: "The spatial lag of each independent variable was calculated using the lag_spatial function of the Libpysal Python package."
+    paper: "Highly pathogenic avian influenza in Canada: Spatial analysis of ecological hot and cold spots and environmental drivers"
+    authors: "Nia et al."
+    journal: "One Health"
+    date: 2026-10-22
+    doi: 10.1016/j.onehlt.2026.101630
+    figure: {number: 3, width: 960, height: 395, cropped: false, license: CC BY 4.0, alt: "Map of Canadian subdivisions colored by the most influential predictor of avian flu."}
+  - id: zebrafish-hair-cells
+    title: "How balance-sensing cells arrange themselves in zebrafish"
+    topic: biology
+    packages: [libpysal]
+    blurb: "Tracks how two types of hair cell settle into separate zones of the developing inner ear, and which signals shape the pattern."
+    use: "Join counts and nearest-neighbor analysis of cell types, credited to libpysal."
+    evidence: "We used the Python Spatial Analysis Library package libpysal v4.13.0 (Rey and Anselin, 2010) to perform join counts and nearest neighbor analysis."
+    paper: "Activity and retinoic acid drive hair cell spatial patterning in the zebrafish utricle"
+    authors: "Baeza-Loya et al."
+    journal: "Development"
+    date: 2026-03-23
+    doi: 10.1242/dev.205363
+    figure: {number: 2, width: 960, height: 470, cropped: true, license: CC BY 4.0, alt: "Microscope images of zebrafish inner ear cells, with the cells then colored by type."}
   - id: radon
     title: "Estimating indoor radon across Pennsylvania"
     topic: environment
@@ -54,6 +81,58 @@ papers:
     date: 2026-03-05
     doi: 10.1038/s41598-026-37891-3
     figure: {number: 17, width: 960, height: 460, cropped: false, license: CC BY 4.0, alt: "Map of Pennsylvania ZIP code areas shaded by predicted median radon level."}
+  - id: northeast-grid
+    title: "An open map of the Northeast's power lines"
+    topic: environment
+    packages: [momepy]
+    blurb: "Harmonizes utility data from seven US states into one network of 3.9 million line segments, ready for work on resilience and equity."
+    use: "Network analysis with momepy, alongside NetworkX and Shapely."
+    evidence: "The main libraries include geopandas for geospatial operations; networkx, momepy, and shapely for network analysis; pandas and numpy for data manipulation and aggregation; matplotlib and seaborn for data visualization."
+    paper: "Harmonized geospatial data to evaluate the Electric Distribution Networks in the US Northeast"
+    authors: "Salbanya et al."
+    journal: "Scientific Data"
+    date: 2025-12-19
+    doi: 10.1038/s41597-025-06465-9
+    figure: {number: 1, width: 677, height: 457, cropped: false, license: CC BY 4.0, alt: "Map of electric distribution lines across New York and New England."}
+  - id: protein-space
+    title: "A map of protein structures"
+    topic: biology
+    packages: [esda, libpysal]
+    blurb: "Places proteins from three large databases in one shared space, where proteins with similar functions turn out to sit close together."
+    use: "Moran's I with esda on nearest-neighbor weights from libpysal, in protein space instead of geographic space."
+    evidence: "Moran’s I coefficients and corresponding p-values (presented in Fig. 3b and in Supplementary Figs. 41, 44–45) were computed using the moran.Moran class from the esda Python package (version 2.7.0)."
+    paper: "Large protein databases reveal structural complementarity and functional locality"
+    authors: "Szczerbiak et al."
+    journal: "Nature Communications"
+    date: 2025-08-25
+    doi: 10.1038/s41467-025-63250-3
+    figure: {number: 2, width: 592, height: 720, cropped: false, license: CC BY 4.0, alt: "Protein structures drawn over a map-like projection of protein structure space."}
+  - id: norway-wildfires
+    title: "Mapping wildfire risk in Norway"
+    topic: environment
+    packages: [mapclassify]
+    blurb: "Reviews wildfires from 2016 to 2023 and combines fire counts and burned area into a risk score for each county."
+    use: "Map classes with mapclassify."
+    evidence: "The maps were generated using Geopandas (v0.10.2, https://geopandas.org/), Matplotlib (v3.4.3, https://matplotlib.org/), Seaborn (v0.11.2, https://seaborn.pydata.org/), and Mapclassify (v2.4.3, https://pysal.org/notebooks/explore/mapclassify/intro.html) in Python."
+    paper: "Analysing historical events and current management strategies of wildfires in Norway"
+    authors: "Rafaqat et al."
+    journal: "Scientific Reports"
+    date: 2025-07-10
+    doi: 10.1038/s41598-025-08760-2
+    figure: {number: 7, width: 736, height: 684, cropped: false, license: CC BY 4.0, alt: "Map of Norwegian counties shaded by composite wildfire risk score, with three smaller maps."}
+  - id: jeju-visitors
+    title: "Following visitors around Jeju Island"
+    topic: cities
+    packages: [esda]
+    blurb: "Mobile phone data shows where visitors to the South Korean island gather by season, day and hour."
+    use: "Local Moran's I cluster maps with esda."
+    evidence: "The cluster map of census block-level external visitor counts in Jeju Island (based on Saturday at 10 AM) obtained through LISA is shown in Fig 7, which is generated using ESDA open-source Python library."
+    paper: "Spatiotemporal dynamics of visitors to Jeju Island: Hotspot and spatial autocorrelation analyses using mobile phone data"
+    authors: "Lee & Eom"
+    journal: "PLOS One"
+    date: 2025-04-28
+    doi: 10.1371/journal.pone.0321694
+    figure: {number: 7, width: 800, height: 469, cropped: false, license: CC BY 4.0, alt: "Four cluster maps of visitor counts on Jeju Island on different dates."}
   - id: spottedpy
     title: "Finding hotspots inside breast tumors"
     topic: biology
@@ -67,6 +146,19 @@ papers:
     date: 2024-11-11
     doi: 10.1186/s13059-024-03428-y
     figure: {number: 2, width: 709, height: 224, cropped: true, license: CC BY 4.0, alt: "Breast tissue slide shown three times with different tumor hotspots highlighted."}
+  - id: cable-roads
+    title: "Planning cable roads for steep forests"
+    topic: environment
+    packages: [spopt]
+    blurb: "Optimizes where to string the cables that haul timber off steep slopes, trading off cost, damage to standing trees and workload."
+    use: "The placement problem is formulated with spopt and PuLP."
+    evidence: "Leveraging the Python packages spopt (Feng et al. 2022) and pulp (Mitchell 2011), we formulate the optimization problem, modeling cable-road placement as a linear programming task."
+    paper: "Multi-objective optimization of cable-road layouts in smart forestry"
+    authors: "Retzlaff et al."
+    journal: "International Journal of Forest Engineering"
+    date: 2024-08-11
+    doi: 10.1080/14942119.2024.2380229
+    figure: {number: 1, width: 800, height: 244, cropped: true, license: CC BY 4.0, alt: "Three cable road layouts, two by experts and one optimized, with trees colored by assigned cable."}
   - id: plaque
     title: "Who carries resistance genes in dental plaque?"
     topic: biology
@@ -81,6 +173,59 @@ papers:
     date: 2024-06-25
     doi: 10.1038/s41564-024-01735-5
     figure: {number: 4, width: 723, height: 720, cropped: true, license: CC BY 4.0, alt: "Microscope image of dental plaque with bacteria colored by genus."}
+  - id: soybean-europe
+    title: "Where could Europe grow more soybeans?"
+    topic: environment
+    packages: []
+    blurb: "Groups the continent into 16 growing regions with similar crop performance, each with its own route to better yields."
+    use: "Ward clustering of locations with PySAL and scikit-learn."
+    evidence: "The Ward’s method on Euclidean distance was performed with PySal and Scikit-learn to generate 16 clusters116,117."
+    paper: "European soybean to benefit people and the environment"
+    authors: "Rotundo et al."
+    journal: "Scientific Reports"
+    date: 2024-03-31
+    doi: 10.1038/s41598-024-57522-z
+    figure: {number: 2, width: 446, height: 312, cropped: true, license: CC BY 4.0, alt: "Map of Europe divided into soybean growing regions."}
+  - id: paris-15-minutes
+    title: "Is Paris a 15-minute city?"
+    topic: cities
+    packages: [libpysal, spreg]
+    blurb: "Scores access to everyday amenities across Paris and its suburbs, and finds a well-served center and a less well-equipped periphery."
+    use: "Distance-band weights from libpysal and a spatial regression fitted with spreg."
+    evidence: "To implement our model we use the spreg library which computes this model using the generalized method of moments (GMM).13"
+    paper: "City composition and accessibility statistics in and around Paris"
+    authors: "Thaury et al."
+    journal: "Frontiers in Big Data"
+    date: 2024-03-01
+    doi: 10.3389/fdata.2024.1354007
+    figure: {number: 8, width: 685, height: 720, cropped: false, license: CC BY 4.0, alt: "Map of Paris and its inner suburbs colored by amenity access score.", credit: "Base map © OpenStreetMap contributors."}
+  - id: osm-buildings
+    title: "Where is OpenStreetMap still missing buildings?"
+    topic: cities
+    packages: [esda, segregation]
+    blurb: "Estimates how complete building data is in 13,189 urban areas worldwide. In 9,163 of them, less than 20% of buildings are mapped."
+    use: "Global and local Moran's I with esda; Gini coefficients over time with segregation."
+    evidence: "Pysal’s segregation package has been utilized to calculate the annual Gini coefficient from 2008-01-01 up until 2022-01-0172. […] Pysal’s esda package was utilized to calculate the global and local Moran’s I statistics from 2008-01-01 up until 2022-01-0172."
+    paper: "A spatio-temporal analysis investigating completeness and inequalities of global urban building data in OpenStreetMap"
+    authors: "Herfort et al."
+    journal: "Nature Communications"
+    date: 2023-07-06
+    doi: 10.1038/s41467-023-39698-6
+    figure: {number: 4, width: 792, height: 516, cropped: false, license: CC BY 4.0, alt: "Maps of Europe and Africa showing clusters of complete and incomplete building data at two dates.", credit: "Map data © OpenStreetMap contributors."}
+  - id: colombia-conflict
+    title: "What drives conflict in Colombia?"
+    topic: cities
+    packages: [esda, spreg]
+    inferred: true
+    blurb: "Relates violent events in each municipality to social, economic, political and environmental conditions."
+    use: "Cluster maps and spatial regression models."
+    evidence: "For the analysis, we use the pysal library in Python."
+    paper: "Combining environmental and socioeconomic data to understand determinants of conflicts in Colombia"
+    authors: "Fiandrino et al."
+    journal: "Frontiers in Big Data"
+    date: 2023-02-16
+    doi: 10.3389/fdata.2023.1107785
+    figure: {number: 4, width: 504, height: 720, cropped: false, license: CC BY 4.0, alt: "Map of Colombian municipalities showing clusters of high and low violence."}
   - id: segregation-walks
     title: "Measuring segregation with random walks"
     topic: cities
@@ -135,6 +280,19 @@ papers:
     date: 2021-01-06
     doi: 10.1016/j.mex.2021.101211
     figure: {number: 2, width: 764, height: 352, cropped: false, license: CC BY 4.0, alt: "Maps of Germany showing energy attributes combined into three regions."}
+  - id: redistricting
+    title: "Drawing thousands of district maps for public debate"
+    topic: cities
+    packages: []
+    blurb: "An algorithm generates valid congressional district plans in bulk, as a starting point for deciding how to redistrict a state."
+    use: "The open implementation is built on PySAL and GeoPandas."
+    evidence: "In addition, it relies on two packages specializing in geo-spatial analysis: PySAL (http://pysal.org), and GeoPandas (https://geopandas.org)."
+    paper: "Seed-Fill-Shift-Repair: A redistricting heuristic for civic deliberation"
+    authors: "Haas et al."
+    journal: "PLOS One"
+    date: 2020-09-11
+    doi: 10.1371/journal.pone.0237935
+    figure: {number: 4, width: 750, height: 480, cropped: false, license: CC BY 4.0, alt: "Map of one generated congressional district plan for Pennsylvania."}
   - id: mgwr-obesity
     title: "Which drivers of obesity are local?"
     topic: health
