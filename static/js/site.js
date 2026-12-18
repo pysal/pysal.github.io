@@ -172,4 +172,73 @@
     };
     sel.addEventListener("change", rapply);
   }
+
+  /* ---- gallery: topic chips + package select ---- */
+  var gf = $("[data-gallery-filter]");
+  if (gf) {
+    var gchips = $$("button[data-topic]", gf), gcards = $$("article[data-topic]", gf);
+    var gsel = $("[data-package]", gf), gsum = $("[data-summary]", gf), gempty = $("[data-empty]", gf);
+    var gbase = gsum.textContent, gp = new URLSearchParams(location.search);
+    var gs = { topic: gp.get("topic") || "all", pkg: gp.get("package") || "" };
+    if (!gchips.some(function (c) { return c.getAttribute("data-topic") === gs.topic; })) gs.topic = "all";
+    gsel.value = gs.pkg;
+    if (gsel.selectedIndex < 0) { gs.pkg = ""; gsel.value = ""; }
+    var gapply = function () {
+      var hasPkg = function (el) { return !gs.pkg || el.getAttribute("data-packages").split(" ").indexOf(gs.pkg) >= 0; };
+      var hasTopic = function (el, t) { return t === "all" || el.getAttribute("data-topic") === t; };
+      var n = 0;
+      gcards.forEach(function (el) { var ok = hasPkg(el) && hasTopic(el, gs.topic); el.hidden = !ok; if (ok) n++; });
+      gchips.forEach(function (c) {
+        var t = c.getAttribute("data-topic");
+        $(".n", c).textContent = gcards.filter(function (el) { return hasPkg(el) && hasTopic(el, t); }).length;
+        c.setAttribute("aria-pressed", t === gs.topic ? "true" : "false");
+      });
+      gsum.textContent = n === gcards.length ? gbase : n + " of " + gcards.length + " selected papers, newest first";
+      gempty.hidden = n > 0;
+      var u = new URLSearchParams();
+      if (gs.topic !== "all") u.set("topic", gs.topic);
+      if (gs.pkg) u.set("package", gs.pkg);
+      var qs = u.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    };
+    gchips.forEach(function (c) {
+      c.addEventListener("click", function () { gs.topic = c.getAttribute("data-topic"); gapply(); });
+    });
+    gsel.addEventListener("change", function () { gs.pkg = gsel.value; gapply(); });
+    $("[data-reset]", gf).addEventListener("click", function () { gs.topic = "all"; gs.pkg = ""; gsel.value = ""; gapply(); });
+    gapply();
+  }
+
+  /* ---- publications: text search + package select ---- */
+  var pf = $("[data-pubs]");
+  if (pf) {
+    var pq = $("[data-q]", pf), psel = $("[data-package]", pf), psum = $("[data-summary]", pf), pempty = $("[data-empty]", pf);
+    var fold = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+    var pitems = $$("li[data-packages]", pf).map(function (el) {
+      return { el: el, text: fold(el.textContent), pkgs: el.getAttribute("data-packages").split(" ") };
+    });
+    var pyears = $$("[data-year]", pf), pbase = psum.textContent, pp = new URLSearchParams(location.search);
+    pq.value = pp.get("q") || "";
+    psel.value = pp.get("package") || "";
+    if (psel.selectedIndex < 0) psel.value = "";
+    var papply = function () {
+      var words = fold(pq.value).split(/\s+/).filter(Boolean), pkg = psel.value, n = 0;
+      pitems.forEach(function (p) {
+        var ok = (!pkg || p.pkgs.indexOf(pkg) >= 0) && words.every(function (w) { return p.text.indexOf(w) >= 0; });
+        p.el.hidden = !ok; if (ok) n++;
+      });
+      pyears.forEach(function (y) { y.hidden = !$("li:not([hidden])", y); });
+      psum.textContent = n === pitems.length ? pbase : n + (n === 1 ? " paper" : " papers") + ", newest first";
+      pempty.hidden = n > 0;
+      var u = new URLSearchParams();
+      if (pq.value.trim()) u.set("q", pq.value.trim());
+      if (pkg) u.set("package", pkg);
+      var qs = u.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    };
+    pq.addEventListener("input", papply);
+    psel.addEventListener("change", papply);
+    $("[data-reset]", pf).addEventListener("click", function () { pq.value = ""; psel.value = ""; papply(); });
+    papply();
+  }
 })();

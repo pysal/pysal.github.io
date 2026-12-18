@@ -1,0 +1,34 @@
+name: Roadmap Intake
+description: Package roadmap intake for a PySAL release cycle
+title: "[Roadmap] "
+labels: ["roadmap"]
+body:
+  - type: input
+    id: maintainer
+    attributes:
+      label: Maintainer(s)
+    validations:
+      required: true
+  - type: input
+    id: bandwidth
+    attributes:
+      label: Bandwidth this cycle
+      placeholder: "e.g. 5 hrs/week, or none available"
+  - type: dropdown
+    id: ci_status
+    attributes:
+      label: CI status
+      options:
+        - Passing
+        - Flaky
+        - Failing
+        - Unknown
+  - type: textarea
+    id: work_items
+    attributes:
+      label: Candidate work items
+      description: One per line, format "Item | Type | Effort | Who benefits"
+  - type: textarea
+    id: priority_pick
+    attributes:
+      label: Maintainer's priority pick
