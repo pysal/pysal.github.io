@@ -1,0 +1,79 @@
+name: Suggest a publication
+description: Tell us about a published paper that uses PySAL
+title: "[Publication] "
+labels: ["publication"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a paper for the [publications list](https://pysal.org/gallery/publications/). A maintainer will check it before it is added. Please suggest one paper per form. Everything you enter here is public.
+  - type: input
+    id: link
+    attributes:
+      label: DOI or link
+      description: A DOI is best. If the paper has none, give its PubMed Central link.
+      placeholder: "10.1234/abcd.5678"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Where does the paper say it used PySAL?
+      description: Paste the sentence, word for word, that says PySAL or one of its packages was used. This matters most if the paper is behind a paywall. A reference list entry alone is not enough.
+      placeholder: "Local Moran's I was computed with the esda package from PySAL."
+    validations:
+      required: true
+  - type: dropdown
+    id: packages
+    attributes:
+      label: Which packages does the paper name?
+      description: Choose all that apply.
+      multiple: true
+      options:
+        - Only "PySAL", no specific package
+        - access
+        - esda
+        - giddy
+        - inequality
+        - legendgram
+        - libpysal
+        - mapclassify
+        - mgwr
+        - momepy
+        - pointpats
+        - segregation
+        - spaghetti
+        - spglm
+        - spint
+        - splot
+        - spml
+        - spopt
+        - spreg
+        - spvcm
+        - tobler
+    validations:
+      required: true
+  - type: dropdown
+    id: author
+    attributes:
+      label: Are you an author of this paper?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: figure
+    attributes:
+      label: A figure for the gallery (optional)
+      description: The gallery shows a small selection of papers with a figure. If one would suit it, give the figure number and the paper's license. We can only reuse figures under an open license such as CC BY.
+      placeholder: "Figure 3, CC BY 4.0"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: The paper is published, not a preprint or thesis.
+          required: true
+        - label: I searched the publications list and it isn't there yet.
+          required: true

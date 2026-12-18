@@ -10,6 +10,9 @@
 <h1>{{ .Title }}</h1>
 <p class="lede">Published papers that say, in their own text, that they used PySAL. For highlights with figures, see the <a href="{{ "gallery/" | relURL }}">gallery</a>.</p>
 </div>
+<div class="btn-row">
+<a class="btn btn-lg" href="https://github.com/pysal/pysal.github.io/issues/new?template=publication.yml">Suggest a publication</a>
+</div>
 </div>
 </section>
 
@@ -27,6 +30,7 @@
 </div>
 <div class="gal-count small">
 <span data-summary aria-live="polite">Newest first</span>
+<a href="#how-we-decide">How we decide what to list</a>
 </div>
 {{ $year := "" }}
 {{- range $papers }}
@@ -55,6 +59,17 @@
 </ul>
 </div>
 <div class="empty" data-empty hidden>No papers match. <button class="linkish" type="button" data-reset>Clear filters</button></div>
-<p class="small" style="margin-top:32px">This list is incomplete. It was built from papers whose full text is open in <a href="https://europepmc.org/">Europe PMC</a>, so health and biology are over-represented, plus recent papers found through Google Scholar. Packages are shown only where the paper names them. Inclusion is not an endorsement by the authors. Missing a paper? <a href="https://github.com/pysal/pysal.github.io/issues/new">Tell us</a>.</p>
+<p class="small" style="margin-top:32px">This list is incomplete. It was built from papers whose full text is open in <a href="https://europepmc.org/">Europe PMC</a>, so health and biology are over-represented, plus recent papers found through Google Scholar. Packages are shown only where the paper names them. Inclusion is not an endorsement by the authors.</p>
+<div class="pub-how" id="how-we-decide">
+<h2>How we decide what to list</h2>
+<p>Anyone can <a href="https://github.com/pysal/pysal.github.io/issues/new?template=publication.yml">suggest a publication</a> with a GitHub account. A maintainer checks each one before it is added. We list a paper when:</p>
+<ul>
+<li>It is published. Preprints and theses are left out.</li>
+<li>Its own text says that PySAL, or one of its packages, was used in the work. Citing or mentioning PySAL is not enough.</li>
+<li>We can quote the sentence that says so. If the paper is behind a paywall, please include that sentence.</li>
+<li>It has a DOI or is in PubMed Central, so that the link will last.</li>
+</ul>
+<p>If we don't list a paper, we'll say why on the issue. The gallery is a smaller selection from this list, limited to papers with a figure we are allowed to reuse.</p>
+</div>
 </section>
 {{ end }}
