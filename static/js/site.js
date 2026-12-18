@@ -228,7 +228,7 @@
         p.el.hidden = !ok; if (ok) n++;
       });
       pyears.forEach(function (y) { y.hidden = !$("li:not([hidden])", y); });
-      psum.textContent = n === pitems.length ? pbase : n + " of " + pitems.length + " papers, newest first";
+      psum.textContent = n === pitems.length ? pbase : n + (n === 1 ? " matching paper" : " matching papers") + ", newest first";
       pempty.hidden = n > 0;
       var u = new URLSearchParams();
       if (pq.value.trim()) u.set("q", pq.value.trim());
