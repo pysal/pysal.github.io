@@ -32,7 +32,7 @@
 </div>
 <div class="gal-count small">
 <span data-summary aria-live="polite">{{ len $papers }} selected papers, newest first</span>
-<a href="https://scholar.google.com/scholar?q=pysal">See all mentions on Google Scholar</a>
+<a href="{{ "gallery/publications/" | relURL }}">See all {{ len hugo.Data.publications.papers }} publications</a>
 </div>
 
 <div class="grid">

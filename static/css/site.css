@@ -381,3 +381,13 @@ select.select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-
 .gal-pkgs .pill { text-decoration: none; }
 .gal-pkgs .pill:hover { background: var(--line-2); }
 .gal .gal-cite { margin-top: auto; padding-top: 4px; font-size: 13px; color: var(--fg-3); }
+
+/* publications */
+.pub-search { flex: 1 1 260px; max-width: 420px; }
+.pub-search input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-3); border-radius: var(--radius); background: var(--bg); font: 400 15px var(--sans); color: var(--fg); }
+.pub-year { margin-top: 32px; }
+.pub-year[hidden], .pubs li[hidden] { display: none; }
+.pubs { list-style: none; margin: 12px 0 0; padding: 0; }
+.pubs li { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pub-title { color: var(--fg); font-weight: 500; text-decoration: none; }
+.pub-title:hover { color: var(--accent); text-decoration: underline; }
