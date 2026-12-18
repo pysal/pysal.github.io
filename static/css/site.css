@@ -371,6 +371,7 @@ select.select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-
 .site-footer a:hover { color: #FFF; }
 
 /* gallery */
+.gal-count { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin: 0 0 16px; }
 .gal { padding: 0; gap: 0; overflow: hidden; }
 .gal > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; padding: 12px; background: #FFF; border-bottom: 1px solid var(--line); }
 .gal-body { display: flex; flex-direction: column; gap: 12px; padding: 24px; flex: 1 1 auto; }

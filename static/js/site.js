@@ -193,7 +193,7 @@
         $(".n", c).textContent = gcards.filter(function (el) { return hasPkg(el) && hasTopic(el, t); }).length;
         c.setAttribute("aria-pressed", t === gs.topic ? "true" : "false");
       });
-      gsum.textContent = n === gcards.length ? gbase : n + " of " + gcards.length + " papers, newest first";
+      gsum.textContent = n === gcards.length ? gbase : n + " of " + gcards.length + " selected papers, newest first";
       gempty.hidden = n > 0;
       var u = new URLSearchParams();
       if (gs.topic !== "all") u.set("topic", gs.topic);

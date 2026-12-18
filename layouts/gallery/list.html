@@ -9,7 +9,7 @@
 <div class="wrap page-head">
 <div class="page-head-text">
 <h1>{{ .Title }}</h1>
-<p class="lede">Published research that uses PySAL. Each entry says which part of the library did the work and links to the paper.</p>
+<p class="lede">A selection of published research that uses PySAL. Each entry says which part of the library did the work and links to the paper.</p>
 </div>
 </div>
 </section>
@@ -30,7 +30,10 @@
 {{- end }}
 </select></label>
 </div>
-<p class="small" data-summary aria-live="polite" style="margin:0 0 16px">{{ len $papers }} papers, newest first</p>
+<div class="gal-count small">
+<span data-summary aria-live="polite">{{ len $papers }} selected papers, newest first</span>
+<a href="https://scholar.google.com/scholar?q=pysal">See all mentions on Google Scholar</a>
+</div>
 
 <div class="grid">
 {{- range $i, $p := $papers }}
