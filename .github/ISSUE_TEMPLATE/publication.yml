@@ -19,7 +19,7 @@ body:
     id: evidence
     attributes:
       label: Where does the paper say it used PySAL?
-      description: Paste the sentence, word for word, that says PySAL or one of its packages was used. This matters most if the paper is behind a paywall. A reference list entry alone is not enough.
+      description: Paste the sentence, word for word, that says PySAL or one of its packages was used. This matters most if the paper is behind a paywall. A reference list entry alone is not enough. If you are an author and the paper doesn't name PySAL, paste the sentence about the analysis and add a comment to the issue saying how PySAL was used.
       placeholder: "Local Moran's I was computed with the esda package from PySAL."
     validations:
       required: true
