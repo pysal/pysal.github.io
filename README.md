@@ -100,3 +100,35 @@ type: news
 
 The newest highlight is featured on /news/ and the three newest appear on the
 home page.
+
+## Suggested publications
+
+People suggest papers for `/gallery/publications/` with the issue form in
+`.github/ISSUE_TEMPLATE/publication.yml`. For each suggestion,
+`.github/workflows/publication.yml` runs `scripts/process_publication.py`, which
+looks the paper up, checks that it is published and not listed already, and
+looks for the quoted sentence in the open full text.
+
+- **If it passes**, a pull request adds the paper to `data/publications.yaml`.
+  Read its "Please check" list, then merge it to publish the entry, or close it
+  and say why on the issue. Your edits to that pull request are kept.
+- **If it doesn't pass**, a comment on the issue says what to fix. Editing the
+  issue runs the check again.
+
+To check an issue again, or one made without the form's `publication` label,
+run the "publication suggestion" workflow by hand with the issue number.
+
+To check a paper yourself, with nothing sent to GitHub (add `--write` to put the
+entry in the list):
+
+```
+python scripts/process_publication.py --doi 10.1234/abc \
+  --evidence "The sentence that says PySAL was used." --packages esda
+```
+
+If you change the form's questions, change the headings at the top of the
+script to match, and run the tests:
+
+```
+python -m unittest discover scripts
+```

@@ -1,0 +1,128 @@
+name: publication suggestion
+
+# Checks papers suggested through the "Suggest a publication" issue form. If a
+# paper passes, opens a pull request that adds it to data/publications.yaml.
+# Nothing is listed until a maintainer merges that pull request.
+#
+# The issue's text is untrusted. It is read by the script through the API and
+# never put into a shell command here.
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number to check (again)
+        required: true
+        type: number
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: publication-${{ github.event.issue.number || inputs.issue }}
+
+jobs:
+  check:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.state == 'open' &&
+       contains(github.event.issue.labels.*.name, 'publication'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number || inputs.issue }}
+      BRANCH: publications/issue-${{ github.event.issue.number || inputs.issue }}
+      REPORTS: /tmp/reports
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the suggestion
+        id: check
+        run: |
+          code=0
+          python scripts/process_publication.py --issue "$ISSUE" --write --report-dir "$REPORTS" || code=$?
+          # 1 means the paper has problems, which the comment below explains.
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+
+      # Leave a pull request alone once a maintainer has edited or closed it.
+      - name: Look for an earlier pull request
+        id: earlier
+        env:
+          BOT: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          gh pr list --head "$BRANCH" --state all --json number,state,commits,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)]' > "$REPORTS/pr.json"
+          state=$(jq -r '.[0].state // "NONE"' "$REPORTS/pr.json")
+          others=$(jq '[.[0].commits // [] | .[] | select(any(.authors[]; .email != env.BOT))] | length' "$REPORTS/pr.json")
+          open=true
+          if [ "$state" = OPEN ] && [ "$others" -gt 0 ]; then open=false; fi
+          if [ "$state" = MERGED ] || [ "$state" = CLOSED ]; then
+            if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then open=false; fi
+          fi
+          {
+            echo "state=$state"
+            echo "open=$open"
+            echo "number=$(jq -r '.[0].number // ""' "$REPORTS/pr.json")"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        id: pr
+        if: steps.check.outputs.status == 'ok' && steps.earlier.outputs.open == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          commit-message: "publications: add the paper suggested in #${{ env.ISSUE }}"
+          branch: ${{ env.BRANCH }}
+          delete-branch: true
+          title: "Publication: ${{ steps.check.outputs.title }}"
+          body-path: ${{ env.REPORTS }}/pr.md
+          labels: publication, automated
+          add-paths: data/publications.yaml
+
+      - name: Report on the issue
+        env:
+          STATUS: ${{ steps.check.outputs.status }}
+          TITLE: ${{ steps.check.outputs.title }}
+          NEW_PR: ${{ steps.pr.outputs.pull-request-number }}
+          OLD_PR: ${{ steps.earlier.outputs.number }}
+          OLD_STATE: ${{ steps.earlier.outputs.state }}
+        run: |
+          mark='<!-- publication-check -->'
+          number=${NEW_PR:-$OLD_PR}
+          {
+            echo "$mark"
+            cat "$REPORTS/issue.md"
+            if [ "$STATUS" = ok ] && [ -n "$number" ]; then
+              printf '\nPull request: #%s\n' "$number"
+            fi
+          } > "$REPORTS/comment.md"
+          old=$(gh api --paginate "repos/$GH_REPO/issues/$ISSUE/comments" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$mark\"))) | .id" | head -n 1)
+          if [ -n "$old" ]; then
+            gh api -X PATCH "repos/$GH_REPO/issues/comments/$old" -F body=@"$REPORTS/comment.md" --silent
+          else
+            gh api "repos/$GH_REPO/issues/$ISSUE/comments" -F body=@"$REPORTS/comment.md" --silent
+          fi
+
+          if [ "$STATUS" = problems ] && [ "$OLD_STATE" = OPEN ]; then
+            gh pr comment "$OLD_PR" --body "The suggestion in #$ISSUE was checked again and no longer passes. See the report there before merging."
+          fi
+
+          # The form leaves the title as "[Publication] " unless people fill it in.
+          now=$(gh issue view "$ISSUE" --json title --jq .title)
+          if [ -n "$TITLE" ] && [ "$(echo "$now" | tr -d '[:space:]')" = "[Publication]" ]; then
+            gh issue edit "$ISSUE" --title "[Publication] $TITLE"
+          fi
