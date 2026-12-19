@@ -1341,6 +1341,13 @@ papers:
     pmcid: PMC9499342
     packages: []
     evidence: "We used the PySAL [73] submodule pointstat that includes an “event-to-event” nearest neighbor distance function G(d)=∑i=1nI(dmin(pi)<d)/n such that dmin(pi) is the nearest particle distance of the particle pi and I is the indicator function fulfilling the condition if dmin(pi)<d is true, I returns 1 [73]."
+  - title: "Likeness: a toolkit for connecting the social fabric of place to human dynamics"
+    authors: "Tuccillo & Gaboardi"
+    journal: "Proceedings of the Python in Science Conference"
+    date: 2022-08-01
+    doi: "10.25080/majora-212e5952-014"
+    packages: [libpysal, spopt]
+    evidence: "To include a larger volume of constraints (e.g., vehicle access, language), we are exploring an additional tract-level approach. P-MEDM in this case is run on cross-covariances between tracts and “supertract” aggregations created with the Max-p-regions problem [Duque et al., 2012][Wei et al., 2021] implemented in PySAL’s spopt [Rey & Anselin, 2007][Feng et al., 2021][Rey et al., 2021][Feng et al., 2022]"
   - title: "An examination of the association between altitude and suicide deaths, suicide attempts, and suicidal ideation among veterans at both the patient and geospatial level"
     authors: "Wang et al."
     journal: "Journal of Psychiatric Research"
