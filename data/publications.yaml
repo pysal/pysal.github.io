@@ -1166,6 +1166,14 @@ papers:
     pmcid: PMC11258913
     packages: [esda]
     evidence: "Then, the Moran function and the join counts function in the ESDA (2.4.3) Python package was applied to calculate Moran’s I index and “black-black” statistic."
+  - title: "Gun Violence on Walkable Routes to and from School: Recommendations for Policy and Practice"
+    authors: "Barboza-Salerno & Meshelemiah"
+    journal: "Journal of Urban Health"
+    date: 2023-11-22
+    doi: "10.1007/s11524-023-00802-2"
+    pmcid: PMC10728395
+    packages: [spaghetti]
+    evidence: "Then, the Python library spaghetti (SPAtial GrapHs: nETworks, Topology & Inference) was used for the analysis of network-based spatial data [[27], [28]]. Spaghetti utilizes functionality of spatial weights in the libpysal library for generating network segment contiguity objects (pysal.org)"
   - title: "Socioeconomic and environmental determinants of foot and mouth disease incidence: an ecological, cross-sectional study across Iran using spatial modeling"
     authors: "Nazari Ashani et al."
     journal: "Scientific Reports"
