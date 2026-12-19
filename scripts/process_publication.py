@@ -63,6 +63,9 @@ EVIDENCE = "Where does the paper say it used PySAL?"
 PKGS = "Which packages does the paper name?"
 AUTHOR = "Are you an author of this paper?"
 FIGURE = "A figure for the gallery (optional)"
+# A maintainer adds this label to an issue to accept a quote that doesn't name
+# PySAL. Submitters can't: labels need triage rights on the repository.
+ACCEPTED = "quote accepted"
 PLACEHOLDER = "Local Moran's I was computed with the esda package from PySAL."
 
 # Package names that are also everyday words, or other people's names, say
@@ -451,6 +454,7 @@ class Result:
     bad: list[str] = dataclasses.field(default_factory=list)  # stops the entry
     paper: Paper | None = None
     entry: str = ""
+    can_accept: bool = False  # only the quote's wording is in the way
 
 
 def check_duplicate(r: Result, entries: list[dict], pulls: list[dict], issue: int | None) -> None:
@@ -498,18 +502,18 @@ def check_published(r: Result) -> None:
         r.look.append(f"The publication date is close enough. ({p.date} is an estimate, as {p.source} has no exact date.)")
 
 
-def check_evidence(r: Result, form: Form, text: str, known: list[str]) -> None:
-    """Judge the quote, and the packages chosen."""
+def check_evidence(r: Result, form: Form, text: str, known: list[str], accepted: bool = False) -> None:
+    """Judge the quote, and the packages chosen. `accepted`: a maintainer vouches for the quote."""
     ev = form.evidence
     if not ev or squash(ev) == squash(PLACEHOLDER):
         r.bad.append("There is no sentence from the paper showing that it used PySAL.")
-        return ""
+        return
     if len(ev) < 20 or len(ev.split()) < 4:
         r.bad.append("The quote is too short to show how PySAL was used. Please paste the whole sentence.")
-        return ""
+        return
     if len(ev) > 2000:
         r.bad.append("The quote is very long. Please paste only the sentence or two that mention PySAL.")
-        return ""
+        return
 
     in_quote = [k for k in known if names(k, ev)]
     pysal_quote, pysal_text = "pysal" in ev.lower(), "pysal" in text.lower()
@@ -524,21 +528,26 @@ def check_evidence(r: Result, form: Form, text: str, known: list[str]) -> None:
                 r.look.append("By " + ", ".join(k for k in in_quote if k in NAMESAKES) + " the paper means "
                               "the PySAL package, not a namesake such as Stata's spreg or the MGWR "
                               "desktop application.")
+        elif accepted:
+            r.look.append("The paper shows elsewhere that it used PySAL. (The quote doesn't name "
+                          "PySAL, but a maintainer accepted it on the issue.)")
         else:
             r.bad.append("The quote doesn't name PySAL or one of its packages. "
                          "Please paste the sentence that does.")
-            return ""
+            r.can_accept = True
+            return
 
     if found:
         r.good.append("The quote is in the paper's open full text.")
-    elif text and not pysal_text and not any(
+    elif text and not accepted and not pysal_text and not any(
             names(k, text) for k in known if k not in COMMON_WORDS):
         r.bad.append("The paper's open full text doesn't mention PySAL outside its references, "
                      "and the quote isn't in it. Please check the quote and the DOI.")
-        return ""
+        r.can_accept = True
+        return
     elif text:
-        r.look.append("The quote below matches the paper. (The script found PySAL or one of its packages "
-                      "in the paper, but not this exact wording.)")
+        r.look.append("The quote below matches the paper. (The script read the paper, but didn't find "
+                      "this exact wording.)")
     else:
         r.look.append("The quote below is in the paper. (The script couldn't read the paper to check.)")
 
@@ -563,7 +572,7 @@ def marker(p: Paper) -> str:
 
 
 def process(form: Form, text: str, pulls: list[dict], known: list[str],
-            issue: int | None = None) -> Result:
+            issue: int | None = None, accepted: bool = False) -> Result:
     r = Result()
     if not form.link:
         r.bad.append("There is no DOI or link. Was the issue made with the form?")
@@ -579,7 +588,7 @@ def process(form: Form, text: str, pulls: list[dict], known: list[str],
     check_published(r)
     if r.bad:
         return r
-    check_evidence(r, form, full_text(r.paper.pmcid) if r.paper.open_text else "", known)
+    check_evidence(r, form, full_text(r.paper.pmcid) if r.paper.open_text else "", known, accepted)
     if not r.bad:
         r.entry = render(r.paper, form)
     return r
@@ -614,6 +623,8 @@ def issue_report(r: Result) -> str:
     if r.bad:
         out += ["If you can fix this, edit the issue above and the check will run again. "
                 "If you think the check is wrong, leave a comment and a maintainer will look.", ""]
+    if r.can_accept:
+        out += [f"Maintainers: if the quote is fine as it is, add the `{ACCEPTED}` label.", ""]
     return "\n".join(out).rstrip() + "\n"
 
 
@@ -660,6 +671,8 @@ def main(argv=None) -> int:
     src.add_argument("--doi", help="a DOI or PMC link, with --evidence and --packages")
     ap.add_argument("--evidence", default="")
     ap.add_argument("--packages", nargs="*", default=[])
+    ap.add_argument("--accept-quote", action="store_true",
+                    help=f"accept a quote that doesn't name PySAL, like the {ACCEPTED!r} label")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", REPO))
     ap.add_argument("--write", action="store_true", help=f"add the entry to {LIST}")
     ap.add_argument("--report-dir", help="write issue.md and pr.md here instead of printing")
@@ -671,12 +684,14 @@ def main(argv=None) -> int:
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     api = f"https://api.github.com/repos/{args.repo}"
     pulls: list[dict] = []
+    accepted = args.accept_quote
     try:
         if args.issue:
             d = fetch_json(f"{api}/issues/{args.issue}", token=token)
             if not d or "pull_request" in d:
                 ap.error(f"#{args.issue} is not an issue in {args.repo}")
             form = parse_form(d.get("body") or "", known)
+            accepted |= any(x["name"] == ACCEPTED for x in d.get("labels") or [])
             page = 1
             while batch := fetch_json(f"{api}/pulls?state=open&per_page=100&page={page}", token=token):
                 # Anyone can open one from a fork; only the workflow's own count.
@@ -691,7 +706,7 @@ def main(argv=None) -> int:
             if unknown:
                 ap.error(f"not PySAL packages: {', '.join(sorted(unknown))}")
             form = Form(args.doi, clean_quote(args.evidence), sorted(args.packages))
-        r = process(form, text, pulls, known, args.issue)
+        r = process(form, text, pulls, known, args.issue, accepted)
     except ServiceError as e:
         print(f"could not finish the check: {e}", file=sys.stderr)
         write_output(status="error")

@@ -9,7 +9,7 @@ name: publication suggestion
 
 on:
   issues:
-    types: [opened, edited, reopened]
+    types: [opened, edited, reopened, labeled]
   workflow_dispatch:
     inputs:
       issue:
@@ -22,15 +22,16 @@ permissions:
   issues: write
   pull-requests: write
 
-concurrency:
-  group: publication-${{ github.event.issue.number || inputs.issue }}
-
 jobs:
   check:
+    # Of the labels, only a maintainer's "quote accepted" starts a new check.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.issue.state == 'open' &&
-       contains(github.event.issue.labels.*.name, 'publication'))
+       contains(github.event.issue.labels.*.name, 'publication') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'quote accepted'))
+    concurrency:
+      group: publication-${{ github.event.issue.number || inputs.issue }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:

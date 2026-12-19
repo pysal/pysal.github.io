@@ -114,6 +114,9 @@ looks for the quoted sentence in the open full text.
   say why on the issue. Your edits to that pull request are kept.
 - **If it doesn't pass**, a comment on the issue says what to fix. Editing the
   issue runs the check again.
+- **If only the quote is in the way**, because it doesn't name PySAL, a maintainer
+  can accept it by adding the `quote accepted` label to the issue. The other
+  checks still apply, and the pull request asks the reviewer to confirm the use.
 
 To check an issue again, or one made without the form's `publication` label,
 run the "publication suggestion" workflow by hand with the issue number.
