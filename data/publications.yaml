@@ -283,6 +283,13 @@ papers:
     doi: "10.1038/s41598-026-74933-2"
     packages: []
     evidence: "LISA and SKATER were implemented using the PySAL library37, whereas k-means was implemented using Scikit-learn38."
+  - title: "Brazilian Potato Production Dynamics and Micro-regional Specialization: An Analysis for the Period 1994–2024"
+    authors: "Ávila-Santos et al."
+    journal: "American Journal of Potato Research"
+    date: 2026-10-16
+    doi: "10.1007/s12230-026-10086-2"
+    packages: []
+    evidence: "Micro-regions classified as “non-significant” (P > 0.01) do not exhibit a statistically significant spatial association with their neighbors, indicating an absence of detectable clustering. The analyses were performed using the PySAL library (Rey et al. [2022]) in Python."
   - title: "Donor-Resolved Analysis of HES1-Associated Fibroblast States in Systemic Sclerosis"
     authors: "Fang et al."
     journal: "Biomedicines"
