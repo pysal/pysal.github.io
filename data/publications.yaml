@@ -888,6 +888,13 @@ papers:
     pmcid: PMC12385981
     packages: [tobler]
     evidence: "We used the Pysal Tobler package in Python."
+  - title: "Exploring the influence of building morphology on surface temperatures: A multi-city analysis in Europe"
+    authors: "Dev Roy et al."
+    journal: "Building and Environment"
+    date: 2025-08-01
+    doi: "10.1016/j.buildenv.2025.113274"
+    packages: [momepy]
+    evidence: "This study computed twenty-four UMMs (shown in [Table 3]) using an open-source python toolkit called momepy[3] developed by Fleischmann [[70]]. The main units for the morphometric computation in this study were buildings and morphological tessellations (MTs) i.e. spatial segmentation based on building footprints (S2)."
   - title: "The rising role of physical activity in multiscale urban aging: evidence from spatial MGWR modeling in Hubei"
     authors: "Qiu et al."
     journal: "Frontiers in Public Health"
