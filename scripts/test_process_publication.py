@@ -30,13 +30,13 @@ def paper(**kw):
     return pp.Paper(**{**base, **kw})
 
 
-def run(p=None, text="", pulls=(), issue=7, **form):
+def run(p=None, text="", pulls=(), issue=7, accepted=False, **form):
     p = p or paper()
     if text:
         p.pmcid, p.open_text = p.pmcid or "PMC1", True
     with mock.patch.object(pp, "look_up", return_value=(p, [p.doi])), \
             mock.patch.object(pp, "full_text", return_value=text):
-        return pp.process(pp.parse_form(body(**form), KNOWN), LIST, list(pulls), KNOWN, issue)
+        return pp.process(pp.parse_form(body(**form), KNOWN), LIST, list(pulls), KNOWN, issue, accepted)
 
 
 class Form(unittest.TestCase):
@@ -142,6 +142,30 @@ class Checks(unittest.TestCase):
         self.bad(run(text="A paper about something else."), "doesn't mention")
         self.assertIn("namesake", run(evidence="Models were fitted using spreg in Stata.").look[0])
         self.assertIn("exact wording", run(text="We used PySAL.").look[0])
+
+    def test_a_maintainer_can_accept_the_quote(self):
+        plain = "We measured access and segregation in every city."
+        for text in ("", "A paper about something else."):
+            r = run(evidence=plain, text=text)
+            self.assertIn(f"`{pp.ACCEPTED}`", pp.issue_report(r))
+            r = run(evidence=plain, text=text, accepted=True)
+            self.assertEqual(r.bad, [])
+            self.assertTrue(r.entry)
+            self.assertIn("a maintainer accepted it", r.look[0])
+        self.assertTrue(run(text="Something else entirely.", accepted=True).entry)
+
+    def test_accepting_the_quote_skips_nothing_else(self):
+        e = pp.listed(LIST)[0]
+        for kw in (dict(p=paper(doi=e["doi"])), dict(p=paper(kind="posted-content")),
+                   dict(p=paper(retracted=True)), dict(evidence=pp.PLACEHOLDER), dict(evidence="PySAL")):
+            r = run(accepted=True, **kw)
+            self.assertTrue(r.bad)
+            self.assertEqual(r.entry, "")
+            self.assertNotIn(pp.ACCEPTED, pp.issue_report(r))
+
+    def test_the_workflow_uses_the_same_label(self):
+        with open(os.path.join(ROOT, ".github/workflows/publication.yml"), encoding="utf-8") as fh:
+            self.assertIn(f"github.event.label.name == '{pp.ACCEPTED}'", fh.read())
 
     def test_package_not_in_the_text_is_dropped(self):
         r = run(text=QUOTE, packages="esda, spopt")
