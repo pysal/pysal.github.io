@@ -55,6 +55,19 @@ class Form(unittest.TestCase):
         f = pp.parse_form(body(evidence=QUOTE + "\n### Methods\nMore text."), KNOWN)
         self.assertIn("More text.", f.evidence)
 
+    def test_links_in_a_quote_are_reduced_to_their_text(self):
+        for pasted, quote in {
+            "in [PySAL](https://pysal.org)’s spopt [Rey & Anselin, 2007](https://doi.org/10.52324/001c.8285)"
+            "[Feng et al., 2022](https://doi.org/10.21105/joss.03330).":
+                "in PySAL’s spopt [Rey & Anselin, 2007][Feng et al., 2022].",
+            "with esda [12](#ref-12) [A, 2003](https://doi.org/10.1016/S0166-0462(03)00002-4), and":
+                "with esda [12] [A, 2003], and",
+            "PySAL ![logo](https://x.org/a.png 'x') [n=4](see text) f[0](x)":
+                "PySAL ![logo](https://x.org/a.png 'x') [n=4](see text) f[0](x)",
+            'PySAL ![logo](https://x.org/a.png "x")was used': "PySAL was used",
+        }.items():
+            self.assertEqual(pp.clean_quote(pasted), quote)
+
     def test_dois(self):
         for link, doi in {
             "10.1234/abc.5": "10.1234/abc.5",
@@ -99,6 +112,7 @@ class Checks(unittest.TestCase):
         r = run()
         self.assertEqual(r.bad, [])
         self.assertIn("# quoted by the submitter", r.entry)
+        self.assertIn("delete the line starting `# quoted by the submitter`", pp.pr_report(r, pp.Form(evidence=QUOTE), 7))
 
     def test_duplicates(self):
         e = pp.listed(LIST)[0]
