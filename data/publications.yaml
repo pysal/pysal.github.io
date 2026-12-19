@@ -28,6 +28,13 @@ papers:
     doi: "10.3390/ijgi15120568"
     packages: [esda, libpysal]
     evidence: "Queen contiguity spatial weights (two tracts are neighbours if their boundaries share at least one point) were constructed over the test-set tract polygons using libpysal 4.15.1 [26], row-standardized, and used to compute Global Moran’s I [27] on continuous regression residuals, testing spatial randomness via 999 conditional permutations."
+  - title: "A geographic hotspot of congenital hypothyroidism in northwest iran consists of mildly elevated screening thyrotropin: a spatial analysis of 1.38 million births"
+    authors: "Gholami et al."
+    journal: "BMC Pediatrics"
+    date: 2026-12-14
+    doi: "10.1186/s12887-026-08202-6"
+    packages: [esda, libpysal]
+    evidence: "All analyses were performed in Python 3.11 with GeoPandas 1.1, the PySAL libraries libpysal 4.14 and esda 2.9, statsmodels 0.15 and SciPy 1.17."
   - title: "Geospatial AI in cancer: Visualizing community health outcomes"
     authors: "Fadiel et al."
     journal: "PLOS One"
@@ -138,6 +145,27 @@ papers:
     pmcid: PMC13832151
     packages: [esda, libpysal]
     evidence: "Finally, we assessed spatial autocorrelation using Moran’s I, which was computed in Python with the libpysal and esda libraries [62]."
+  - title: "What satellite building height data reveal about urban form and horizontal expansion in Ghana"
+    authors: "Dziwornu & Mensah"
+    journal: "Discover Cities"
+    date: 2026-11-24
+    doi: "10.1007/s44327-026-00443-5"
+    packages: [spreg]
+    evidence: "Spatial error models are estimated with PySAL’s spreg.GM_Error using row-standardised Queen contiguity weights [32]."
+  - title: "Demographic and socioeconomic gradients of projected heat exposure across contrasting European regions: a paired census-tract analysis of outermost and metropolitan territories"
+    authors: "Armas et al."
+    journal: "Regional Environmental Change"
+    date: 2026-11-21
+    doi: "10.1007/s10113-026-02719-3"
+    packages: [esda, libpysal, spreg]
+    evidence: "All analyses used Python 3.13: statsmodels (Seabold and Perktold 2010), libpysal/esda (Rey and Anselin 2010; Rey et al. 2022), spreg (Anselin and Rey 2014), scikit-learn, geopandas, matplotlib."
+  - title: "Unravelling drivers of burned area change in southern Ethiopia: climate, vegetation, and dryland development"
+    authors: "Thompson et al."
+    journal: "Fire Ecology"
+    date: 2026-11-20
+    doi: "10.1186/s42408-026-00597-y"
+    packages: [esda]
+    evidence: "Data collection and trend analysis were conducted using QGIS (QGIS Development Team 2023) and Python (version 3.12.11), employing the Google Earth Engine Python API alongside selected scientific and geospatial libraries, including “sklearn” (Pedregosa et al. 2011), “pymannkendall” (Hussain and Mahmud 2019), “esda” (Rey and Anselin 2007), and “geopandas” (Fleischmann et al. 2026) packages."
   - title: "A reproducible framework for mapping of near-surface air temperature using ordinary and Bayesian Kriging: A study in South Kalimantan, Indonesia"
     authors: "Chamidah et al."
     journal: "MethodsX"
@@ -153,6 +181,13 @@ papers:
     doi: "10.3390/agriculture16222559"
     packages: [esda, libpysal]
     evidence: "All analyses were performed in Python 3.13 with the packages statsmodels 0.15 (EAPC, ARIMA, Markov switching, diagnostic tests) [103], arch 8.0 (GARCH and GJR-GARCH), SciPy 1.18.1 (hierarchical clustering) [104], scikit-learn 1.9.1 (silhouette, k-means, ARI) [105] and PySAL 26.7 (libpysal and esda; spatial weights, Moran’s I and LISA) [106]."
+  - title: "SPiCe: integrative spatial modelling of cellular plasticity using graph neural networks and geostatistics"
+    authors: "Withnell et al."
+    journal: "Genome Biology"
+    date: 2026-11-19
+    doi: "10.1186/s13059-026-04350-1"
+    packages: []
+    evidence: "Unless otherwise stated, we used models as implemented in the PySAL Python package [93]."
   - title: "Spatial Inequalities and Multiservice Deficits in Urban Pedestrian Accessibility: A Network-Based Computational Approach"
     authors: "Navarro-García et al."
     journal: "Urban Science"
@@ -404,6 +439,13 @@ papers:
     pmcid: PMC13575229
     packages: [esda, libpysal]
     evidence: "Spatial weights matrices were derived from the resulting connectivity matrices using WSP and WSP2W from libpysal and row-standardised (Rey and Anselin, 2007)."
+  - title: "Spatiotemporal autocorrelation of landslides in neighborhoods of Recife, Brazil (2015–2024) based on the Moran and Lisa index"
+    authors: "da Silva Júnior"
+    journal: "Discover Geoscience"
+    date: 2026-09-11
+    doi: "10.1007/s44288-026-00722-z"
+    packages: [esda, libpysal, mapclassify]
+    evidence: "Spatial analyses were performed in a Python environment using the GeoPandas 1.1.3, PySAL 2.6.0, esda 2.9.0, libpysal 4.14.1, mapclassify 2.10.0, and matplotlib libraries, with support from the Google Colab environment for data processing and visualization."
   - title: "Diabetes–Depression Syndemic and Structural Deprivation: Municipal Spatial Clustering in Norte de Santander, Colombia"
     authors: "Londoño-Buriticá et al."
     journal: "Societies"
