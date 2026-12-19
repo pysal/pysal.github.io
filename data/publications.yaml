@@ -874,7 +874,7 @@ papers:
     date: 2025-07-19
     doi: "10.1111/gean.70019"
     pmcid: PMC12799247
-    packages: []
+    packages: [esda]
     evidence: "In contrast to the permutation strategy used to assess the significance of the global Knox, where all time labels are randomly reassigned in each permutation, the conditional permutation approach we suggest carries out a different permutation for each spatial location. More specifically, we fix the time label at the observed value for overdose 𝑖 and then carry out a permutation of the remaining 𝑛 −1 time labels over the other 𝑛 −1 overdose locations. For each overdose, we repeat these conditional permutations to build up the reference distribution for the local space-time Knox for overdose 𝑖 ."
   - title: "Analysing historical events and current management strategies of wildfires in Norway"
     authors: "Rafaqat et al."
