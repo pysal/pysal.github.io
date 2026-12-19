@@ -957,6 +957,13 @@ papers:
     pmcid: PMC11916208
     packages: [esda]
     evidence: "The spatial analysis was performed using Python (version 3.12, Python Software Foundation) with the PySAL and ESDA libraries, and the results were visualised in QGIS (version 3.32, QGIS Development Team) to enhance graphical representation."
+  - title: "Spatial Inequality"
+    authors: "Rey"
+    journal: "REGION"
+    date: 2025-03-02
+    doi: "10.18335/region.v12i1.563"
+    packages: [inequality, libpysal]
+    evidence: "Our analysis of spatial inequality utilizes packages from the Python Spatial Analysis Library (pysal) (Rey et al. 2022), together with geopandas (Jordahl et al. 2019) and seaborn (Waskom 2021). The main package focusing on measuring spatial disparities is inequality, which implements analytics for measuring a-spatial inequality and spatially explicit inequality measures. Also, from pysal, we will depend on the libpysal package for constructing spatial weights that are central to the analysis of spatial inequality."
   - title: "Spatial patterns and temporal trends in stillbirth, neonatal, and infant mortality: an exploration of country-level data from 2000 to 2021"
     authors: "Maugeri et al."
     journal: "Journal of Global Health"
