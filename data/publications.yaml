@@ -868,6 +868,14 @@ papers:
     pmcid: PMC12291666
     packages: [esda, libpysal]
     evidence: "Global and Local Moran’s I statistics were calculated in Python (v3.11) using the GeoPandas v1.0.1, PySAL’s ESDA v2.7.0, libpysal v4.12.1, and Matplotlib libraries v3.8.4."
+  - title: "Exploring Space‐Time Interactions in Fatal Opioid Overdoses"
+    authors: "Rey et al."
+    journal: "Geographical Analysis"
+    date: 2025-07-19
+    doi: "10.1111/gean.70019"
+    pmcid: PMC12799247
+    packages: []
+    evidence: "In contrast to the permutation strategy used to assess the significance of the global Knox, where all time labels are randomly reassigned in each permutation, the conditional permutation approach we suggest carries out a different permutation for each spatial location. More specifically, we fix the time label at the observed value for overdose 𝑖 and then carry out a permutation of the remaining 𝑛 −1 time labels over the other 𝑛 −1 overdose locations. For each overdose, we repeat these conditional permutations to build up the reference distribution for the local space-time Knox for overdose 𝑖 ."
   - title: "Analysing historical events and current management strategies of wildfires in Norway"
     authors: "Rafaqat et al."
     journal: "Scientific Reports"
