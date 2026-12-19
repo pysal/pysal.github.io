@@ -4,3 +4,4 @@ _site/*
 
 # Hugo build output; CI builds the site fresh on every deploy
 /public/
+__pycache__/
