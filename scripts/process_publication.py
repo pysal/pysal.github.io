@@ -193,8 +193,13 @@ def parse_form(body: str, known: list[str]) -> Form:
 
 
 def clean_quote(s: str) -> str:
-    """A pasted sentence, without Markdown quoting or wrapping quotation marks."""
-    s = clean(re.sub(r"^\s*>\s?", "", s, flags=re.M))
+    """A pasted sentence, without Markdown quoting, links or wrapping quotation marks."""
+    s = re.sub(r"^\s*>\s?", "", s, flags=re.M)
+    # Copying from a web page brings links along. Keep their text, and keep the
+    # brackets of citations such as [Rey & Anselin, 2007] or [12].
+    s = re.sub(r"(!?)\[([^\[\]]*)\]\(\s*(?:https?://|#)(?:[^\s()]|\([^\s()]*\))*(?:\s+\"[^\"]*\")?\s*\)",
+               lambda m: "" if m[1] else f"[{m[2]}]" if re.search(r"\d", m[2]) else m[2], s)
+    s = clean(s)
     for a, b in ('""', "“”", "''", "‘’"):
         if len(s) > 1 and s[0] == a and s[-1] == b and a not in s[1:-1] and b not in s[1:-1]:
             s = s[1:-1].strip()
@@ -628,7 +633,8 @@ def pr_report(r: Result, form: Form, issue: int | None) -> str:
     if form.figure:
         out += ["**Figure offered for the gallery**", "", block(form.figure[:1000]), ""]
     if "# quoted by" in r.entry:
-        out += ["Once you have confirmed the quote, delete the comment above `evidence` in the entry.", ""]
+        out += ["Found the quote in the paper? Then delete the line starting "
+                "`# quoted by the submitter` from the entry.", ""]
     out += ["Merging this publishes the entry" + (f" and closes #{issue}" if issue else "") +
             ". To decline, close this pull request and say why on the issue.", ""]
     if issue:
