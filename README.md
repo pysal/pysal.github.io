@@ -110,8 +110,8 @@ looks the paper up, checks that it is published and not listed already, and
 looks for the quoted sentence in the open full text.
 
 - **If it passes**, a pull request adds the paper to `data/publications.yaml`.
-  Read its "Please check" list, then merge it to publish the entry, or close it
-  and say why on the issue. Your edits to that pull request are kept.
+  Work through its checklist, then merge it to publish the entry, or close it and
+  say why on the issue. Your edits to that pull request are kept.
 - **If it doesn't pass**, a comment on the issue says what to fix. Editing the
   issue runs the check again.
 
