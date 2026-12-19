@@ -248,6 +248,13 @@ papers:
     doi: "10.3390/rs18213774"
     packages: [esda, libpysal]
     evidence: "To examine whether the remaining errors were spatially clustered, the test-set error indicator of each classifier (1 = misclassified, 0 = correct) was analyzed with global Moran’s I [72] and the black–black join-count statistic [73], using binary distance-band spatial weights implemented in PySAL (libpysal v4.14.1 and esda v2.9.0) [74]."
+  - title: "Renewable-homogeneity-based regions in European power system planning models"
+    authors: "Phillips et al."
+    journal: "Renewable Energy"
+    date: 2026-11-01
+    doi: "10.1016/j.renene.2026.126324"
+    packages: [spopt]
+    evidence: "The regional k-means clustering algorithm is then used to group cells with similar capacity factors. This algorithm is part of the pysal library and is essentially an implementation of k-means clustering, with the added feature that spatial contiguity of clusters is enforced [[23]](https://www.sciencedirect.com/science/article/pii/S096014812601150X?casa_token=eDQwr85WPdgAAAAA:dFlRpE3wTeDl8sQPW9fuRFsZAULPrdvoRWqCxrjDXdr5fcSkixwwkC0Tb40zCVn01BFiAEHFKw#b23)"
   - title: "When the Answer Is Constructed: A Target-Provenance Audit of Machine-Learning Benchmarking and Explainable AI for Logistics Loading-Bay Provision"
     authors: "Tewogbade et al."
     journal: "Journal of Computer and Communications"
