@@ -1088,6 +1088,13 @@ papers:
     pmcid: PMC11665736
     packages: [libpysal]
     evidence: "In contrast, HL and LH configurations reveal negative spatial autocorrelation, indicating dissimilar incidence rates between a region and its neighbors.41 For the spatial pattern analysis, we used libpysal, the foundational package of the Python Spatial Analysis Library, and we created spatial weights based on the rook contiguity rule."
+  - title: "High resolution 3D images of sediment cores as powerful tool for exploring foraminiferal microhabitats"
+    authors: "Nardelli et al."
+    journal: "Marine Micropaleontology"
+    date: 2024-08-28
+    doi: "10.1016/j.marmicro.2024.102394"
+    packages: [pointpats]
+    evidence: "These tests were carried out with the pointpats package of the Python Spatial Analysis Library ([Kang et al., 2023]; [Rey and Anselin, 2007])."
   - title: "Multi-objective optimization of cable-road layouts in smart forestry"
     authors: "Retzlaff et al."
     journal: "International Journal of Forest Engineering"
