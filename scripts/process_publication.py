@@ -529,8 +529,8 @@ def check_evidence(r: Result, form: Form, text: str, known: list[str], accepted:
                               "the PySAL package, not a namesake such as Stata's spreg or the MGWR "
                               "desktop application.")
         elif accepted:
-            r.look.append("The paper shows elsewhere that it used PySAL. (The quote doesn't name "
-                          "PySAL, but a maintainer accepted it on the issue.)")
+            r.look.append("The paper shows elsewhere that it used PySAL, or an author has "
+                          "confirmed it. (The quote doesn't name PySAL, but a maintainer accepted it on the issue.)")
         else:
             r.bad.append("The quote doesn't name PySAL or one of its packages. "
                          "Please paste the sentence that does.")

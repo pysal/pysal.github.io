@@ -1,11 +1,14 @@
 # /gallery/publications/ — every paper we have confirmed uses PySAL.
 #
 # To add an entry: confirm the paper *uses* PySAL (a citation or a mention is
-# not enough) and paste a sentence that shows it, verbatim, as `evidence`.
+# not enough) and paste a sentence that shows it, verbatim, as `evidence`. If
+# the paper doesn't name PySAL, one of its authors has to confirm the use; then
+# quote the sentence about the analysis.
 # Beware of namesakes: Stata's and R's `spreg`, "ESDA" the acronym, and the
 # desktop MGWR application are not PySAL.
 #
-# packages: only the PySAL packages the paper names; may be empty.
+# packages: only the PySAL packages the paper names or an author confirms; may be
+#           empty.
 # doi:      leave out if there is none; the link then uses `pmcid`.
 # If the quote comes from a search excerpt and nobody has read the paper, say
 # so in a comment above `evidence`.
