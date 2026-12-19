@@ -108,11 +108,11 @@ class Checks(unittest.TestCase):
         self.assertEqual((r.bad, r.look), ([], []))
         self.assertNotIn("#", r.entry)
 
-    def test_unconfirmed_quote_is_flagged_in_the_entry(self):
+    def test_unconfirmed_quote_is_on_the_checklist(self):
         r = run()
         self.assertEqual(r.bad, [])
-        self.assertIn("# quoted by the submitter", r.entry)
-        self.assertIn("delete the line starting `# quoted by the submitter`", pp.pr_report(r, pp.Form(evidence=QUOTE), 7))
+        self.assertNotIn("#", r.entry)
+        self.assertIn("- [ ] The quote below is in the paper.", pp.pr_report(r, pp.Form(evidence=QUOTE), 7))
 
     def test_duplicates(self):
         e = pp.listed(LIST)[0]
@@ -141,7 +141,7 @@ class Checks(unittest.TestCase):
         self.bad(run(evidence="Following Tobler, near things are more related."), "doesn't name")
         self.bad(run(text="A paper about something else."), "doesn't mention")
         self.assertIn("namesake", run(evidence="Models were fitted using spreg in Stata.").look[0])
-        self.assertIn("word for word", run(text="We used PySAL.").look[0])
+        self.assertIn("exact wording", run(text="We used PySAL.").look[0])
 
     def test_package_not_in_the_text_is_dropped(self):
         r = run(text=QUOTE, packages="esda, spopt")
@@ -161,7 +161,7 @@ class Output(unittest.TestCase):
         evil = 'PySAL "x"\n  - title: injected\n@pysal/all ```\n<!-- --> \u202e${{ secrets.X }} end of it'
         r = run(paper(title=evil), evidence=evil)
         self.assertEqual(len(pp.listed("papers:\n" + r.entry)), 1)
-        self.assertEqual(len(r.entry.splitlines()), 8)
+        self.assertEqual(len(r.entry.splitlines()), 7)
         report = pp.issue_report(r)
         self.assertNotIn("@pysal", report)
         self.assertNotIn("<!--", report)

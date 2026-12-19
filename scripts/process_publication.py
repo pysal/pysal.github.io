@@ -245,7 +245,7 @@ def listed(text: str) -> list[dict]:
     return out
 
 
-def render(paper: Paper, form: Form, note: str = "") -> str:
+def render(paper: Paper, form: Form) -> str:
     q = lambda s: json.dumps(s, ensure_ascii=False)  # a JSON string is a YAML string
     lines = [
         f"  - title: {q(paper.title)}",
@@ -258,8 +258,6 @@ def render(paper: Paper, form: Form, note: str = "") -> str:
     if paper.pmcid:
         lines.append(f"    pmcid: {paper.pmcid}")
     lines.append(f"    packages: [{', '.join(form.packages)}]")
-    if note:
-        lines.append(f"    # {note}")
     lines.append(f"    evidence: {q(form.evidence)}")
     return "\n".join(lines) + "\n"
 
@@ -475,7 +473,7 @@ def check_duplicate(r: Result, entries: list[dict], pulls: list[dict], issue: in
     near = max(entries, default=None,
                key=lambda e: difflib.SequenceMatcher(None, squash(e["title"]), squash(p.title)).ratio())
     if near and difflib.SequenceMatcher(None, squash(near["title"]), squash(p.title)).ratio() > 0.85:
-        r.look.append(f"Its title is close to one on the list: “{md(near['title'])}”. Is it the same work?")
+        r.look.append(f"It is a different paper from “{md(near['title'])}”, which is on the list.")
 
 
 def check_published(r: Result) -> None:
@@ -495,13 +493,13 @@ def check_published(r: Result) -> None:
         return
     r.good.append(f"{p.source} lists it as published, in {md(p.journal)}.")
     if p.source == "doi.org":
-        r.look.append("Its DOI is not from Crossref. Check that it is a published paper, not a dataset or report.")
+        r.look.append("It is a published paper, not a dataset or report. (Its DOI is not from Crossref.)")
     if p.guessed_day:
-        r.look.append(f"{p.source} has no exact publication date, so {p.date} is an estimate.")
+        r.look.append(f"The publication date is close enough. ({p.date} is an estimate, as {p.source} has no exact date.)")
 
 
-def check_evidence(r: Result, form: Form, text: str, known: list[str]) -> str:
-    """Judge the quote. Returns a comment for the entry if nobody has confirmed it."""
+def check_evidence(r: Result, form: Form, text: str, known: list[str]) -> None:
+    """Judge the quote, and the packages chosen."""
     ev = form.evidence
     if not ev or squash(ev) == squash(PLACEHOLDER):
         r.bad.append("There is no sentence from the paper showing that it used PySAL.")
@@ -523,9 +521,9 @@ def check_evidence(r: Result, form: Form, text: str, known: list[str]) -> str:
     if not (pysal_quote or strong):
         if any(k in NAMESAKES for k in in_quote) or pysal_text:
             if not pysal_text:
-                r.look.append("The quote names " + ", ".join(k for k in in_quote if k in NAMESAKES) +
-                              " but not PySAL. Check that it isn't a namesake, such as Stata's "
-                              "spreg or the MGWR desktop application.")
+                r.look.append("By " + ", ".join(k for k in in_quote if k in NAMESAKES) + " the paper means "
+                              "the PySAL package, not a namesake such as Stata's spreg or the MGWR "
+                              "desktop application.")
         else:
             r.bad.append("The quote doesn't name PySAL or one of its packages. "
                          "Please paste the sentence that does.")
@@ -539,26 +537,24 @@ def check_evidence(r: Result, form: Form, text: str, known: list[str]) -> str:
                      "and the quote isn't in it. Please check the quote and the DOI.")
         return ""
     elif text:
-        r.look.append("The quote isn't in the paper's open full text word for word, "
-                      "though the paper does mention PySAL or one of its packages. Compare the two.")
+        r.look.append("The quote below matches the paper. (The script found PySAL or one of its packages "
+                      "in the paper, but not this exact wording.)")
     else:
-        r.look.append("The full text couldn't be read in PubMed Central, so nobody has confirmed the quote. "
-                      "Check it in the paper.")
+        r.look.append("The quote below is in the paper. (The script couldn't read the paper to check.)")
 
     for k in list(form.packages):
         if names(k, ev):
             continue
         if text and not names(k, text):
             form.packages.remove(k)
-            r.look.append(f"{k} was chosen, but the paper's text doesn't name it, so it was left out.")
+            r.look.append(f"Leaving out {k} is right. (It was chosen on the form, but the paper's text doesn't name it.)")
         elif text and k in COMMON_WORDS:
-            r.look.append(f"{k} was chosen. It is a common word, so check that the paper means the package.")
+            r.look.append(f"The paper means the {k} package, not just the word.")
         elif not text:
-            r.look.append(f"{k} was chosen, but the quote doesn't name it. Check the paper.")
+            r.look.append(f"The paper names {k}. (It was chosen on the form, but isn't in the quote.)")
     unchosen = [k for k in in_quote if k not in form.packages and k not in COMMON_WORDS]
     if unchosen:
-        r.look.append(f"The quote names {', '.join(unchosen)}, which wasn't chosen. Add it if it was used.")
-    return "" if found else "quoted by the submitter; not confirmed in the full text"
+        r.look.append(f"Leaving out {', '.join(unchosen)} is right. (The quote names it, but it wasn't chosen on the form.)")
 
 
 def marker(p: Paper) -> str:
@@ -578,14 +574,14 @@ def process(form: Form, text: str, pulls: list[dict], known: list[str],
                      "The link has no DOI or PubMed Central number in it. Please give the paper's DOI.")
         return r
     if len(find_dois(form.link)) > 1:
-        r.look.append("More than one DOI was given. Only the first was used.")
+        r.look.append("This is the paper that was meant. (More than one DOI was given, and the first was used.)")
     check_duplicate(r, listed(text), pulls, issue)
     check_published(r)
     if r.bad:
         return r
-    note = check_evidence(r, form, full_text(r.paper.pmcid) if r.paper.open_text else "", known)
+    check_evidence(r, form, full_text(r.paper.pmcid) if r.paper.open_text else "", known)
     if not r.bad:
-        r.entry = render(r.paper, form, note)
+        r.entry = render(r.paper, form)
     return r
 
 
@@ -624,19 +620,20 @@ def issue_report(r: Result) -> str:
 def pr_report(r: Result, form: Form, issue: int | None) -> str:
     out = [f"Suggested in #{issue}.", ""] if issue else []
     out += [describe(r.paper), ""]
-    out += bullets("Please check", r.look + [
-        "The paper used PySAL in its work, and doesn't only cite or mention it."])
-    out += bullets("Checked automatically", r.good)
-    out += ["**Quote**", "", block(form.evidence), ""]
+    todo = ["The paper used PySAL in its work, and doesn't only cite or mention it."] + r.look
+    out += ["**To review**", "", "Open the paper with the link above, and tick each point that is true:", "",
+            *[f"- [ ] {t}" for t in todo], "",
+            "Then:", "",
+            "- **All true?** Merge this pull request. That publishes the entry" +
+            (f" and closes #{issue}." if issue else "."),
+            f"- **Something to correct?** Edit `{LIST}` in this pull request, then merge.",
+            "- **Doesn't belong on the list?** Close this pull request and say why on the issue.", ""]
+    out += ["**Quote from the form**", "", block(form.evidence), ""]
     if form.author in ("Yes", "No"):
         out += [f"Suggested by an author of the paper: {form.author.lower()}.", ""]
     if form.figure:
         out += ["**Figure offered for the gallery**", "", block(form.figure[:1000]), ""]
-    if "# quoted by" in r.entry:
-        out += ["Found the quote in the paper? Then delete the line starting "
-                "`# quoted by the submitter` from the entry.", ""]
-    out += ["Merging this publishes the entry" + (f" and closes #{issue}" if issue else "") +
-            ". To decline, close this pull request and say why on the issue.", ""]
+    out += bullets("Already checked by the script", r.good)
     if issue:
         out += [f"Closes #{issue}", ""]
     return "\n".join(out + [marker(r.paper)]) + "\n"
