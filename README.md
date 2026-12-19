@@ -129,6 +129,11 @@ python scripts/process_publication.py --doi 10.1234/abc \
   --evidence "The sentence that says PySAL was used." --packages esda
 ```
 
+To go through many papers at once, such as those in Google Scholar alerts, use
+`scripts/find_publications.py`. It looks each paper up, reads the open text and
+picks out the sentences that name PySAL. Somebody then judges them before any are
+added; the steps are at the top of the script.
+
 If you change the form's questions, change the headings at the top of the
 script to match, and run the tests:
 
