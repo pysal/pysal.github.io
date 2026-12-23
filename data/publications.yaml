@@ -14,6 +14,20 @@
 # so in a comment above `evidence`.
 # Papers that are also in data/gallery.yaml are matched by DOI.
 papers:
+  - title: "Coupled modelling of land use dynamics and ecosystem service responses under changing development scenarios in the tropical river basin, India"
+    authors: "Ranjan et al."
+    journal: "Landscape Ecology"
+    date: 2026-12-18
+    doi: "10.1007/s10980-026-02507-8"
+    packages: []
+    evidence: "Spatial dependence among ecosystem services was assessed using the Global Bivariate Moran’s I statistic implemented in Python using the PySAL library."
+  - title: "Rural Hollowing and Post-Harvest Handling Firm Entry in China’s Shrinking Regions: County Capacity and Prefecture-Scale Processing Context"
+    authors: "Cheng et al."
+    journal: "Land"
+    date: 2026-12-16
+    doi: "10.3390/land15122471"
+    packages: []
+    evidence: "All spatial statistics are computed in PySAL [60,61]."
   - title: "Regional Development and the Expansion of Green Jobs: An Analysis of Areas of Specialization in Brazil"
     authors: "da Silva et al."
     journal: "Economies"
@@ -65,6 +79,13 @@ papers:
     doi: "10.3390/ijgi15120559"
     packages: [mgwr]
     evidence: "MGWR uses PySAL mgwr 2.2.1 [54] in Python 3.12, with an adaptive Gaussian kernel, AICc selection and Sel_BW(multi=True, fixed=False, kernel=‘gaussian’)."
+  - title: "Spatial Non-Stationarity and Nonlinear Drivers of Municipal Solid Waste Processing Deficits Across Indian Urban Local Bodies: A Multi-Scale Geographically Weighted Regression and Machine Learning Analysis"
+    authors: "SK"
+    journal: "Journal of Geographical Studies"
+    date: 2026-12-09
+    doi: "10.21523/gcj5.26100105"
+    packages: [libpysal, mgwr]
+    evidence: "W was constructed via a k-nearest neighbors (KNN) specification (k = 8) in PySAL/libpysal (Rey and Anselin, 2007), ensuring uniform connectivity without isolated peripheral islands (including Port Blair in the Andaman & Nicobar Islands)."
   - title: "Spatial and Temporal Patterns of Vehicle Crashes in Minnesota"
     authors: "Rodrigo et al."
     journal: "Future Transportation"
