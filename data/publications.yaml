@@ -14,6 +14,13 @@
 # so in a comment above `evidence`.
 # Papers that are also in data/gallery.yaml are matched by DOI.
 papers:
+  - title: "Attractiveness and habitability in conflict. Population growth and inner peripheries in the fascia trasformata of southern Sicily"
+    authors: "Dimartino & Petino"
+    journal: "Quantrade Journal of Complex Systems in Social Sciences"
+    date: 2026-12-29
+    doi: "10.64739/quantrade.2086838"
+    packages: [esda, libpysal]
+    evidence: "The spatial statistics are computed in Python with the PySAL library, modules libpysal and esda (Rey et al., 2022), while the maps are produced in a GIS environment using Istat’s municipal boundaries and territorial bases."
   - title: "Coupled modelling of land use dynamics and ecosystem service responses under changing development scenarios in the tropical river basin, India"
     authors: "Ranjan et al."
     journal: "Landscape Ecology"
